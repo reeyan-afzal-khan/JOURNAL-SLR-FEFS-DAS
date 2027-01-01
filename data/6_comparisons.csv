@@ -103,7 +103,7 @@
 102,S81,khan2026event,Transfer to new data,Later dates,Session split,Leave one date out,Accuracy (%),Higher,99.06,86.81,,,,,,,Table 14
 103,S81,khan2026event,Transfer to new data,Other recordings,Block split,Leave one recording out,Accuracy (%),Higher,90.71,63.85,,,,,,,Table 14
 104,S81,khan2026event,Transfer to new data,Other system,BJTU (4 classes),Tomasov (4 classes),Accuracy (%),Higher,95.93,14.41,,,,,,,Table 14
-105,S23,chiang2023distributed,Transfer to new data,Other task,Intrusion events (D101),Vehicle identity,Accuracy (%),Higher,95.90,26,,,,,,,Results
+105,S23,chiang2023distributed,Transfer to new data,Other task,Intrusion events (S05),Vehicle identity,Accuracy (%),Higher,95.90,26,,,,,,,Results
 106,S81,khan2026event,Split protocol,Tomasov CNN,"Block split, no shared samples",Random split of overlapping windows,Accuracy (%),Higher,68.74,95.01,,,,,,,Table 13
 107,S81,khan2026event,Split protocol,Tomasov GAT,"Block split, no shared samples",Random split of overlapping windows,Accuracy (%),Higher,77.33,95.70,,,,,,,Table 16
 108,S81,khan2026event,Split protocol,Tomasov S2-DyGNN,"Block split, no shared samples",Random split of overlapping windows,Accuracy (%),Higher,77.59,90.60,,,,,,,Table 16

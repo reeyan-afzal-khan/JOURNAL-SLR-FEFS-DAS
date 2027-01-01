@@ -535,7 +535,7 @@ def main():
     d = dash("# Comparisons", "Within-study comparisons", "Change from the first to the second option. For the split protocol, a better score means an inflated score. For representation, the order of the two options is arbitrary, so read only the size.")
     H6, pr = table("6_comparisons")
     kinds = [r[H6.index("Comparison")] for r in pr]
-    a, b = d.table(["Comparison", "Pairs", "Better", "Same", "Worse", "Share better"], [[x, f'=COUNTIF({I6("Comparison")},A{{r}})'] + [f'=COUNTIFS({I6("Comparison")},$A{{r}},{I6("Direction")},"{v}")' for v in ("Better", "Same", "Worse")] + ["=IF(SUM(C{r}:E{r})=0,0,C{r}/SUM(C{r}:E{r}))"] for x in sorted(set(kinds), key=lambda x: -kinds.count(x))], total=False, fmts={6: "0%"})
+    a, b = d.table(["Comparison", "Pairs", "Better", "Same", "Worse", "Share better"], [[x, f'=COUNTIF({I6("Comparison")},A{{r}})'] + [f'=COUNTIFS({I6("Comparison")},$A{{r}},{I6("Direction")},"{v}")' for v in ("Better", "Same", "Worse")] + ["=IF(SUM(C{r}:E{r})=0,0,C{r}/SUM(C{r}:E{r}))"] for x in sorted(set(kinds), key=lambda x: (-kinds.count(x), x))], total=False, fmts={6: "0%"})
     chart(d.ws, "I4", "Outcome of within-study comparisons", Reference(d.ws, min_col=1, min_row=a, max_row=b), [Reference(d.ws, min_col=c, min_row=a - 1, max_row=b) for c in (3, 4, 5)], [TEAL, YELLOW, RED], stacked=True, h=10, labels=False)
 
     kinds9 = [k for k, _ in pairs9]
