@@ -1,0 +1,16 @@
+{
+  // Typst through the Tinymist extension: every section compiles as part of the whole paper,
+  // and saving a file writes DAS-SLR-Paper.pdf in the project folder.
+  "tinymist.rootPath": "${workspaceFolder}",
+  "tinymist.fontPaths": ["${workspaceFolder}/paper/fonts"],
+  "tinymist.typstExtraArgs": ["paper/main.typ"],
+  "tinymist.outputPath": "$root/DAS-SLR-Paper",
+  "tinymist.exportPdf": "onSave",
+  "tinymist.formatterMode": "disable",
+  "[typst]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": { "strings": "off" }
+  },
+  "files.associations": { "*.csv": "csv" },
+  "files.exclude": { "**/__pycache__": true }
+}

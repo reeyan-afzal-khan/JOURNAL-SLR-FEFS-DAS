@@ -1,0 +1,43 @@
+﻿Part,Item,Topic,Reported,Where,Note
+Title,1,Identified as a systematic review,Yes,Title,
+Abstract,2,Structured content of the abstract,Partly,Abstract,"Aim, counts, synthesis, main results and limits are there. Registration and funding are stated in the paper only."
+Introduction,3,Rationale,Yes,Sections 1 and 2; Table 1,
+Introduction,4,Objectives,Yes,"Section 1, RQ1 to RQ4",
+Methods,5,Eligibility criteria,Yes,Section 3.2.2; Table 4,Codes EC1 to EC8 are defined on the Codebook sheet.
+Methods,6,Information sources,Yes,Section 3.2.1; Table 2,"Five databases, reference lists and hand searching, with dates."
+Methods,7,Search strategy,Partly,Table 3; sheet Search Strings,Full strings for four of five databases. The exact IEEE Xplore string was not saved.
+Methods,8,Selection process,Yes,"Sections 3.2.2, 3.2.3 and 3.2.6",Rated by a language model under written rules. No independent second reviewer yet.
+Methods,9,Data collection process,Yes,Sections 3.2.4 and 3.2.6,Compared values carry the table or figure they came from.
+Methods,10a,Outcomes sought,Yes,Section 3.2.4; sheet Codebook,
+Methods,10b,Other variables sought,Yes,Section 3.2.4; sheet Codebook,
+Methods,11,Risk of bias in the studies,Yes,Sections 3.2.3 and 3.2.4; Table 5,Quality score and risk of bias are coded apart.
+Methods,12,Effect measures,Yes,Section 3.2.5; Eq. (1),Share of supporting findings; signed difference in percentage points.
+Methods,13a,Which studies enter each synthesis,Yes,Section 3.2.5,
+Methods,13b,Preparation of the data,Yes,Section 3.2.5,Signs are set so that a positive change is better.
+Methods,13c,Tables and graphs of results,Yes,Section 3.3,
+Methods,13d,Synthesis methods and why they were chosen,Yes,Section 3.2.5,"Vote count by direction of effect and within-study pairs, reported after SWiM."
+Methods,13e,Exploring differences among results,Partly,"Sections 6.7, 7.3 and 8.5","By application, feature family and geo-discipline, in words. No formal test."
+Methods,13f,Sensitivity analyses,Yes,"Sections 3.2.5, 7.1, 7.5 and 8.9",Direct evidence only; another bar for keeping a family; one value per study; without the study that supplies most comparisons; number of recoded findings that would change a verdict; closed-access papers.
+Methods,14,Reporting bias assessment,Partly,Section 8.9,"Discussed as a limit. No statistical assessment, because effects are not on one scale."
+Methods,15,Certainty of the evidence,Yes,"Table 15, note","High, moderate or low, with the rule given."
+Results,16a,Results of the selection,Yes,Fig. 2; sheet # PRISMA,
+Results,16b,Excluded reports with reasons,Yes,Table 4; sheet 3 Eligibility,"The nine reports excluded after reading are listed with their reason in the workbook, not cited in the paper."
+Results,17,Characteristics of the studies,Yes,Section 4; Table B.1; sheet 4 Included,
+Results,18,Risk of bias results,Yes,"Table B.1, column Risk; sheet # Setup",
+Results,19,Results of each study,Yes,"Table B.1; sheets 4 Included, 5 Feature Evidence and 6 Comparisons","Without confidence intervals, which few studies report."
+Results,20a,Studies behind each synthesis,Partly,Sections 7.1 and 8.1; Table 16; sheet # Evidence,"Validation level is given for the whole sample, for each geo-discipline and for each study, not for each synthesis."
+Results,20b,Results of the syntheses,Yes,Figs. 8 and 10; Tables 12 and 13,With 95% Wilson intervals for the shares and rank intervals for the medians.
+Results,20c,Differences among results,Partly,"Sections 6.7, 7.3 and 8.5; Tables 10 and 16",
+Results,20d,Results of sensitivity analyses,Yes,"Sections 7.1, 7.5 and 8.9; Tables 12 and 13; sheet 7 Sensitivity",
+Results,21,Reporting biases found,Partly,Section 8.9,See item 14.
+Results,22,Certainty for each main result,Yes,Table 15,
+Discussion,23a,Interpretation of the results,Yes,Sections 8 and 9,
+Discussion,23b,Limits of the evidence,Yes,Sections 8.1 to 8.4,
+Discussion,23c,Limits of the review process,Yes,Section 8.9,
+Discussion,23d,Implications for practice and research,Yes,Sections 8.6 to 8.8; Tables 17 to 20,
+Other information,24a,Registration,Yes,Section 3.2,"The review was not registered, and the paper says so."
+Other information,24b,Protocol,No,,No separate protocol was published. The rules that were applied are on the Codebook sheet.
+Other information,24c,Changes to the protocol,Partly,Section 3.2.1,The second search round extended the period and added queries.
+Other information,25,Support,Yes,Acknowledgments,On the title page when the manuscript is reviewed without names.
+Other information,26,Competing interests,Yes,Declaration of competing interest,On the title page when the manuscript is reviewed without names.
+Other information,27,"Data, code and materials",Yes,Data availability,

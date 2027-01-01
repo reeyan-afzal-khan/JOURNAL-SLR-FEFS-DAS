@@ -1,0 +1,5 @@
+98 findings sort 17 DAS feature families into keep, conditional and discard.
+Keep source-band energy, spatial context and compact codes trained for the task.
+Sub-bands outside the source band and spectral phase can be discarded first.
+A network with 1,391 parameters matched a Transformer 20,000 times its size.
+Only 25 of 99 studies test on recordings, days or sites that were held out.

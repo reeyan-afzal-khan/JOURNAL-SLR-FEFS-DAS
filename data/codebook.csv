@@ -1,0 +1,95 @@
+﻿Field,Value,Definition
+Rating 1st Round,1,Optical DAS (phase-sensitive OTDR) data and a model learned from data
+Rating 1st Round,0.5,One of the two is only implied in the title or abstract
+Rating 1st Round,0,Neither condition is met
+Rating 2nd Round,1,"Reports a feature set, a signal representation, feature selection or model efficiency"
+Rating 2nd Round,0.5,Representation is mentioned but not central
+Rating 2nd Round,0,No codable representation
+Exclusion Code,EC1,Not optical DAS data
+Exclusion Code,EC2,Not a peer-reviewed primary journal or conference paper
+Exclusion Code,EC3,Not in English
+Exclusion Code,EC4,Signal restoration only
+Exclusion Code,EC5,No learned recognition or estimation
+Exclusion Code,EC6,No codable representation
+Exclusion Code,EC7,Earlier report of a study that is already included
+Exclusion Code,EC8,Quality score below 2.5 of 4
+Quality score,Objectives,"1 when the task and research aim are explicit, 0.5 when partial, 0 when missing"
+Quality score,Methodology,"1 when data, features, model and split can be followed, 0.5 when partial, 0 when missing"
+Quality score,Limitations,"1 when limits are discussed, 0.5 when only hinted at, 0 when absent"
+Quality score,Findings,"1 when claims are backed by reported results, 0.5 when partial, 0 when not"
+Quality score,Threshold,A study needs at least 2.5 of 4 to be included
+Year,Number,Year in which the paper first appeared online; the reference list gives the year of the printed volume
+Application Domain,Perimeter and human activity,"Intrusion, footsteps, gait, fence and buried-perimeter events"
+Application Domain,Pipelines and cables,"Oil, gas, water and power assets, leaks and third-party damage"
+Application Domain,Railway,"Trains, track condition and trackside hazards"
+Application Domain,Road traffic,"Vehicle detection, counting and classification"
+Application Domain,Seismology,"Earthquakes, microseismicity and phase picking"
+Application Domain,Marine and submarine,"Seafloor cables, vessels and marine mammals"
+Application Domain,Structures and tunnels,"Structural health, tunnels, rockfall and metro works"
+Application Domain,Industrial machinery,"Belts, plants and machine faults"
+Application Domain,Wells,Downhole flow and production logging
+Application Domain,General event benchmarks,Public or laboratory event sets without one application
+Feature Domain,Time,Statistics or samples of the waveform
+Feature Domain,Frequency,"Spectrum, power spectral density or band energy"
+Feature Domain,Time-frequency,"Short-time Fourier, S-transform, synchrosqueezing"
+Feature Domain,Wavelet,"Continuous, discrete or packet wavelets"
+Feature Domain,Mode decomposition,"EMD, VMD and related decompositions"
+Feature Domain,Cepstral,"Mel, gammatone or linear cepstral coefficients"
+Feature Domain,Spatial,"Cross-channel, beamforming or f-k measures"
+Feature Domain,Spatiotemporal image,The time-distance matrix used as an image
+Feature Domain,Entropy,"Energy, spectral or permutation entropy"
+Feature Domain,Learned,Representation learned by a network
+Feature Type,Handcrafted,Every model input is a designed descriptor
+Feature Type,Learned,The network learns its features from the signal or an image of it
+Feature Type,Hybrid,Designed descriptors and learned features are combined
+Selection Class,Filter,"Scores features without the classifier, for example ANOVA or Relief"
+Selection Class,Wrapper,Searches or drops feature sets using classifier results
+Selection Class,Embedded,"Uses importance from the trained model, including SHAP"
+Selection Class,Projection,"PCA, LDA, SVD or another transform to fewer dimensions"
+Selection Class,Learned bottleneck,Autoencoder or contrastive code
+Selection Class,"Band, channel or mode choice","Keeps some frequency bands, fiber channels or decomposition modes"
+Selection Class,Masking or token study,"Reports which tokens, segments or maps the network relies on"
+Selection Class,Model compression,Shrinks the network itself
+Selection Class,None,No selection or reduction step reported
+Validation Level,Level 1: random or unspecified split,Training and test windows may come from the same recording
+Validation Level,"Level 2: separate recordings, events or times","Whole recordings, events, sessions or periods are held out"
+Validation Level,"Level 3: new day, site, array or data set","The model is tested on another day, site, array or data set"
+Risk of Bias,Low,Held-out recordings or an external test support the main result
+Risk of Bias,Unclear,The split is random or not described well enough to judge
+Risk of Bias,High,A specific leakage route or a very small test set was found
+Accuracy (%),Number,Highest accuracy reported for the main task; blank when the study states none in its text
+Code Shared,Yes,The study links to its own source code
+Code Shared,No,No link to source code was found
+Dataset Availability,Public,Data can be downloaded
+Dataset Availability,On request,Authors offer the data on request
+Dataset Availability,Not available,Authors state that the data cannot be shared
+Dataset Availability,Not stated,No statement was found
+Verdict,Supports,"The study reports a gain from the feature family, or ranks it among the most useful"
+Verdict,Neutral,"No clear change, or the evidence is mixed"
+Verdict,Against,"The study reports no gain, a loss, or removes the family"
+Evidence Type,Ablation,The family is added to or removed from an otherwise fixed model
+Evidence Type,Class separation,Distributions or clusters show how well the family separates the classes
+Evidence Type,Comparison,Rival feature sets are tested on the same data
+Evidence Type,Cost,Extraction or inference cost is reported
+Evidence Type,Design,"The authors keep or drop the family when designing the pipeline, without a test"
+Evidence Type,Exploration,Visual or statistical exploration of the signals
+Evidence Type,Leakage test,The test asks whether the family encodes the identity of the recording
+Evidence Type,Noise test,The family is tested under added noise
+Evidence Type,PCA loading,The family has a high weight on the leading components
+Evidence Type,Performance,"Result of the full pipeline, without a controlled comparison"
+Evidence Type,Physical,Signal physics explain the role of the family
+Evidence Type,Selection,"A selection method keeps, ranks or removes the family"
+Evidence Type,Transfer,The family is tested on a new site or data set
+Geo-Discipline,,What the study asks of the ground or of a structure in it. A study can have two values.
+Geo-Discipline,Geophysics,"Earthquakes, microseismic events, phase picking and the quality of seismic channels"
+Geo-Discipline,Wells and storage,"Pressure, injection and microseismic events at wells and storage sites"
+Geo-Discipline,Tunnels,"Excavation, drilling and abnormal vibration in or near a tunnel"
+Geo-Discipline,Rockfall,"Falling rock on roads, railways or in tunnels"
+Geo-Discipline,Mining and bulk handling,Idler faults on belt conveyors
+Geo-Discipline,Track bed,Voids and defects below railway track
+Geo-Discipline,Marine cables,"Free spans, protection and damage of cables on the seabed"
+Geo-Discipline,Buried pipelines and cables,"Third-party works, leaks and faults along buried lines"
+Geo-Discipline,None,"No question about the ground: people, vehicles, fences, machines or public event sets"
+"Source band, basis",Tested,The study compared or ranked several bands
+"Source band, basis",Spectra,The study read the band from spectra of its recordings
+"Source band, basis",Chosen,"The study set the band in advance, from known physics"

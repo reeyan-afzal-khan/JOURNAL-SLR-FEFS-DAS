@@ -1,0 +1,89 @@
+#import "../template.typ": *
+
+= Feature selection and dimensionality reduction (RQ2) <sec:selection>
+
+Fewer than half of the studies (#n("with_selection") of #n("included")) report any step that removes inputs or shrinks the model. The habit follows the type of feature: 20 of the 29 handcrafted studies include such a step, but only 18 of the 59 learned ones. Even fewer measure what it does. Fourteen give the number of inputs before and after (@fig:reduction), and six compare the same model on both (@tab:reduced).
+
+#fig("reduction", alt: "Dot plot of the number of inputs before and after reduction in fourteen studies")[How far inputs were cut. Number of input values before and after selection or reduction in the fourteen studies that report both. The median cut is #n("cut_median")%.]
+
+== Filter methods
+
+A filter scores each feature without the classifier, by correlation, analysis of variance (ANOVA) or mutual information @guyon2003introduction @peng2005feature. #N("selection/Filter") studies use one. #by("han2025abnormal") combined ANOVA with Pearson correlation to cut 20 tunnel features to 15. #by("almukhametov2026argus") scored 67 trigger features by effect size and class overlap and passed four to a first filter and ten to a second. #by("kozmin2025intelligent") ranked 64 wavelet channels by peak signal-to-noise ratio and kept two. In a mode-based pipeline, weakly correlated modes were discarded before the network saw them @li2025optical.
+
+Filters are fast and independent of the model, which suits long DAS recordings. They judge features one at a time, though, so a pair that is useful only together can be lost, and copies survive unless a check for redundancy follows.
+
+== Wrapper methods
+
+Wrappers search for a good subset by training the classifier again and again, as in recursive feature elimination (RFE) @guyon2002gene and Boruta @kursa2010feature. #N("selection/Wrapper") studies use them. #by("rodriguez2025automatic") applied RFE with gradient boosting to 105 descriptors of channel quality and kept 17. Theirs is the most telling result on selection in this review, because they also tested on arrays that were left out of training. Adding features kept raising the score on familiar arrays, but beyond a small set it lowered the score on unfamiliar ones. Six phase-correlation features that took two to four hours to compute gave no gain and were dropped.
+
+#by("iribas2026physically") removed one spectral property at a time from a set of seven. No single removal cost more than 3.2 points, so each property can be replaced by the others. #by("gkontzis2026hybrid") removed whole blocks, and leaving out seven spatial descriptors cost 7.0 points of balanced accuracy. Wrappers answer the practical question directly, but they are slow, and their answer holds for one classifier on one data set.
+
+== Embedded methods
+
+Embedded methods read importance from the trained model, through split gain in tree ensembles @breiman2001random @chen2016xgboost, sparse weights, or SHapley Additive exPlanations (SHAP) values @lundberg2020local. #N("selection/Embedded") studies rely on them. #by("pan2022cable") kept the four autoregressive coefficients that a random forest used most, out of seven, and lost 0.7 to 1.0 points. #by("sawi2026rapid") went from 127 statistics to 56 by correlation, to six by SHAP, and to three after removing copies. Three of their top six features carried the same information, which exposes the known weakness of importance scores: correlated features share the credit, so a high rank does not prove that a feature is needed.
+
+== Band, channel and mode choice
+
+The simplest reduction is to decide which part of the signal to read. #N("selection/Band, channel or mode choice") studies choose a frequency band, a set of channels or one decomposed mode. Choosing a band or a mode is the only reduction that raised the score in every comparison. Three selected bands gained 53.3 points over the broad band @shi2021recognition, the energy of one mode 10 points over broadband RMS @liu2026full, and one low band cut the error of a pressure estimate to a third @ekechukwu2021well. Three bands picked from the known calls of fin whales were enough for a standard CNN at 95.9% @morellmonzo2026multispectral.
+
+Choosing positions along the fiber is harder. #by("tejedor2021multi") trained on the most active of 400 candidate positions. False alarms fell by eight points, but threat detection lost six. A better class score can hide a worse trade for the operator.
+
+== Projection and learned bottlenecks
+
+Projection replaces the inputs by a few combinations of them. #N("selection/Projection") studies do this, mostly by principal component analysis (PCA). Its effect on accuracy is neutral overall: of #n("pairs/Projection or compression/n") comparisons, #w("pairs/Projection or compression/better") improved, #w("pairs/Projection or compression/worse") got worse and one stayed the same. PCA took 31 rockfall parameters to 14 and gained two points @yuan2024intrusion, took 384 statistics to 59 for a small network that reached 98.6% @chen2023pattern, and cost one point on spectrograms while saving almost no test time @tee2025fiber. A projection still needs every original feature to be computed and mixes physical quantities, so it lightens the classifier but not the extraction, and it weakens interpretation. Partial least squares keeps the directions that relate to the target, which let #by("mishima2026monitoring") track the exposed length of submarine cables.
+
+An autoencoder bottleneck is the learned counterpart (#w("selection/Learned bottleneck") studies). #by("kozmin2025semi") compressed 18,432 values to 288, and #by("hu2024markov") found the code of an image more useful than either the raw series or the image itself. Small encoders suffice. In railway monitoring, one with 1,340 parameters beat a version 235 times larger @xie2023label.
+
+#tbl("reduced", [The same model before and after its input was reduced.],
+  notes: [Scores are accuracy, or macro-F1 where marked F1 and balanced accuracy where marked BA.],
+  (1.55fr, 0.95fr, 1.3fr, 1.55fr, auto), align: (left, left, left, left, right),
+  [Study and model], [Method], [Inputs], [Score (%)], [Change],
+  [#by("pan2022cable"), random forest], [Embedded], [7 → 4], [98.67 → 97.67], [−1.0],
+  [#by("yuan2024intrusion"), neural network], [PCA], [31 → 14], [73.6 → 75.6], [+2.0],
+  [#by("liu2025rapidb"), random forest], [VMD fit], [12,800 → 24], [99.24 → 97.40], [−1.8],
+  [#by("liu2025rapidb"), SVM], [VMD fit], [12,800 → 24], [89.89 → 94.32], [+4.4],
+  [#by("tee2025fiber"), SVM], [PCA], [not reported], [99.6 → 98.6], [−1.0],
+  [#by("tee2025fiber"), nearest neighbor], [PCA], [not reported], [100 → 100], [0.0],
+  [#by("iribas2026physically"), SVM], [Worst single removal], [7 → 6], [98.3 → 95.1 BA], [−3.2],
+  [#by("khan2026event"), LightGBM], [Consensus of eight], [1,002 → 53], [98.90 → 93.08 F1], [−5.8],
+  [#by("khan2026event"), LightGBM], [Consensus of eight], [1,002 → 52], [81.98 → 73.59 F1], [−8.4],
+)
+
+== Selection inside deep networks
+
+A network can be reduced after training. #N("selection/Model compression") studies compress the model itself, by pruning weights, storing them with fewer bits, training a small network to imitate a large one @hinton2015distilling, or searching for a smaller design. The results are striking. Pruning 98.4% of the weights changed no detection of broken wires, though on video from only ten breaks @ma2023yolox. Weights rounded to powers of two ran on an FPGA without loss, as long as the first layer was spared @luo2023real. A student with 30,771 parameters came within 2.3 points of its teacher of 8.2 million on a second data set, where the same student trained without the teacher fell 12 points further @luo2025real. #by("zhang2026lightweight") distilled a vision Transformer to an eighth of its size for 0.7 points.
+
+#N("selection/Masking or token study") studies hide parts of the input and watch the error, which is feature selection in all but name. With half of all patches hidden, a masked autoencoder kept its error at 0.32%. Hiding whole channels raised it to 1.50% and hiding whole time periods to 3.18% @duan2025self. Its successor tolerated 90% of patches hidden and did best on the magnitude of the STFT, without its phase @duan2026cross. The redundancy of DAS data is large, and it is not evenly spread: single patches can go at no cost, whole channels and periods cannot. Attention weights can rank inputs too, yet in one railway study a weighting layer added 0.2 points for 60% more parameters @jiang2026application.
+
+== Trends across applications
+
+#let short = (("Band, channel or mode choice", "band, channel or mode"), ("Model compression", "model compression"), ("Learned bottleneck", "learned bottleneck"), ("Masking or token study", "masking study"))
+#let lowered(t) = { let hit = short.find(p => p.first() == t); if hit != none { hit.last() } else { lower(t) } }
+#tbl("selectionapp", [Selection and reduction by application.],
+  notes: [Steps that share the first place are all listed.],
+  (1.7fr, auto, auto, 2.3fr), align: (left, right, right, left),
+  [Application], [Studies], [With a step], [Most frequent step],
+  ..facts.selection_by_app.map(r => (r.app, str(r.n), [#r.used (#r.pct%)], if r.top.len() > 3 [four kinds, one study each] else [#r.top.map(lowered).join(", ") (#r.count#if r.top.len() > 1 [ each])])).flatten(),
+)
+
+The kind of reduction depends on where the model has to run (@tab:selectionapp). Four of the five studies that compress a network work on pipelines and cables, where alarms have to be raised in real time. Seismology ranks designed descriptors with filters, wrappers and embedded scores. Road traffic hardly selects at all (one study in eight), and perimeter security, the second largest field, is below average too.
+
+== Synthesis
+
+#tbl("selection", wide: true, size: 7.2pt, [Selection and reduction families.],
+  notes: [_n_ is the number of studies; five studies appear in more than one row.],
+  (0.95fr, 1.5fr, 1.05fr, 1.4fr, 1.6fr, 2.0fr, auto), align: (left, left, left, left, left, left, right),
+  [Family], [Representative methods], [What remains], [Main purpose], [Reported effect], [Examples], [_n_],
+  [Filter], [ANOVA, correlation, mutual information, effect size], [Original features], [Remove copies and weak features before training], [Cuts of 25 to 97%], [#by("han2025abnormal"), #by("almukhametov2026argus"), #by("kozmin2025intelligent")], [#n("selection/Filter")],
+  [Wrapper], [Recursive elimination, Boruta, removal of one feature or block], [Original features], [Best subset for one classifier], [105 → 17 with better scores on unseen arrays], [#by("rodriguez2025automatic"), #by("iribas2026physically"), #by("gkontzis2026hybrid")], [#n("selection/Wrapper")],
+  [Embedded], [Split gain, sparse weights, SHAP], [Original features], [Rank features and explain the model], [7 → 4 for 0.7 to 1.0 points], [#by("pan2022cable"), #by("qin2025identification"), #by("sawi2026rapid")], [#n("selection/Embedded")],
+  [Band, channel, mode], [Source band, active channels, one mode], [Part of the signal], [Cut the input before features are computed], [Gains in all comparisons, 8.4 to 53.3 points], [#by("shi2021recognition"), #by("ekechukwu2021well"), #by("liu2026full")], [#n("selection/Band, channel or mode choice")],
+  [Projection], [PCA, partial least squares], [Mixtures of all features], [Decorrelate and shrink the classifier], [Median change 0.0 points], [#by("chen2023pattern"), #by("yuan2024intrusion"), #by("mishima2026monitoring")], [#n("selection/Projection")],
+  [Learned bottleneck], [Autoencoder code], [Learned code], [Compress with few or no labels], [18,432 → 288 values], [#by("kozmin2025semi"), #by("xie2023label"), #by("hu2024markov")], [#n("selection/Learned bottleneck")],
+  [Model compression], [Pruning, quantization, distillation, architecture search], [Fewer or shorter weights], [Run in real time beside the fiber], [−2.3 to 0 points for 87 to 99.6% fewer weights], [#by("ma2023yolox"), #by("luo2025real"), #by("zhang2026lightweight")], [#n("selection/Model compression")],
+  [Masking study], [Hidden patches, SHAP over segments, attention weights], [Evidence on what is used], [Explain the network], [Half of the patches hidden at 0.32% error], [#by("duan2025self"), #by("duan2026cross"), #by("han2025explainable")], [#n("selection/Masking or token study")],
+)
+
+The answer to RQ2 is that selection buys size, speed and readability, not accuracy on familiar data. In all #w("pairs/Feature selection/n") comparisons of a feature subset with the full set, the subset lost, by a median of #pts("pairs/Feature selection/median") points (@tab:reduced). Two of the five come from #named[our own study][one study] @khan2026event, and without them the median is #pts("influential/median/Feature selection") point. Two findings qualify this. Reducing the signal before features are computed, through the choice of band or mode, did raise accuracy. And in the one study that tested unfamiliar arrays, the smaller set was the better one @rodriguez2025automatic. The five losses were measured on data from the same campaigns as the training set, where extra features can help by describing the recording rather than the event.
+
+Two rules of good practice follow. Features should be ranked inside the training folds, because ranking them on all data lets the test set shape the model @ambroise2002selection. And one ranking is not enough. Feature selection is unstable on correlated data @kalousis2007stability @saeys2007review, and we found two studies that address this directly: #by("sawi2026rapid") averaged their models over 500 test sets, and #by("khan2026event") kept only features on which eight methods agreed.

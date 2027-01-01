@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use the data or the code, please cite this repository."
+type: dataset
+title: "Workbook, scripts and figures of a systematic review on feature extraction and selection in distributed acoustic sensing"
+authors:
+  - family-names: Khan
+    given-names: Reeyan Afzal
+    orcid: "https://orcid.org/0009-0009-2547-2067"
+    affiliation: Universiti Teknologi PETRONAS
+  - family-names: Shuhidan
+    given-names: Shuhaida Mohamed
+    orcid: "https://orcid.org/0000-0002-6317-4724"
+    affiliation: Universiti Teknologi PETRONAS
+  - family-names: Shahabudin
+    given-names: Mohd Safuwan
+    orcid: "https://orcid.org/0009-0008-8021-0070"
+    affiliation: Universiti Teknologi PETRONAS
+  - family-names: Paputungan
+    given-names: Irving Vitra
+    orcid: "https://orcid.org/0000-0001-7034-9003"
+    affiliation: "Universiti Teknologi PETRONAS; Universitas Islam Indonesia"
+date-released: "2027-01-01"
+repository-code: "https://github.com/reeyan-afzal-khan/JOURNAL-SLR-FEFS-DAS"
+keywords:
+  - distributed acoustic sensing
+  - feature extraction
+  - feature selection
+  - systematic literature review

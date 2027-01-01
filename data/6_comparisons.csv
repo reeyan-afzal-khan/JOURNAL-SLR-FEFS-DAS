@@ -1,0 +1,117 @@
+﻿No.,Study ID,Citation Key,Comparison,Data or Model,From,To,Metric,Better,Value From,Value To,Size From,Size To,Size Unit,Cost From,Cost To,Cost Unit,Location in Paper
+1,S15,pan2022cable,Feature selection,Out-of-bag,All 7 AR coefficients,4 most used coefficients,Accuracy (%),Higher,98.67,97.67,7,4,features,,,,Sec. 5.2
+2,S15,pan2022cable,Feature selection,10-fold,All 7 AR coefficients,4 most used coefficients,Accuracy (%),Higher,98.99,98.31,7,4,features,,,,Sec. 5.2
+3,S81,khan2026event,Feature selection,BJTU,All descriptors,Consensus of 8 selectors,Macro-F1 (%),Higher,98.90,93.08,1002,53,features,0.062,0.070,ms inference,Table 11
+4,S81,khan2026event,Feature selection,Tomasov,All descriptors,Consensus of 8 selectors,Macro-F1 (%),Higher,81.98,73.59,1002,52,features,0.172,0.145,ms inference,Table 11
+5,S78,iribas2026physically,Feature selection,Main site,Seven spectral descriptors,Least favorable removal of one property,Balanced accuracy (%),Higher,98.3,95.1,7,,features,,,,Sec. 4.2
+6,S41,yuan2024intrusion,Projection or compression,Tunnel,31 parameters,14 principal components,Accuracy (%),Higher,73.6,75.6,31,14,features,,,,Fig. 12
+7,S65,tee2025fiber,Projection or compression,SVM,Spectrogram,Spectrogram after PCA,Accuracy (%),Higher,99.6,98.6,,,features,0.0313,0.0306,s test,"Tables 5, 6"
+8,S65,tee2025fiber,Projection or compression,Random forest,Spectrogram,Spectrogram after PCA,Accuracy (%),Higher,92,91,,,features,0.0308,0.0312,s test,"Tables 7, 8"
+9,S65,tee2025fiber,Projection or compression,KNN,Spectrogram,Spectrogram after PCA,Accuracy (%),Higher,100,100,,,features,0.0302,0.0251,s test,"Tables 9, 10"
+10,S60,liu2025rapidb,Projection or compression,Random forest,Raw window,24 VMD spectral scalars,Accuracy (%),Higher,99.24,97.40,12800,24,values,9.9,0.507,s training,Results table
+11,S60,liu2025rapidb,Projection or compression,SVM,Raw window,24 VMD spectral scalars,Accuracy (%),Higher,89.89,94.32,12800,24,values,155,10.4,s training,Results table
+12,S60,liu2025rapidb,Projection or compression,MLP,Raw window,24 VMD spectral scalars,Accuracy (%),Higher,92.43,93.27,12800,24,values,27.93,0.933,s training,Results table
+13,S60,liu2025rapidb,Projection or compression,LightGBM,Raw window,24 VMD spectral scalars,Accuracy (%),Higher,95.01,95.85,12800,24,values,9.87,0.496,s training,Results table
+14,S60,liu2025rapidb,Projection or compression,CatBoost,Raw window,24 VMD spectral scalars,Accuracy (%),Higher,94.85,93.28,12800,24,values,11.3,0.559,s training,Results table
+15,S60,liu2025rapidb,Projection or compression,XGBoost,Raw window,24 VMD spectral scalars,Accuracy (%),Higher,97.98,96.44,12800,24,values,12.3,0.502,s training,Results table
+16,S56,kozmin2025semi,Projection or compression,Seven sites,Latent trained for reconstruction,Latent trained jointly with the classifier,Accuracy (%),Higher,86.95,97.01,18432,288,values,,,,"Table 3, Sec. 5"
+17,S09,shi2021recognition,Band or mode choice,Field,Broad band,Three bands chosen by annealing,Accuracy (%),Higher,33.57,86.82,,3,bands,,,,Results
+18,S83,liu2026full,Band or mode choice,Plant,Broadband RMS,Energy of one VMD mode,Accuracy (%),Higher,80.3,90.3,1,1,features,,,,Comparison table
+19,S08,ekechukwu2021well,Band or mode choice,"Well, data set 1",Bands above 2 Hz (best average),Band below 2 Hz,R2,Higher,0.83,0.97,1,1,bands,14.2,4.7,psi RMSE,Results
+20,S40,li2024detection,Band or mode choice,Early defects,General feature set,Defect-specific band-power set,Accuracy (%),Higher,86.76,95.14,,,,,,,Table 4
+21,S48,dione2025intrusion,Feature fusion,"Tomasov, CNN",MFCC,MFCC + RDFT + DWT,Accuracy (%),Higher,85.61,83.74,,,,,,,Results
+22,S18,zhang2022otdr,Feature fusion,City pipeline,Frequency branch,"Time and frequency, attention fusion",Accuracy (%),Higher,95.2,98.54,,,,,,,Ablation table
+23,S97,zhang2026mtfnet,Feature fusion,Two installations,Frequency branch,Time and multi-scale frequency,Accuracy (%),Higher,97.61,99.55,,,,,,,Ablation table
+24,S54,jiang2025vibration,Feature fusion,Buried cable,Frequency branch,"Time and frequency, concatenated",Macro-F1 (%),Higher,92.76,93.39,,,,,,,Ablation table
+25,S54,jiang2025vibration,Feature fusion,Manhole,Time branch,"Time and frequency, concatenated",Macro-F1 (%),Higher,90.68,93.66,,,,,,,Ablation table
+26,S74,dione2026dastatformer,Feature fusion,BJTU,Time statistics,"Time, waveform and spectral statistics",Accuracy (%),Higher,99.1,99.48,,,,,,,Fig. 5
+27,S81,khan2026event,Feature fusion,BJTU,Spatial descriptors,All four domains,Macro-F1 (%),Higher,95.42,98.89,61,1002,features,,,,Table 9
+28,S81,khan2026event,Feature fusion,Tomasov,Spatial descriptors,All four domains,Macro-F1 (%),Higher,75.56,81.82,61,1002,features,,,,Table 9
+29,S63,qin2025identification,Feature fusion,Pipeline,Raw signal,Raw signal and 43 features,Accuracy (%),Higher,87.2,95.3,0,43,features,,,,Table 2
+30,S78,iribas2026physically,Feature fusion,Four classes,Seven spectral descriptors,Plus three waveform-shape descriptors,Balanced accuracy (%),Higher,85.6,90.8,7,10,features,,,,Sec. 4.3
+31,S87,qiao2026disturbance,Feature fusion,Open data,CNN features,CNN features and statistics,Accuracy gain (points),Higher,0,2.7,,,,,,,Abstract
+32,S34,zahoor2023automated,Spatial context,Plate,1 channel,18 channels,Accuracy (%),Higher,83.60,91.20,1,18,channels,,,,Table of channels
+33,S77,gkontzis2026hybrid,Spatial context,Stanford,Without spatial descriptors,With 7 spatial descriptors,Balanced accuracy (%),Higher,70.2,77.2,23,30,features,,,,Table 3
+34,S81,khan2026event,Spatial context,BJTU,Without spatial descriptors,With 61 spatial descriptors,Macro-F1 (%),Higher,93.75,98.89,941,1002,features,,,,Sec. 4.7
+35,S81,khan2026event,Spatial context,Tomasov,Without spatial descriptors,With 61 spatial descriptors,Macro-F1 (%),Higher,62.13,81.81,941,1002,features,,,,Sec. 4.7
+36,S53,jeong2025spatiotemporal,Spatial context,Security site,Diffusion without graph,Diffusion with spatial graph,F1K-AUC (%),Higher,81.6,98.2,,,,,,,Ablation table
+37,S79,jeong2026dygnn,Spatial context,Tomasov,9 sensors,17 sensors,Accuracy (%),Higher,89.9,94.0,9,17,channels,1.14,2.16,GFLOPs,Table 6
+38,S50,han2025abnormal,Spatial context,"Tunnel, SVM, 100% load",Single-point features,Features weighted with neighboring points,Accuracy (%),Higher,85.95,97.71,,,,,,,Accuracy table
+39,S51,han2025explainable,Spatial context,Other site,Without channel covariance,With Riemannian covariance,Accuracy (%),Higher,68.19,94.21,,,,,,,Results
+40,S13,ge2022high,Spatial context,Construction,Time signal of one channel,Time-space patch,Accuracy (%),Higher,98.28,99.90,,,,,,,Table 3
+41,S31,xie2023label,Spatial context,Rail perimeter,10 channels,20 channels,F1 (%),Higher,75.5,92.1,10,20,channels,9.57,8.51,s,Table of channel widths
+42,S31,xie2023label,Spatial context,Rail perimeter,20 channels,35 channels,F1 (%),Higher,92.1,62.7,20,35,channels,8.51,13.47,s,Table of channel widths
+43,S33,yao2023vibration,Representation,"12 classes, VGG",STFT,Synchrosqueezed map,Accuracy (%),Higher,88.28,94.14,,,,,,,Table 3
+44,S33,yao2023vibration,Representation,"12 classes, ViT",STFT,Synchrosqueezed map,Accuracy (%),Higher,91.28,93.10,,,,,,,Table 3
+45,S33,yao2023vibration,Representation,"12 classes, ResNet",STFT,Synchrosqueezed map,Accuracy (%),Higher,92.32,96.74,,,,,,,Table 3
+46,S66,tomasov2025advancing,Representation,"Tomasov, CNN",DWT,Reduced DFT,Accuracy (%),Higher,78.48,85.47,,,,,,,Results
+47,S66,tomasov2025advancing,Representation,"Tomasov, CNN",Reduced DFT,MFCC,Accuracy (%),Higher,85.47,85.61,,,,,,,Results
+48,S35,zhirnov2023fiber,Representation,Logistic regression,Wavelet-packet energy,Spectral density,Accuracy (%),Higher,82.29,95.65,,,,,,,Classifier table
+49,S35,zhirnov2023fiber,Representation,Logistic regression,Filter-bank energy,Spectral density,Accuracy (%),Higher,84.33,95.65,,,,,,,Classifier table
+50,S35,zhirnov2023fiber,Representation,Gradient boosting,Wavelet-packet energy,Spectral density,Accuracy (%),Higher,93.61,96.23,,,,,,,Classifier table
+51,S35,zhirnov2023fiber,Representation,Random forest,Wavelet-packet energy,Spectral density,Accuracy (%),Higher,92.02,92.31,,,,,,,Classifier table
+52,S29,luong2023shot,Representation,Urban cable,Sub-band phase,Power spectral density,Accuracy (%),Higher,97.65,98.85,,,,,,,Table 1
+53,S29,luong2023shot,Representation,Urban cable,Power spectral density,Band energy,Accuracy (%),Higher,98.85,98.80,,,,,,,Table 1
+54,S75,duan2026cross,Representation,"BJTU, linear probe",STFT magnitude and phase,STFT magnitude,Error rate (%),Lower,0.81,0.23,,,,,,,Table IV(d)
+55,S19,zhang2022optical,Representation,Fence,Time-frequency image,Waveform image,mAP50 (%),Higher,93.48,98.50,,,,69.9,84.8,FPS,Dataset table
+56,S13,ge2022high,Representation,Construction,Time-frequency image,Time-space patch,Accuracy (%),Higher,97.52,99.90,,,,,,,Table 3
+57,S79,jeong2026dygnn,Representation,Tomasov,Untransformed input,STFT input,Accuracy (%),Higher,75.3,94.0,,,,,,,Table 5
+58,S82,lin2026lightweight,Representation,Two sources,Speech-derived band split,Uniform band split,Accuracy (%),Higher,94.88,97.17,,,,,,,Table 2
+59,S68,zhang2025contrastive,Representation,Laboratory,STFT + CNN,STFT + wavelet convolution,Accuracy (%),Higher,87.3,92.2,,,,,,,Table 2
+60,S96,zhang2026lightweight,Representation,Pipeline,One gray channel,Three-channel encoding,Accuracy (%),Higher,78.32,89.96,,,,,,,Table 9
+61,S26,he2023defect,Handcrafted vs learned,Track defects,"XGBoost, 33 features",1-D ResNet on raw signal,Accuracy (%),Higher,89.34,94.82,33,2330000,features / params,,,,"Tables 4, 5"
+62,S35,zhirnov2023fiber,Handcrafted vs learned,Manholes,"Gradient boosting, spectral density",1-D CNN on raw signal,Accuracy (%),Higher,96.23,98.55,,,,,,,Classifier table
+63,S63,qin2025identification,Handcrafted vs learned,Pipeline,43 features only,Raw signal network,Accuracy (%),Higher,81.5,87.2,,,,,,,Table 2
+64,S66,tomasov2025advancing,Handcrafted vs learned,Tomasov,XGBoost,CNN on MFCC,Accuracy (%),Higher,63.36,85.61,,,,,,,Results
+65,S07,bublin2021event,Handcrafted vs learned,Excavators,"kNN, 100 spectral bins",CNN on images,Accuracy (%),Higher,99.96,99.91,,,,554.63,34.33,us,Results
+66,S81,khan2026event,Handcrafted vs learned,"BJTU, session split","LightGBM, 1,002 features",CNN on raw signal,Macro-F1 (%),Higher,98.90,90.88,1002,7421,features / params,,,,Table 13
+67,S81,khan2026event,Handcrafted vs learned,"Tomasov, block split","LightGBM, 1,002 features",CNN on raw signal,Macro-F1 (%),Higher,81.98,65.55,1002,33200000,features / params,,,,Table 13
+68,S71,benbrahim2026noise,Handcrafted vs learned,"BJTU, released split",SVM,"CNN, 0.073 M parameters",Accuracy (%),Higher,87.42,99.38,,,,,,,Table 3
+69,S71,benbrahim2026noise,Handcrafted vs learned,"BJTU, released split",Random forest,"CNN, 0.073 M parameters",Accuracy (%),Higher,89.15,99.38,,,,,,,Table 3
+70,S74,dione2026dastatformer,Handcrafted vs learned,"BJTU, released split",XGBoost,2-D CNN,Accuracy (%),Higher,94.26,94.0,,,,,,,Table 7
+71,S68,zhang2025contrastive,Handcrafted vs learned,Laboratory,Manual features,Supervised ResNet,Accuracy (%),Higher,82.0,92.5,,,,,,,Table 2
+72,S18,zhang2022otdr,Handcrafted vs learned,City pipeline,"SVM, manual features",CNN + Transformer,Accuracy (%),Higher,84.22,98.54,,,,,,,Comparison table
+73,S97,zhang2026mtfnet,Handcrafted vs learned,Two installations,SVM,1-D CNN,Accuracy (%),Higher,82.30,91.46,,,,,,,Comparison table
+74,S17,yang2022railway,Handcrafted vs learned,Rail,SVM,ResNet,Accuracy (%),Higher,76.0,88.4,,,,,,,Comparison table
+75,S23,chiang2023distributed,Handcrafted vs learned,Five vehicles,"XGBoost, EMD energies",1-D CNN,Accuracy (%),Higher,26,82,,40000,features / params,,,,Results
+76,S47,colares2025fiber,Transformer vs smaller model,Counting,MobileNetV2,ViT,Accuracy (%),Higher,85,87,2390000,86490000,params,2.19,15.86,ms,Table 1
+77,S54,jiang2025vibration,Transformer vs smaller model,Buried cable,1DCNN-BiGRU-AFM,ViT-VSEC,Accuracy (%),Higher,99.64,95.64,760000,50660000,params,1.59,3.74,ms,Comparison table
+78,S54,jiang2025vibration,Transformer vs smaller model,Manhole,1DCNN-BiGRU-AFM,ViT-VSEC,Accuracy (%),Higher,99.93,99.60,760000,50660000,params,1.42,3.49,ms,Comparison table
+79,S73,corsaro2026transformer,Transformer vs smaller model,Campi Flegrei,U-Net,U-Net with one Transformer block,P-wave F1 (%),Higher,85,88,,,,,,,Table 2
+80,S73,corsaro2026transformer,Transformer vs smaller model,Campi Flegrei,U-Net,TransUNet,P-wave F1 (%),Higher,85,76,,,,,,,Table 2
+81,S63,qin2025identification,Transformer vs smaller model,Pipeline,1-D CNN,Transformer (lite),Accuracy (%),Higher,94.6,93.9,,,,,,,Model table
+82,S76,gao2026nanonet,Transformer vs smaller model,BJTU,Searched CNN,DAS-MAE Transformer,Accuracy (%),Higher,99.68,99.68,1391,28000000,params,,,,Fig. 2
+83,S76,gao2026nanonet,Transformer vs smaller model,Damage prevention,Searched CNN,DAS-MAE Transformer,Accuracy (%),Higher,98.19,95.00,1224,28000000,params,,,,Fig. 2
+84,S48,dione2025intrusion,Transformer vs smaller model,Tomasov,CNN on three features,DASViT1D on three features,Accuracy (%),Higher,83.74,93.5,,,,,,,Results
+85,S81,khan2026event,Transformer vs smaller model,"Tomasov, block split",S2-DyGNN,DAStatFormer,Accuracy (%),Higher,77.59,78.83,56000,16100000,params,,,,Table 15
+86,S61,luo2025real,Model compression,Second data set,Teacher ResNet-34,Distilled 4-layer CNN,Accuracy (%),Higher,97.67,95.39,8164803,30771,params,,,,Results
+87,S96,zhang2026lightweight,Model compression,Pipeline,Teacher ViT,Distilled student,Accuracy (%),Higher,88.65,87.96,2880000,370000,params,,,,Table 5
+88,S30,ma2023yolox,Model compression,PCCP,YOLOXs,Pruned YOLOXs,F1 (%),Higher,100,100,8619648,133629,params,30,32,FPS,Comparison table
+89,S31,xie2023label,Model compression,Rail perimeter,Three-layer autoencoder,One-layer autoencoder,F1 (%),Higher,79.1,86.5,314720,1340,params,,,s,Table of depth
+90,S90,shi2026gait,Model compression,Gait,Masked autoencoder,HOG target,Accuracy (%),Higher,96.86,96.86,111750000,97250000,params,,,,Results
+91,S28,luo2023real,Model compression,Second data set,32-bit ResNet-18,Shift-quantized network,Accuracy (%),Higher,99.20,99.20,,,,,,,Table III
+92,S43,zhan2024with,Window length,Earthquakes,5 s,10 s,Accuracy (%),Higher,88.29,93.15,5,10,s,,,,Results
+93,S43,zhan2024with,Window length,Earthquakes,10 s,15 s,Accuracy (%),Higher,93.15,93.96,10,15,s,,,,Results
+94,S43,zhan2024with,Window length,Earthquakes,15 s,20 s,Accuracy (%),Higher,93.96,93.88,15,20,s,,,,Results
+95,S13,ge2022high,Transfer to new data,One week later,Same campaign,Later campaign,Accuracy (%),Higher,99.90,99.20,,,,,,,"Tables 3, 4"
+96,S13,ge2022high,Transfer to new data,"One week later, other CNN",Same campaign,Later campaign,Accuracy (%),Higher,98.76,65.83,,,,,,,Table 5
+97,S98,zhang2026support,Transfer to new data,Next day,Development set,Second day,Accuracy (%),Higher,99.56,92.13,,,,,,,Sec. 2.8
+98,S61,luo2025real,Transfer to new data,"Second site, no distillation",Cross-validation,Second data set,Accuracy (%),Higher,99.69,83.41,,,,,,,Results
+99,S61,luo2025real,Transfer to new data,"Second site, distilled",Cross-validation,Second data set,Accuracy (%),Higher,99.61,95.39,,,,,,,Results
+100,S51,han2025explainable,Transfer to new data,Other site,Metro construction,Gas pipeline,Accuracy (%),Higher,98.43,94.21,,,,,,,Results
+101,S73,corsaro2026transformer,Transfer to new data,Other array,Campi Flegrei,Reykjanes,P-wave F1 (%),Higher,88,77,,,,,,,Table 2
+102,S81,khan2026event,Transfer to new data,Later dates,Session split,Leave one date out,Accuracy (%),Higher,99.06,86.81,,,,,,,Table 14
+103,S81,khan2026event,Transfer to new data,Other recordings,Block split,Leave one recording out,Accuracy (%),Higher,90.71,63.85,,,,,,,Table 14
+104,S81,khan2026event,Transfer to new data,Other system,BJTU (4 classes),Tomasov (4 classes),Accuracy (%),Higher,95.93,14.41,,,,,,,Table 14
+105,S23,chiang2023distributed,Transfer to new data,Other task,Intrusion events (D101),Vehicle identity,Accuracy (%),Higher,95.90,26,,,,,,,Results
+106,S81,khan2026event,Split protocol,Tomasov CNN,"Block split, no shared samples",Random split of overlapping windows,Accuracy (%),Higher,68.74,95.01,,,,,,,Table 13
+107,S81,khan2026event,Split protocol,Tomasov GAT,"Block split, no shared samples",Random split of overlapping windows,Accuracy (%),Higher,77.33,95.70,,,,,,,Table 16
+108,S81,khan2026event,Split protocol,Tomasov S2-DyGNN,"Block split, no shared samples",Random split of overlapping windows,Accuracy (%),Higher,77.59,90.60,,,,,,,Table 16
+109,S81,khan2026event,Split protocol,Tomasov GCN,"Block split, no shared samples",Random split of overlapping windows,Accuracy (%),Higher,69.61,80.23,,,,,,,Table 16
+110,S81,khan2026event,Split protocol,Tomasov DAStatFormer,"Block split, no shared samples",Random split of overlapping windows,Accuracy (%),Higher,78.83,89.38,,,,,,,Table 16
+111,S81,khan2026event,Split protocol,Tomasov DASViT1D,"Block split, no shared samples",Random split of overlapping windows,Accuracy (%),Higher,57.15,63.63,,,,,,,Table 16
+112,S81,khan2026event,Split protocol,BJTU GAT,Whole recording sessions held out,Random split,Accuracy (%),Higher,96.28,98.32,,,,,,,Table 16
+113,S81,khan2026event,Split protocol,BJTU S2-DyGNN,Whole recording sessions held out,Random split,Accuracy (%),Higher,84.14,82.18,,,,,,,Table 16
+114,S81,khan2026event,Split protocol,BJTU GCN,Whole recording sessions held out,Random split,Accuracy (%),Higher,97.95,91.70,,,,,,,Table 16
+115,S81,khan2026event,Split protocol,BJTU DAStatFormer,Whole recording sessions held out,Random split,Accuracy (%),Higher,97.67,98.57,,,,,,,Table 16
+116,S81,khan2026event,Split protocol,BJTU DASViT1D,Whole recording sessions held out,Random split,Accuracy (%),Higher,83.58,82.96,,,,,,,Table 16

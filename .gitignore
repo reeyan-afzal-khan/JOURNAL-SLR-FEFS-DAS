@@ -1,0 +1,16 @@
+# Python, Jupyter, Excel, Windows
+__pycache__/
+.ipynb_checkpoints/
+~$*
+Thumbs.db
+desktop.ini
+
+# kept on the authors' computer: source material with licensed database exports, earlier editions, exports
+/REVIEW PAPER - Feature Extraction & Feature Selection/
+/archive/
+/output/
+
+# notes for the authors, and copies that build.ps1 -Submission writes again
+/submission/*.md
+/submission/manuscript-named.*
+/submission/Supplementary_File_*

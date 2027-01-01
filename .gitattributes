@@ -1,0 +1,2 @@
+# keep every file byte for byte, so that the checks also pass in a fresh copy
+* -text
