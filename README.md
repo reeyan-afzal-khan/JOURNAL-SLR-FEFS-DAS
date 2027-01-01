@@ -2,8 +2,8 @@
 
 Data, code and manuscript of a systematic literature review. Distributed acoustic sensing (DAS) turns an optical fiber into thousands of vibration sensors, and the models that read its data are growing from small classifiers into Transformers. This review asks which features such models need and which can be discarded.
 
-> **A systematic review on feature extraction and selection in distributed acoustic sensing data: Enabling lightweight and efficient learning across applications**
-> Reeyan Afzal Khan, Shuhaida Mohamed Shuhidan, Mohd Safuwan Shahabudin, Irving Vitra Paputungan
+> **A systematic review on feature extraction and selection in distributed acoustic sensing data: Enabling lightweight and efficient learning across applications**<br>
+> Reeyan Afzal Khan, Shuhaida Mohamed Shuhidan, Mohd Safuwan Shahabudin, Irving Vitra Paputungan<br>
 > Manuscript prepared for *Geodata and AI* (Elsevier), January 2027. It has not been peer reviewed.
 
 From 878 records, 99 open-access studies from 2020 to 2026 were included, 48 of them on questions about the ground or structures in it. The verdicts rest on 98 findings about 17 feature families and on 116 comparisons in which a study changed one element at a time.
@@ -24,7 +24,7 @@ From 878 records, 99 open-access studies from 2020 to 2026 were included, 48 of 
 | [DAS-SLR-Workbook.xlsx](DAS-SLR-Workbook.xlsx) | Every stage of the review in 30 sheets, with live counts. Start with the sheet *Readme* |
 | [scripts/lean_features.py](scripts/lean_features.py) | The twelve starting features as one function that needs only NumPy |
 | [submission/](submission) | The files for the journal: anonymized manuscript in LaTeX, title page, highlights, figures |
-| [notebooks/DAS-SLR-Charts.ipynb](notebooks/DAS-SLR-Charts.ipynb) | Interactive charts |
+| [notebooks/DAS-SLR-Charts.ipynb](notebooks/DAS-SLR-Charts.ipynb) | Interactive charts. Open it in VS Code or Jupyter, because GitHub does not display them |
 
 ## The twelve features
 
@@ -44,7 +44,7 @@ The structure follows the open workflow of Al-Selwi et al. ([RNN-LSTM-SLR](https
 | Stage | Sheet | Records |
 |---|---|---|
 | Identification | 1 Identification | 878 from Web of Science, Scopus, IEEE Xplore, OpenAlex and Europe PMC |
-| Screening | 2 Screening | 328 titles and abstracts, rated twice |
+| Screening | 2 Screening | 328 titles and abstracts, rated on two questions |
 | Eligibility | 3 Eligibility | 174 reports sought, 108 read, four quality questions |
 | Inclusion | 4 Included | 99 studies with 63 fields each |
 
