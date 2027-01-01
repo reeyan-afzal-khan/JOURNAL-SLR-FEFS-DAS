@@ -102,7 +102,7 @@ def fig_pipeline():
             a.set_xlim(-.1, 7.8), a.set_ylim(-.2, 3.4)
     # --- select
     x0, w0 = cols[2]
-    groups = [("Keep", KEEP, "✓", ("Source-band energy", "Spatial context", "Learned compact code")), ("Conditional", COND, "~", ("Envelope energy", "Wavelets, MFCC", "Decomposed modes")), ("Discard first", DROP, "×", ("Phase components", "Other sub-bands"))]
+    groups = [("Keep", KEEP, "✓", ("Source-band energy", "Spatial context")), ("Conditional", COND, "~", ("Learned compact code", "Envelope energy", "Wavelets, MFCC")), ("Discard first", DROP, "×", ("Other sub-bands", "Phase components", "Channel number"))]
     y = 60.4
     for t, c, g, items in groups:
         ax.text(x0 + 7.6, y, t, fontsize=7.4, fontweight="bold", va="center")
@@ -219,7 +219,7 @@ def fig_landscape():
         base += v
     for x, k in zip(yrs, base):
         ax.text(x, k + .6, int(k), ha="center", va="bottom", fontsize=7.2, fontweight="bold")
-    ax.set_xticks(yrs), ax.set_ylim(0, max(34, 1.1 * base.max())), ax.grid(axis="y"), ax.set_yticks(range(0, 31, 10)), ax.spines["left"].set_visible(False)
+    ax.set_xticks(yrs), ax.set_ylim(0, max(34, 1.1 * base.max())), ax.grid(axis="y"), ax.set_yticks(range(0, int(base.max()) + 1, 10)), ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", labelsize=7, colors=TEXT2)
     panel(ax, "a", "Studies per year")
     ax = fig.add_axes([.500, .10, .220, .70])
@@ -245,7 +245,7 @@ def fig_landscape():
     ax.barh(y, v, .66, color=[ACCESS] * 6 + ["#aebac4"], **WHITE)
     for a, b in zip(y, v):
         ax.text(b + 1, a, b, va="center", fontsize=7.2, fontweight="bold")
-    ax.set_yticks(y, lab), ax.set_xlim(0, 1.25 * max(v)), ax.set_xticks([0, 25, 50]), ax.grid(axis="x"), ax.spines["left"].set_visible(False)
+    ax.set_yticks(y, lab), ax.set_xlim(0, 1.25 * max(v)), ax.set_xticks(range(0, max(v) + 1, 25 if max(v) < 80 else 40)), ax.grid(axis="x"), ax.spines["left"].set_visible(False)
     panel(ax, "c", "Countries")
     fig.legend(handles=[Patch(fc=c, label=f"{t} features") for t, c in FTYPE.items()], loc="upper left", bbox_to_anchor=(.025, 1.005), ncol=3)
     return save(fig, "landscape")
@@ -256,7 +256,7 @@ def fig_sunburst():
     C = book()["inc"]
     fig, ax = plt.subplots(figsize=(SINGLE, 70 * MM))
     fig.subplots_adjust(0, 0, 1, 1)
-    ax.set_aspect("equal"), ax.axis("off"), ax.set_xlim(-1.98, 1.72), ax.set_ylim(-1.457, 1.457)
+    ax.set_aspect("equal"), ax.axis("off"), ax.set_xlim(-2.07, 1.72), ax.set_ylim(-1.492, 1.492)
     n = len(C)
     short = {"Support vector machine": "SVM", "Autoencoder or generative": "Autoencoder", "Hidden Markov model": "HMM", "Gaussian mixture": "GMM", "Shallow neural network": "Shallow net", "Recurrent network": "Recurrent", "Learned threshold": "Threshold",
              "Logistic regression": "Logistic", "Graph network": "Graph net", "CNN + recurrent": "CNN + RNN", "Self-supervised": "Self-superv."}
@@ -269,9 +269,8 @@ def fig_sunburst():
         mid = np.deg2rad(ang - a / 2)
         ax.text(.555 * np.cos(mid), .555 * np.sin(mid), f"{t.replace('Handcrafted', 'Hand-\ncrafted')}\n{len(sub)}", color="white", ha="center", va="center", fontsize=7, fontweight="bold", linespacing=1.1)
         cnt = Counter(sub["Model Family"]).most_common()
-        least = 3 if t == "Learned" else 2
-        big = [(k, v) for k, v in cnt if v >= least]
-        one = [k for k, v in cnt for _ in range(v) if v < least]
+        big = [(k, v) for k, v in cnt if v >= 3]
+        one = [k for k, v in cnt for _ in range(v) if v < 3]
         if one:
             big.append((f"{len(one)} other" if len(one) > 1 else short.get(one[0], one[0]), len(one)))
         st = ang
@@ -304,7 +303,8 @@ def fig_taxonomy():
              ("None", "No such step", "all inputs kept")]
     W, H = 181.9, 84.6
     fig, ax = canvas(W, H)
-    row, top, k = 7.55, 71.2, 27 / 70
+    row, top = 7.55, 71.2
+    k = 28.5 / max(sum(v.values()) for t in (f["domain_ftype"], f["selection_ftype"]) for v in t.values())       # millimeters per study
     for x0, w, head, rows, table in ((.5, 89, "(a) Feature extraction", left, f["domain_ftype"]), (92.4, 89, "(b) Selection and reduction", right, f["selection_ftype"])):
         box(ax, x0, .8, w, H - 8.4, fc=PANEL, ec="#dbe3ea", r=1.6, z=1)
         ax.text(x0 + 1, H - 3.6, head, fontsize=8.4, fontweight="bold", color=INK, va="center")
@@ -361,7 +361,7 @@ def fig_evidencemap():
 # ---------------------------------------------------------------- 6 scorecard
 ACTION = {
     "Band energy in the source band": "Set one to three bands from the physics.",
-    "Learned compact code": "Train it on the task, not reconstruction.",
+    "Learned compact code": "Pays with few labels. Train it on the task.",
     "Spatial and cross-channel context": "Use only channels that the event reaches.",
     "Time-frequency images": "Useful when the spectrum drifts in time.",
     "Mode decomposition (EMD, VMD)": "Keep one mode, if latency allows.",
@@ -373,9 +373,9 @@ ACTION = {
     "Other image encodings": "Try a small raw-signal network first.",
     "Sub-bands outside the source band": "Filter or decimate them away.",
     "Phase components": "Drop STFT phase and phase correlation.",
-    "Entropy": "Promising. Needs more tests.",
+    "Entropy": "A feature to try, not a rule to pick modes.",
     "Autoregressive coefficients": "One study. Needs more tests.",
-    "Zero-crossing rate": "One study. Cheap to test.",
+    "Zero-crossing rate": "Two studies. Cheap to test.",
     "Location and acquisition identity": "Not as input: it leaks the recording.",
 }
 
@@ -399,7 +399,9 @@ def fig_scorecard():
                 ax.text(x, a - .02, v, ha="center", va="center", color=INK if v == r["neutral"] and x == 0 else "white", fontsize=7)
     ax.set_yticks(y, [r["family"].replace("Time-f", "Time–f") for r in R]), ax.set_ylim(y.min() - .7, y.max() + .65)
     left, right = (max(r["neutral"] / 2 + r[k] for r in R) for k in ("against", "supports"))
-    ax.set_xlim(-max(6.8, left + .5), max(12.6, right + .6)), ax.set_xticks([-5, 0, 5, 10], ["5", "0", "5", "10"]), ax.grid(axis="x"), ax.spines["left"].set_visible(False)
+    ax.set_xlim(-max(6.8, left + .5), max(12.6, right + .6))
+    t = list(range(-5 * int(left // 5), int(right) + 1, 5))
+    ax.set_xticks(t, [str(abs(v)) for v in t]), ax.grid(axis="x"), ax.spines["left"].set_visible(False)
     ax.text(-.6, -.062, "Against", transform=ax.get_xaxis_transform(), ha="right", va="center", fontsize=7, color=TEXT2), ax.text(.6, -.062, "In support", transform=ax.get_xaxis_transform(), ha="left", va="center", fontsize=7, color=TEXT2)
     top = y.max() + 1.15
     tr = ax.get_yaxis_transform()
@@ -429,7 +431,7 @@ def fig_bands():
     B, I = d["bands"], d["inc"].set_index("Study ID")["Label"]
     tone = {"Tested": (DARK, "Compared with other bands"), "Spectra": ("#4f93c4", "Read from spectra"), "Chosen": ("#aebac4", "Set in advance")}
     left, n = .06, len(B)
-    high = 17 + 6 * n                              # millimeters: the legend, the axis and two lines of text per row
+    high = 17 + 5.7 * n                            # millimeters: the legend, the axis and two lines of text per row
     fig, ax = plt.subplots(figsize=(SINGLE, high * MM))
     fig.subplots_adjust(left=.475, right=.97, top=1 - 7.8 / high, bottom=9.2 / high)
     for i, (_, r) in enumerate(B.iloc[::-1].iterrows()):
@@ -442,8 +444,8 @@ def fig_bands():
                 ax.barh(i, e[k + 1] - e[k], .5, left=e[k], color=c, alpha=min(1, .06 + 1.25 * (k / 58) ** 1.5), zorder=3, lw=0)
         ax.text(-.03, i + .22, r["Target"], transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=7)
         ax.text(-.03, i - .23, I[r["Study ID"]], transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=7, color=TEXT2)
-        before = lo == lo and hi > 100             # the shaded range takes the room on the right
-        ax.text(lo / 1.25 if before else hi * 1.25, i, f"{'< ' if lo != lo else f'{lo:g}–'}{hi:,g} Hz", ha="right" if before else "left", va="center", fontsize=7, color=INK, zorder=4)
+        before, inside = lo == lo and hi > 100, lo != lo and hi > 300             # the shaded range takes the room on the right
+        ax.text(lo / 1.25 if before else .075 if inside else hi * 1.25, i, f"{'< ' if lo != lo else f'{lo:g}–'}{hi:,g} Hz", ha="right" if before else "left", va="center", fontsize=7, color=INK, zorder=4)
     ax.axvspan(4e3, 1e4, color="#f6ddd0", zorder=.5, lw=0)
     ax.text(6.3e3, n / 2 - .5, "highest frequency in the two common benchmarks", rotation=90, ha="center", va="center", fontsize=7, color="#8a4516")
     ax.set_xscale("log"), ax.set_xlim(left, 1.3e4), ax.set_ylim(-.6, n - .4), ax.minorticks_off(), ax.set_yticks([])
@@ -506,15 +508,17 @@ HOW = {"ekechukwu2021well": "best single band", "pan2022cable": "forest importan
        "yuan2024intrusion": "PCA", "han2025abnormal": "ANOVA, correlation", "kozmin2025intelligent": "wavelet channel rank",
        "kozmin2025semi": "joint autoencoder", "liu2025rapidb": "VMD spectral scalars", "rodriguez2025automatic": "RFE with XGBoost",
        "almukhametov2026argus": "effect size, overlap", "gkontzis2026hybrid": "PCA", "khan2026event": "consensus of eight",
-       "sawi2026rapid": "correlation, SHAP", "zhang2026pipeline": "t-SNE screening"}
+       "sawi2026rapid": "correlation, SHAP", "zhang2026pipeline": "t-SNE screening", "peng2020distributed": "sparse autoencoder",
+       "chien2023automatic": "autoencoder", "yang2023real": "PCA", "rahman2024remote": "ANOVA", "liu2026calstack": "ANOVA, PCA"}
 
 
 def fig_reduction():
     C = book()["inc"].dropna(subset=["Features Before", "Features After"])
     rows = [(r["Label"], HOW[r["Citation Key"]], r["Features Before"], r["Features After"]) for _, r in C.iterrows()]
     rows.sort(key=lambda r: r[3] / r[2], reverse=True)
-    fig, ax = plt.subplots(figsize=(SINGLE, 106 * MM))
-    fig.subplots_adjust(left=.43, right=.895, top=.93, bottom=.085)
+    high = 17 + 5.9 * len(rows)                    # millimeters: the legend, the axis and two lines of text per row
+    fig, ax = plt.subplots(figsize=(SINGLE, high * MM))
+    fig.subplots_adjust(left=.43, right=.895, top=1 - 7.6 / high, bottom=9.2 / high)
     for i, (l, h, b, a) in enumerate(rows):
         ax.plot([a, b], [i, i], color="#b9cfe0", lw=2.4, zorder=2)
         ax.scatter([b], [i], s=24, color="white", edgecolor=TEXT2, linewidth=1, zorder=3)
@@ -541,8 +545,8 @@ def fig_size():
     for k, (c, m) in st.items():
         g = B[B["Model Class"] == k]
         ax.scatter(g["Parameters"].astype(float), err(g), s=36 if m != "D" else 26, color=c, marker=m, edgecolor="white" if k != "Classical" else TEXT2, linewidth=.7 if k != "Classical" else 1, zorder=3, label=k)
-    lab = {"DAS-NanoNet": (-5, 6, "left"), "DAS-MAE": (3, 6, "center"), "DAStatFormer": (0, -11, "center"), "CNN baseline": (0, -11, "center"), "CNN-KAN": (0, 6, "center"), "Φ-GLMAE": (0, 6, "center"), "ResNet-18": (6, -5.5, "left"), "SE-ResNet": (6, 1, "left"),
-           "Pure KAN": (-6, -2.5, "right"), "CNN-LSTM": (6, -2.5, "left"), "LSTM": (6, -2.5, "left"), "SVM": (6, -2.5, "left"), "Random forest": (6, -2.5, "left")}
+    lab = {"DAS-NanoNet": (-5, 6, "left"), "DAS-MAE": (5, 5, "center"), "DAStatFormer": (0, -11, "center"), "CNN baseline": (0, -11, "center"), "CNN-KAN": (0, 6, "center"), "Φ-GLMAE": (-5.5, -2, "right"), "ResNet-18": (6, -5.5, "left"), "SE-ResNet": (6, 1, "left"),
+           "STFMambaFormer": (5, .5, "left"), "Pure KAN": (-6, -2.5, "right"), "CNN-LSTM": (6, -2.5, "left"), "LSTM": (6, -2.5, "left"), "SVM": (6, -2.5, "left"), "Random forest": (6, -2.5, "left")}
     for _, r in B.iterrows():
         dx, dy, ha = lab[r["Model"]]
         ax.annotate(r["Model"], (float(r["Parameters"]), 100 - float(r["Accuracy (%)"])), xytext=(dx, dy), textcoords="offset points", fontsize=7, ha=ha, color=INK)
@@ -579,7 +583,7 @@ def fig_generalization():
               loc="lower left", bbox_to_anchor=(-.03, 1.0), ncol=3, borderpad=.2)
     ax = fig.add_axes([.745, .13, .200, .68])
     I = d["inc"].set_index("Study ID")["Label"]
-    T = P[P["Comparison"] == "Transfer to new data"]
+    T = P[(P["Comparison"] == "Transfer to new data") & (P["Citation Key"] != TWELVE)]
     name = {"One week later": "one week later", "One week later, other CNN": "one week later, other CNN", "Next day": "next day", "Second site, no distillation": "second site", "Second site, distilled": "second site, distilled", "Other site": "other site", "Other array": "other array",
             "Later dates": "date left out", "Other recordings": "recording left out", "Other system": "other data, 4 classes", "Other task": "other task"}
     rows = sorted(((I[r["Study ID"]], name[r["Data or Model"]], float(r["Value From"]), float(r["Value To"])) for _, r in T.iterrows()), key=lambda r: r[2] - r[3], reverse=True)
@@ -596,6 +600,30 @@ def fig_generalization():
     return save(fig, "generalization")
 
 
+# ---------------------------------------------------------------- twelve networks at home and elsewhere
+TWELVE = "rahaman2026deep"
+
+
+def fig_secondsite():
+    P = book()["pairs"]
+    T = P[(P["Comparison"] == "Transfer to new data") & (P["Citation Key"] == TWELVE)]
+    rows = sorted(((r["Data or Model"].split(", ", 1)[1], float(r["Value From"]), float(r["Value To"])) for _, r in T.iterrows()), key=lambda r: r[2])
+    fig, ax = plt.subplots(figsize=(SINGLE, 70 * MM))
+    fig.subplots_adjust(left=.395, right=.90, top=.90, bottom=.135)
+    ax.axvline(50, color="#9aa5ae", lw=.8, ls=(0, (3, 2)), zorder=1)
+    for i, (l, a, b) in enumerate(rows):
+        ax.plot([a, b], [i, i], color="#b9cfe0", lw=2, zorder=2)
+        ax.scatter([a], [i], s=22, color="white", edgecolor=TEXT2, linewidth=1, zorder=3)
+        ax.scatter([b], [i], s=26, color=LEARN, edgecolor="white", linewidth=.6, zorder=4)
+        ax.text(1.13, i, r1(b), transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=7)
+    ax.text(51, 5.5, "guessing", fontsize=7, color=TEXT2, ha="left", va="center")
+    ax.set_yticks(range(len(rows)), [l[0].upper() + l[1:] for l, _, _ in rows], fontsize=7.1), ax.set_ylim(-.6, len(rows) - .4)
+    ax.set_xlim(46, 102), ax.set_xticks([50, 60, 70, 80, 90, 100]), ax.grid(axis="x"), ax.spines["left"].set_visible(False)
+    ax.set_xlabel("Balanced accuracy (%)")
+    fig.legend(handles=[Line2D([], [], marker="o", ls="", mfc="white", mec=TEXT2, ms=5, label="Site of the training data"), Line2D([], [], marker="o", ls="", color=LEARN, mec="white", ms=5.4, label="Second site")], loc="upper left", bbox_to_anchor=(.30, 1.005), ncol=2)
+    return save(fig, "second-site")
+
+
 # ---------------------------------------------------------------- 11 validation and openness
 def fig_validation():
     C = book()["inc"]
@@ -610,10 +638,10 @@ def fig_validation():
             v = np.array([((C["Year"] == y) & (C[col] == k)).sum() for y in yrs])
             ax.bar(yrs, v, .66, bottom=base, color=c, label=lab, **WHITE)
             for x, b, n in zip(yrs, base, v):
-                if n >= 3:
+                if n >= 4:
                     ax.text(x, b + n / 2, n, ha="center", va="center", fontsize=7, color=INK if c == "#c5ced6" else "white")
             base += v
-        ax.set_xticks(yrs), ax.set_ylim(0, max(31.5, 1.03 * base.max())), ax.set_yticks([0, 10, 20, 30]), ax.grid(axis="y"), ax.spines["left"].set_visible(False)
+        ax.set_xticks(yrs), ax.set_ylim(0, max(31.5, 1.03 * base.max())), ax.set_yticks(range(0, int(base.max()) + 1, 10)), ax.grid(axis="y"), ax.spines["left"].set_visible(False)
         ax.tick_params(axis="y", labelsize=7, colors=TEXT2), ax.tick_params(axis="x", labelbottom=True)
         ax.set_title(f"({l}) {title}", pad=20)
         ax.legend(loc="lower left", bbox_to_anchor=(-.03, 1.0), ncol=4, columnspacing=.9, borderpad=0.2, fontsize=7)
@@ -673,7 +701,7 @@ def fig_framework():
     return save(fig, "framework")
 
 
-FIGS = {f.__name__[4:]: f for f in (fig_pipeline, fig_prisma, fig_landscape, fig_sunburst, fig_taxonomy, fig_evidencemap, fig_scorecard, fig_bands, fig_comparisons, fig_reduction, fig_size, fig_generalization, fig_validation, fig_framework)}
+FIGS = {f.__name__[4:]: f for f in (fig_pipeline, fig_prisma, fig_landscape, fig_sunburst, fig_taxonomy, fig_evidencemap, fig_scorecard, fig_bands, fig_comparisons, fig_reduction, fig_size, fig_generalization, fig_secondsite, fig_validation, fig_framework)}
 
 
 def run(name):

@@ -1,104 +1,150 @@
 ﻿No.,Study ID,Citation Key,Feature Family,Verdict,Evidence Type,Finding
-1,S65,rodriguez2025automatic,Amplitude and energy,Supports,Selection,RMS-envelope measures ranked highest and stayed in the 17-feature set
-2,S42,yuan2024intrusion,Amplitude and energy,Supports,PCA loading,"Amplitude, mean amplitude and energy carried the largest weight"
-3,S76,dione2026dastatformer,Amplitude and energy,Supports,Ablation,Time statistics alone reached 99.1 of 99.48
-4,S102,zhang2026pipeline,Amplitude and energy,Supports,Class separation,Short-time energy kept after screening
-5,S24,corera2023long,Amplitude and energy,Supports,Physical,Peak-to-peak amplitude separates vehicle classes by weight
-6,S92,sawi2026rapid,Amplitude and energy,Supports,Selection,Maximum strain and wavelet power survived SHAP ranking
-7,S51,han2025abnormal,Amplitude and energy,Neutral,Selection,Variance and standard deviation dropped as copies of RMS
-8,S80,gkontzis2026hybrid,Amplitude and energy,Against,Ablation,Energy alone reached 64.0 of 77.2
-9,S86,liu2026full,Amplitude and energy,Against,Comparison,Broadband RMS 10 points below band-limited energy
-10,S72,almukhametov2026argus,Amplitude and energy,Neutral,Selection,No amplitude feature among the four chosen
+1,S83,rodriguez2025automatic,Amplitude and energy,Supports,Selection,RMS-envelope measures ranked highest and stayed in the 17-feature set
+2,S57,yuan2024intrusion,Amplitude and energy,Supports,PCA loading,"Amplitude, mean amplitude and energy carried the largest weight"
+3,S97,dione2026dastatformer,Amplitude and energy,Supports,Ablation,Time statistics alone reached 99.1 of 99.48
+4,S131,zhang2026pipeline,Amplitude and energy,Supports,Class separation,Short-time energy kept after screening
+5,S29,corera2023long,Amplitude and energy,Supports,Physical,Peak-to-peak amplitude separates vehicle classes by weight
+6,S118,sawi2026rapid,Amplitude and energy,Supports,Selection,Maximum strain and wavelet power survived SHAP ranking
+7,S67,han2025abnormal,Amplitude and energy,Neutral,Selection,Variance and standard deviation dropped as copies of RMS
+8,S101,gkontzis2026hybrid,Amplitude and energy,Against,Ablation,Energy alone reached 64.0 of 77.2
+9,S109,liu2026full,Amplitude and energy,Against,Comparison,Broadband RMS 10 points below band-limited energy
+10,S93,almukhametov2026argus,Amplitude and energy,Neutral,Selection,No amplitude feature among the four chosen
 11,S02,dumont2020deep,Amplitude and energy,Against,Exploration,Amplitude distribution could not separate useful waves
-12,S41,yu2024daseventnet,Amplitude and energy,Against,Comparison,"A trigger on the ratio of short-term to long-term signal level (STA/LTA) found 1,309 events and the network 7,058"
-13,S68,yu2025time,Amplitude and energy,Neutral,Comparison,"With one bit per pixel, time-space images stayed within 0.4 points of gray levels at every image size"
-14,S65,rodriguez2025automatic,Shape factors and higher moments,Supports,Selection,Impulse factor and clearance factor among the top features
-15,S102,zhang2026pipeline,Shape factors and higher moments,Supports,Class separation,Kurtosis kept
-16,S102,zhang2026pipeline,Shape factors and higher moments,Against,Class separation,Skewness removed
-17,S51,han2025abnormal,Shape factors and higher moments,Neutral,Selection,"Shape factor, kurtosis and clearance factor dropped as redundant; crest and impulse factor kept"
-18,S01,abufana2020variational,Shape factors and higher moments,Against,Performance,"Variance, skewness and kurtosis alone stayed below 80%"
-19,S80,gkontzis2026hybrid,Shape factors and higher moments,Neutral,Comparison,RMS and kurtosis alone retrieved events far worse than the full set
-20,S81,iribas2026physically,Shape factors and higher moments,Supports,Ablation,Three waveform-shape features added 5.2 points
-21,S102,zhang2026pipeline,Zero-crossing rate,Supports,Class separation,Short-time zero-crossing rate kept
-22,S42,yuan2024intrusion,Entropy,Supports,PCA loading,Signal and wavelet entropy loaded strongly
-23,S72,almukhametov2026argus,Entropy,Supports,Selection,Envelope entropy among the four chosen
-24,S09,shi2021recognition,Band energy in the source band,Supports,Comparison,Three selected bands gained 53.3 points over the broad band
-25,S08,ekechukwu2021well,Band energy in the source band,Supports,Comparison,The band below 2 Hz cut the error from 14.2 to 4.7 psi
-26,S40,li2024detection,Band energy in the source band,Supports,Comparison,Band-power ratios gained 8.4 points
-27,S86,liu2026full,Band energy in the source band,Supports,Comparison,Energy of one mode gained 10 points over RMS
-28,S29,luong2023shot,Band energy in the source band,Supports,Comparison,Band energy within 0.05 points of the full spectrum
-29,S07,bublin2021event,Band energy in the source band,Supports,Performance,100 spectral bins equal to an image CNN
-30,S89,morellmonzo2026multispectral,Band energy in the source band,Supports,Performance,Three bands enough for a standard CNN
-31,S87,lyu2026rockfall,Band energy in the source band,Supports,Physical,Rockfall at 40-70 Hz separates from traffic below 20 Hz
-32,S92,sawi2026rapid,Band energy in the source band,Supports,Selection,Wavelet power at 0.2-0.5 Hz ranked highest
-33,S100,zhang2026mtfnet,Band energy in the source band,Supports,Noise test,Spectrum held 90.30 at 0 dB against 86.03 for the waveform
-34,S35,zhirnov2023fiber,Band energy in the source band,Against,Comparison,Filter-bank energy 1.9 to 11.3 points below the full spectral density
-35,S81,iribas2026physically,Spectral descriptors,Supports,Ablation,Any single spectral property removable at a cost of up to 3.2 points
-36,S76,dione2026dastatformer,Spectral descriptors,Neutral,Ablation,Spectral and waveform statistics added 0.4 points to time statistics
-37,S84,khan2026event,Spectral descriptors,Neutral,Comparison,"Weakest domain on BJTU, second weakest on Tomasov"
-38,S65,rodriguez2025automatic,Spectral descriptors,Supports,Selection,PSD-derived amplitudes and variances kept
-39,S67,tomasov2025advancing,Cepstral coefficients (MFCC),Neutral,Comparison,0.14 points above the reduced DFT at the highest cost
-40,S43,zeng2024stnet,Cepstral coefficients (MFCC),Against,Comparison,Worst of four transforms
-41,S65,rodriguez2025automatic,Cepstral coefficients (MFCC),Against,Selection,MFCC-0 not relevant
-42,S65,rodriguez2025automatic,Cepstral coefficients (MFCC),Supports,Selection,MFCC-1 kept
-43,S60,liu2025rapid,Cepstral coefficients (MFCC),Supports,Performance,MFCC input sufficient for a 56-neuron network
-44,S85,lin2026lightweight,Cepstral coefficients (MFCC),Against,Comparison,Speech-derived bands 2.3 points below uniform bands
-45,S49,dione2025intrusion,Cepstral coefficients (MFCC),Neutral,Ablation,"MFCC alone was 1.9 points above MFCC, reduced DFT and DWT together for the CNN"
-46,S78,fan2026deep,Cepstral coefficients (MFCC),Supports,Performance,MFCC and delta-MFCC images told the calls of 11 bird species apart at 95.67
-47,S56,kozmin2025intelligent,Wavelet features,Supports,Selection,Two low-frequency packet channels of 64 were enough
-48,S92,sawi2026rapid,Wavelet features,Supports,Selection,Wavelet band power kept through three selection stages
-49,S70,zhang2025contrastive,Wavelet features,Supports,Ablation,Wavelet convolution added 4.9 points
-50,S67,tomasov2025advancing,Wavelet features,Against,Comparison,DWT 7 points below reduced DFT
-51,S35,zhirnov2023fiber,Wavelet features,Against,Comparison,Packet energy 0.3 to 13.4 points below spectral density
-52,S59,li2025optical,Wavelet features,Against,Comparison,DWT + STFT input below selected IMFs
-53,S84,khan2026event,Wavelet features,Neutral,Comparison,"739 time-frequency descriptors weaker than 61 spatial ones, yet 67-72% of the consensus subset"
-54,S86,liu2026full,"Mode decomposition (EMD, VMD)",Supports,Comparison,One VMD mode gained 10 points
-55,S59,li2025optical,"Mode decomposition (EMD, VMD)",Supports,Comparison,Correlated IMFs beat DWT + STFT
-56,S05,wang2020multi,"Mode decomposition (EMD, VMD)",Supports,Performance,EMD energies reached 95.90 on five events
-57,S61,liu2025rapidb,"Mode decomposition (EMD, VMD)",Supports,Comparison,"24 VMD scalars replaced 12,800 samples at a change of -1.8 to +4.4 points"
-58,S23,chiang2023distributed,"Mode decomposition (EMD, VMD)",Against,Transfer,EMD energies fell to chance on vehicles
-59,S01,abufana2020variational,"Mode decomposition (EMD, VMD)",Against,Performance,VMD statistics stayed below 80%
-60,S61,liu2025rapidb,"Mode decomposition (EMD, VMD)",Against,Cost,Decomposition is the slow step
-61,S78,fan2026deep,"Mode decomposition (EMD, VMD)",Neutral,Comparison,A kurtosis threshold on VMD modes was 0.7 points above a recurrent CNN and 4.3 below the full network
-62,S33,yao2023vibration,Time-frequency images,Supports,Comparison,Sharper maps gained 1.8 to 5.9 points
-63,S82,jeong2026dygnn,Time-frequency images,Supports,Ablation,STFT input 18.7 points above untransformed input
-64,S43,zeng2024stnet,Time-frequency images,Supports,Comparison,S-transform best of four transforms
-65,S18,zhang2022otdr,Time-frequency images,Supports,Ablation,Wavelet map 1.0 points above the waveform branch
-66,S19,zhang2022optical,Time-frequency images,Against,Comparison,Time-frequency image 5 points below the waveform image
-67,S13,ge2022high,Time-frequency images,Against,Comparison,2.4 points below the time-space patch
-68,S39,hu2024markov,Other image encodings,Neutral,Comparison,Markov image alone was no better than the raw series; the 12-point gain came from the encoder
-69,S98,yeke2026otdr,Other image encodings,Neutral,Performance,"GAF and recurrence images reached 99.07 with fine-tuned CNNs, but raw input was not tested"
-70,S79,gao2026nanonet,Other image encodings,Against,Comparison,"Raw input and 1,391 parameters reached 99.68 on the same benchmark"
-71,S99,zhang2026lightweight,Other image encodings,Supports,Ablation,Three-channel coding 11.6 points above gray
-72,S84,khan2026event,Spatial and cross-channel context,Supports,Ablation,Removing 61 spatial descriptors cost 5.1 and 19.7 points
-73,S80,gkontzis2026hybrid,Spatial and cross-channel context,Supports,Ablation,Seven spatial descriptors were worth 7.0 points
-74,S54,jeong2025spatiotemporal,Spatial and cross-channel context,Supports,Ablation,Spatial graph was worth 16.6 and 29.2 points
-75,S34,zahoor2023automated,Spatial and cross-channel context,Supports,Comparison,More channels raised accuracy up to eighteen
-76,S51,han2025abnormal,Spatial and cross-channel context,Supports,Comparison,Weighting neighbors added 8.4 to 14.6 points
-77,S52,han2025explainable,Spatial and cross-channel context,Supports,Transfer,Channel covariance kept 94.21 on another site against 68.19 without it
-78,S82,jeong2026dygnn,Spatial and cross-channel context,Supports,Ablation,Seventeen sensors 4.1 points above nine
-79,S72,almukhametov2026argus,Spatial and cross-channel context,Supports,Selection,Channel count and coincidence among the four chosen
-80,S101,zhang2026support,Spatial and cross-channel context,Supports,Comparison,Spatial consistency check added 2.5 points
-81,S13,ge2022high,Spatial and cross-channel context,Supports,Comparison,Time-space input best and most stable a week later
-82,S50,duan2025self,Spatial and cross-channel context,Supports,Ablation,Hiding whole channels raised the error from 0.32 to 1.50
-83,S31,xie2023label,Spatial and cross-channel context,Neutral,Comparison,Twenty channels best; thirty-five lost 29 points
-84,S84,khan2026event,Spatial and cross-channel context,Neutral,Leakage test,Part of the spatial gain identifies the recording
-85,S65,rodriguez2025automatic,Spatial and cross-channel context,Against,Selection,Six phase cross-correlation features gave no gain and took hours
-86,S77,duan2026cross,Phase components,Against,Ablation,Magnitude alone had a quarter of the error of magnitude with phase
-87,S61,liu2025rapidb,Phase components,Neutral,Comparison,Dropping phase cost less than 0.8 points
-88,S65,rodriguez2025automatic,Phase components,Against,Selection,Phase cross-correlation removed
-89,S56,kozmin2025intelligent,Sub-bands outside the source band,Against,Selection,Upper 32 of 64 wavelet channels excluded; channels 1-6 best
-90,S08,ekechukwu2021well,Sub-bands outside the source band,Against,Comparison,Bands above 2 Hz tripled the error
-91,S92,sawi2026rapid,Sub-bands outside the source band,Against,Selection,Bands above 0.5 Hz ranked lower
-92,S97,wang2026topology,Sub-bands outside the source band,Against,Performance,1 Hz strain sufficed for vehicle tracking
-93,S03,peng2020identifications,Sub-bands outside the source band,Against,Performance,One in fifteen samples kept
-94,S14,huot2022detection,Sub-bands outside the source band,Against,Performance,Fourfold decimation before a 98.6% detector
-95,S41,yu2024daseventnet,Sub-bands outside the source band,Against,Performance,Fourfold decimation and a 25-150 Hz filter before a detector without an error on 260 test windows
-96,S15,pan2022cable,Autoregressive coefficients,Supports,Selection,Four of seven AR coefficients kept 97.67 of 98.67
-97,S84,khan2026event,Location and acquisition identity,Against,Leakage test,All domains identify the acquisition date above chance
-98,S69,yurekli2025real,Location and acquisition identity,Against,Design,Location and sensor index used as predictors
-99,S57,kozmin2025semi,Learned compact code,Supports,Comparison,A code trained with the classifier scored 10 points above a purely reconstructive code and shrank the input 64-fold
-100,S39,hu2024markov,Learned compact code,Supports,Comparison,Encoder output gained about 12 points over raw series and over Markov images
-101,S70,zhang2025contrastive,Learned compact code,Supports,Comparison,A contrastive code reached 92.2 without labels against 82.0 for manual features
-102,S50,duan2025self,Learned compact code,Supports,Comparison,With 90 labeled samples the error was 10.0 against 16.5 for a supervised network
-103,S12,almudevar2022unsupervised,Learned compact code,Neutral,Performance,AUC was 99.99 near the interrogator but fell to 74.9 at the far end
+12,S56,yu2024daseventnet,Amplitude and energy,Against,Comparison,"A trigger on the ratio of short-term to long-term signal level (STA/LTA) found 1,309 events and the network 7,058"
+13,S87,yu2025time,Amplitude and energy,Neutral,Comparison,"With one bit per pixel, time-space images stayed within 0.4 points of gray levels at every image size"
+14,S25,cao2023open,Amplitude and energy,Against,Comparison,"An SVM on amplitude, energy, shape and entropy statistics of 12 channels ended 11.4 points below a two-layer CNN"
+15,S50,inoue2024enhanced,Amplitude and energy,Supports,Ablation,"Maxima and means of short frames raised the accuracy, but only when both were added"
+16,S42,yang2023real,Amplitude and energy,Supports,Ablation,Statistics of the active region alone reached 96.4 of the final 98.8
+17,S116,rahaman2026deep,Amplitude and energy,Against,Comparison,Energy ratios did not separate events from noise among triggered windows: balanced accuracy 50 to 56 against 97 for a CNN
+18,S83,rodriguez2025automatic,Shape factors and higher moments,Supports,Selection,Impulse factor and clearance factor among the top features
+19,S131,zhang2026pipeline,Shape factors and higher moments,Supports,Class separation,Kurtosis kept
+20,S131,zhang2026pipeline,Shape factors and higher moments,Against,Class separation,Skewness removed
+21,S67,han2025abnormal,Shape factors and higher moments,Neutral,Selection,"Shape factor, kurtosis and clearance factor dropped as redundant; crest and impulse factor kept"
+22,S01,abufana2020variational,Shape factors and higher moments,Against,Performance,"Variance, skewness and kurtosis alone stayed below 80%"
+23,S101,gkontzis2026hybrid,Shape factors and higher moments,Neutral,Comparison,RMS and kurtosis alone retrieved events far worse than the full set
+24,S103,iribas2026physically,Shape factors and higher moments,Supports,Ablation,Three waveform-shape features added 5.2 points
+25,S90,zhang2025enhancing,Shape factors and higher moments,Supports,Class separation,"Kurtosis of two modes told vibration from noise, and kurtosis of the signal told knocking from digging"
+26,S54,rahman2024remote,Shape factors and higher moments,Neutral,Selection,"Skewness and kurtosis led the eleven time features, but the classes had been named from feature plots"
+27,S125,xia2026otdr,Shape factors and higher moments,Supports,Selection,"Kurtosis alone picked the best mode (98.9%); correlation picked one with 96.8%, energy entropy one with 93.8%"
+28,S131,zhang2026pipeline,Zero-crossing rate,Supports,Class separation,Short-time zero-crossing rate kept
+29,S90,zhang2025enhancing,Zero-crossing rate,Supports,Class separation,Zero crossings and the center frequency of one mode told watering from shaking
+30,S57,yuan2024intrusion,Entropy,Supports,PCA loading,Signal and wavelet entropy loaded strongly
+31,S93,almukhametov2026argus,Entropy,Supports,Selection,Envelope entropy among the four chosen
+32,S125,xia2026otdr,Entropy,Against,Selection,Lowest energy entropy picked a mode 5.2 points worse than the one with the highest kurtosis
+33,S11,shi2021recognition,Band energy in the source band,Supports,Comparison,Three selected bands gained 53.3 points over the broad band
+34,S10,ekechukwu2021well,Band energy in the source band,Supports,Comparison,The band below 2 Hz cut the error from 14.2 to 4.7 psi
+35,S52,li2024detection,Band energy in the source band,Supports,Comparison,Band-power ratios gained 8.4 points
+36,S109,liu2026full,Band energy in the source band,Supports,Comparison,Energy of one mode gained 10 points over RMS
+37,S35,luong2023shot,Band energy in the source band,Supports,Comparison,Band energy within 0.05 points of the full spectrum
+38,S09,bublin2021event,Band energy in the source band,Supports,Performance,100 spectral bins equal to an image CNN
+39,S114,morellmonzo2026multispectral,Band energy in the source band,Supports,Performance,Three bands enough for a standard CNN
+40,S112,lyu2026rockfall,Band energy in the source band,Supports,Physical,Rockfall at 40-70 Hz separates from traffic below 20 Hz
+41,S118,sawi2026rapid,Band energy in the source band,Supports,Selection,Wavelet power at 0.2-0.5 Hz ranked highest
+42,S129,zhang2026mtfnet,Band energy in the source band,Supports,Noise test,Spectrum held 90.30 at 0 dB against 86.03 for the waveform
+43,S45,zhirnov2023fiber,Band energy in the source band,Against,Comparison,Filter-bank energy 1.9 to 11.3 points below the full spectral density
+44,S81,pierau2025acoustic,Band energy in the source band,Supports,Selection,Bands chosen by the detector raised mAP from 65.4 to 81.8 at a fence and from 47.0 to 60.4 over a buried cable
+45,S103,iribas2026physically,Spectral descriptors,Supports,Ablation,Any single spectral property removable at a cost of up to 3.2 points
+46,S97,dione2026dastatformer,Spectral descriptors,Neutral,Ablation,Spectral and waveform statistics added 0.4 points to time statistics
+47,S107,khan2026event,Spectral descriptors,Neutral,Comparison,"Weakest domain on BJTU, second weakest on Tomasov"
+48,S83,rodriguez2025automatic,Spectral descriptors,Supports,Selection,PSD-derived amplitudes and variances kept
+49,S05,peng2020distributed,Spectral descriptors,Supports,Performance,The spectrum of seven sensors told seven elbow conditions apart at 99.1 with one hidden layer of ten neurons
+50,S76,lin2025rapid,Spectral descriptors,Supports,Ablation,Spectral width and centroid cost the most accuracy when removed from a set of eleven features
+51,S50,inoue2024enhanced,Spectral descriptors,Supports,Comparison,Peaks of the smoothed spectrum beat plain Fourier peaks and halved their number
+52,S54,rahman2024remote,Spectral descriptors,Neutral,Selection,"Spectral kurtosis and contrast led the eleven frequency features, with the same doubt about the labels"
+53,S110,liu2026calstack,Spectral descriptors,Supports,Selection,"Half of 2,048 spectral bins, projected to at most 128 components, scored 95.1 against 94.2 for all bins"
+54,S85,tomasov2025advancing,Cepstral coefficients (MFCC),Neutral,Comparison,0.14 points above the reduced DFT at the highest cost
+55,S58,zeng2024stnet,Cepstral coefficients (MFCC),Against,Comparison,Worst of four transforms
+56,S83,rodriguez2025automatic,Cepstral coefficients (MFCC),Against,Selection,MFCC-0 not relevant
+57,S83,rodriguez2025automatic,Cepstral coefficients (MFCC),Supports,Selection,MFCC-1 kept
+58,S77,liu2025rapid,Cepstral coefficients (MFCC),Supports,Performance,MFCC input sufficient for a 56-neuron network
+59,S108,lin2026lightweight,Cepstral coefficients (MFCC),Against,Comparison,Speech-derived bands 2.3 points below uniform bands
+60,S65,dione2025intrusion,Cepstral coefficients (MFCC),Neutral,Ablation,"MFCC alone was 1.9 points above MFCC, reduced DFT and DWT together for the CNN"
+61,S99,fan2026deep,Cepstral coefficients (MFCC),Supports,Performance,MFCC and delta-MFCC images told the calls of 11 bird species apart at 95.67
+62,S18,shi2022multi,Cepstral coefficients (MFCC),Supports,Comparison,MFCC alone reached 94.41 on eight events against 84.37 for the spectrum and 81.73 for the waveform
+63,S51,kamanga2024enhancing,Cepstral coefficients (MFCC),Supports,Comparison,"MFCC images reached 94.0 on BJTU, 1.9 points above phase images and level with the CNN on raw data"
+64,S38,saleh2023human,Cepstral coefficients (MFCC),Neutral,Performance,"The envelope of ten gammatone channels told activities apart at 95 to 97%, on 32 samples that seem to include the training data"
+65,S72,kozmin2025intelligent,Wavelet features,Supports,Selection,Two low-frequency packet channels of 64 were enough
+66,S118,sawi2026rapid,Wavelet features,Supports,Selection,Wavelet band power kept through three selection stages
+67,S89,zhang2025contrastive,Wavelet features,Supports,Ablation,Wavelet convolution added 4.9 points
+68,S85,tomasov2025advancing,Wavelet features,Against,Comparison,DWT 7 points below reduced DFT
+69,S45,zhirnov2023fiber,Wavelet features,Against,Comparison,Packet energy 0.3 to 13.4 points below spectral density
+70,S75,li2025optical,Wavelet features,Against,Comparison,DWT + STFT input below selected IMFs
+71,S107,khan2026event,Wavelet features,Neutral,Comparison,"739 time-frequency descriptors weaker than 61 spatial ones, yet 67-72% of the consensus subset"
+72,S86,xu2025real,Wavelet features,Neutral,Comparison,"Wavelet input changed a CNN by 0.1, a recurrent network by 0.2 and an SVM by 0.9 points"
+73,S111,lv2026high,Wavelet features,Supports,Ablation,A wavelet layer inside the network raised the accuracy from 96.6 to 98.3
+74,S134,zhuo2026robust,Wavelet features,Supports,Ablation,Splitting the image into wavelet sub-bands raised mIoU from 58.0 to 60.2 and recall from 43.6 to 60.7
+75,S109,liu2026full,"Mode decomposition (EMD, VMD)",Supports,Comparison,One VMD mode gained 10 points
+76,S75,li2025optical,"Mode decomposition (EMD, VMD)",Supports,Comparison,Correlated IMFs beat DWT + STFT
+77,S07,wang2020multi,"Mode decomposition (EMD, VMD)",Supports,Performance,EMD energies reached 95.90 on five events
+78,S78,liu2025rapidb,"Mode decomposition (EMD, VMD)",Supports,Comparison,"24 VMD scalars replaced 12,800 samples at a change of -1.8 to +4.4 points"
+79,S27,chiang2023distributed,"Mode decomposition (EMD, VMD)",Against,Transfer,EMD energies fell to chance on vehicles
+80,S01,abufana2020variational,"Mode decomposition (EMD, VMD)",Against,Performance,VMD statistics stayed below 80%
+81,S78,liu2025rapidb,"Mode decomposition (EMD, VMD)",Against,Cost,Decomposition is the slow step
+82,S99,fan2026deep,"Mode decomposition (EMD, VMD)",Neutral,Comparison,A kurtosis threshold on VMD modes was 0.7 points above a recurrent CNN and 4.3 below the full network
+83,S90,zhang2025enhancing,"Mode decomposition (EMD, VMD)",Neutral,Class separation,"Of three modes only the second gave a usable center frequency; the first held drift, the third noise"
+84,S125,xia2026otdr,"Mode decomposition (EMD, VMD)",Supports,Ablation,Choosing one EMD mode raised F1 from 82.1 to 99.1 with a scalogram and from 95.4 to 96.4 with a spectrogram
+85,S125,xia2026otdr,"Mode decomposition (EMD, VMD)",Against,Cost,"Decomposition took 68 of 73 ms per sample, the network 3 ms"
+86,S102,huang2026direction,"Mode decomposition (EMD, VMD)",Supports,Ablation,"Dropping the first mode and adding a ridge filter raised mAP50-95 from 73.4 to 82.4, mAP50 by only 0.3"
+87,S132,zhang2026research,"Mode decomposition (EMD, VMD)",Supports,Ablation,The first ensemble EMD mode scored 2.8 and 3.9 points above the raw signal in two networks
+88,S43,yao2023vibration,Time-frequency images,Supports,Comparison,Sharper maps gained 1.8 to 5.9 points
+89,S104,jeong2026dygnn,Time-frequency images,Supports,Ablation,STFT input 18.7 points above untransformed input
+90,S58,zeng2024stnet,Time-frequency images,Supports,Comparison,S-transform best of four transforms
+91,S21,zhang2022otdr,Time-frequency images,Supports,Ablation,Wavelet map 1.0 points above the waveform branch
+92,S22,zhang2022optical,Time-frequency images,Against,Comparison,Time-frequency image 5 points below the waveform image
+93,S15,ge2022high,Time-frequency images,Against,Comparison,2.4 points below the time-space patch
+94,S86,xu2025real,Time-frequency images,Supports,Comparison,Short-time Fourier input raised a CNN from 94.9 to 95.8 on conveyor rollers
+95,S37,meng2023comparative,Time-frequency images,Against,Comparison,Spectrograms ended 1.3 points below time-space images and confused knocks most
+96,S63,zhou2024mixed,Time-frequency images,Supports,Transfer,"Learned from audio clips and tuned on 62 DAS samples they named four mixed events at 90.1%, against 93.0% with 1,045 DAS samples"
+97,S49,hu2024markov,Other image encodings,Neutral,Comparison,Markov image alone was no better than the raw series; the 12-point gain came from the encoder
+98,S126,yeke2026otdr,Other image encodings,Neutral,Performance,"GAF and recurrence images reached 99.07 with fine-tuned CNNs, but raw input was not tested"
+99,S100,gao2026nanonet,Other image encodings,Against,Comparison,"Raw input and 1,391 parameters reached 99.68 on the same benchmark"
+100,S128,zhang2026lightweight,Other image encodings,Supports,Ablation,Three-channel coding 11.6 points above gray
+101,S32,hu2024tff,Other image encodings,Supports,Comparison,"Angular-difference images (GADF) scored 8.0 and 1.2 points above folded spectra with VGG16 and ResNet18, and 0.5 below with AlexNet"
+102,S107,khan2026event,Spatial and cross-channel context,Supports,Ablation,Removing 61 spatial descriptors cost 5.1 and 19.7 points
+103,S101,gkontzis2026hybrid,Spatial and cross-channel context,Supports,Ablation,Seven spatial descriptors were worth 7.0 points
+104,S70,jeong2025spatiotemporal,Spatial and cross-channel context,Supports,Ablation,Spatial graph was worth 16.6 and 29.2 points
+105,S44,zahoor2023automated,Spatial and cross-channel context,Supports,Comparison,More channels raised accuracy up to eighteen
+106,S67,han2025abnormal,Spatial and cross-channel context,Supports,Comparison,Weighting neighbors added 8.4 to 14.6 points
+107,S68,han2025explainable,Spatial and cross-channel context,Supports,Transfer,Channel covariance kept 94.21 on another site against 68.19 without it
+108,S104,jeong2026dygnn,Spatial and cross-channel context,Supports,Ablation,Seventeen sensors 4.1 points above nine
+109,S93,almukhametov2026argus,Spatial and cross-channel context,Supports,Selection,Channel count and coincidence among the four chosen
+110,S130,zhang2026support,Spatial and cross-channel context,Supports,Comparison,Spatial consistency check added 2.5 points
+111,S15,ge2022high,Spatial and cross-channel context,Supports,Comparison,Time-space input best and most stable a week later
+112,S66,duan2025self,Spatial and cross-channel context,Supports,Ablation,Hiding whole channels raised the error from 0.32 to 1.50
+113,S40,xie2023label,Spatial and cross-channel context,Neutral,Comparison,Twenty channels best; thirty-five lost 29 points
+114,S107,khan2026event,Spatial and cross-channel context,Neutral,Leakage test,Part of the spatial gain identifies the recording
+115,S83,rodriguez2025automatic,Spatial and cross-channel context,Against,Selection,Six phase cross-correlation features gave no gain and took hours
+116,S03,li2020fiber,Spatial and cross-channel context,Supports,Ablation,Thirty-five channels per window instead of ten raised the F1 score of intrusion alarms from 73.3 to 91.4
+117,S18,shi2022multi,Spatial and cross-channel context,Supports,Ablation,"A time-space map added 1.2 points to waveform, spectrum and MFCC"
+118,S37,meng2023comparative,Spatial and cross-channel context,Supports,Comparison,"Time-space images beat spectrograms of one position, 99.49 to 98.23, without an exact location"
+119,S50,inoue2024enhanced,Spatial and cross-channel context,Supports,Ablation,A vote over 21 neighboring positions raised the accuracy from 79.0 to 87.2
+120,S42,yang2023real,Spatial and cross-channel context,Supports,Ablation,"Area, outline and shape of the active region added 2.0 points to statistics and texture"
+121,S111,lv2026high,Spatial and cross-channel context,Supports,Ablation,"Channels kept apart beat channels merged into one image in three networks, by 1.5 to 4.2 points"
+122,S98,duan2026cross,Phase components,Against,Ablation,Magnitude alone had a quarter of the error of magnitude with phase
+123,S78,liu2025rapidb,Phase components,Neutral,Comparison,Dropping phase cost less than 0.8 points
+124,S83,rodriguez2025automatic,Phase components,Against,Selection,Phase cross-correlation removed
+125,S51,kamanga2024enhancing,Phase components,Supports,Ablation,The difference of the phase in time reached 92.1 alone and added 4.2 points to MFCC
+126,S72,kozmin2025intelligent,Sub-bands outside the source band,Against,Selection,Upper 32 of 64 wavelet channels excluded; channels 1-6 best
+127,S10,ekechukwu2021well,Sub-bands outside the source band,Against,Comparison,Bands above 2 Hz tripled the error
+128,S118,sawi2026rapid,Sub-bands outside the source band,Against,Selection,Bands above 0.5 Hz ranked lower
+129,S123,wang2026topology,Sub-bands outside the source band,Against,Performance,1 Hz strain sufficed for vehicle tracking
+130,S04,peng2020identifications,Sub-bands outside the source band,Against,Performance,One in fifteen samples kept
+131,S16,huot2022detection,Sub-bands outside the source band,Against,Performance,Fourfold decimation before a 98.6% detector
+132,S56,yu2024daseventnet,Sub-bands outside the source band,Against,Performance,Fourfold decimation and a 25-150 Hz filter before a detector without an error on 260 test windows
+133,S05,peng2020distributed,Sub-bands outside the source band,Against,Performance,Lines above 4 kHz of a 33 kHz spectrum were filtered out before a classifier at 99.1
+134,S32,hu2024tff,Sub-bands outside the source band,Against,Performance,The spectrum above 500 Hz was cut before a 99.3% classifier of road events
+135,S28,chien2023automatic,Sub-bands outside the source band,Against,Design,Forty-fold decimation and a 3-20 Hz filter before the clustering
+136,S81,pierau2025acoustic,Sub-bands outside the source band,Neutral,Selection,"Two of three searches kept bands that held only noise, without a gain over the one that dropped them (60.4 each)"
+137,S17,pan2022cable,Autoregressive coefficients,Supports,Selection,Four of seven AR coefficients kept 97.67 of 98.67
+138,S107,khan2026event,Location and acquisition identity,Against,Leakage test,All domains identify the acquisition date above chance
+139,S88,yurekli2025real,Location and acquisition identity,Against,Design,Location and sensor index used as predictors
+140,S42,yang2023real,Location and acquisition identity,Against,Design,"A flag for buried or fence cable is an input, although the event classes differ by cable"
+141,S73,kozmin2025semi,Learned compact code,Supports,Comparison,A code trained with the classifier scored 10 points above a purely reconstructive code and shrank the input 64-fold
+142,S49,hu2024markov,Learned compact code,Supports,Comparison,Encoder output gained about 12 points over raw series and over Markov images
+143,S89,zhang2025contrastive,Learned compact code,Supports,Comparison,A contrastive code reached 92.2 without labels against 82.0 for manual features
+144,S66,duan2025self,Learned compact code,Supports,Comparison,With 90 labeled samples the error was 10.0 against 16.5 for a supervised network
+145,S14,almudevar2022unsupervised,Learned compact code,Neutral,Performance,AUC was 99.99 near the interrogator but fell to 74.9 at the far end
+146,S05,peng2020distributed,Learned compact code,Neutral,Comparison,"Ten autoencoder features came within 2.2 points of a network on all 8,400 spectral values, yet reached only 79.8 without labels"
+147,S39,sun2023intelligent,Learned compact code,Supports,Comparison,Pre-training on unlabeled phase data raised the same Transformer from 85.08 to 93.19
+148,S28,chien2023automatic,Learned compact code,Neutral,Performance,"Nine latent values grouped 17,718 detections much as 8,700 spectrogram bins did, but three of seven classes had a negative silhouette"
+149,S127,zeng2026learning,Learned compact code,Supports,Comparison,"With 90 labels a code learned without labels reached 96.6 against 71.9 from scratch, on railway data 92.1 against 64.8 with 180"

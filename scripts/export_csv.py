@@ -20,7 +20,7 @@ import openpyxl
 ROOT = Path(__file__).resolve().parents[1]
 SHEETS = {"1_identification": "1 Identification", "2_screening": "2 Screening", "3_eligibility": "3 Eligibility", "4_included": "4 Included",
           "5_feature_evidence": "5 Feature Evidence", "6_comparisons": "6 Comparisons", "7_sensitivity": "7 Sensitivity",
-          "8_benchmarks": "8 Benchmarks", "10_source_bands": "10 Source Bands", "search_strings": "Search Strings", "codebook": "Codebook",
+          "8_benchmarks": "8 Benchmarks", "10_source_bands": "10 Source Bands", "11_model_sizes": "11 Model Sizes", "search_strings": "Search Strings", "codebook": "Codebook",
           "prisma_checklist": "PRISMA Checklist"}
 SECOND = "Reviewer 2 Decision"
 

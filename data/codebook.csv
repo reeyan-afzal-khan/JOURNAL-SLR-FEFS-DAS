@@ -93,3 +93,6 @@ Geo-Discipline,None,"No question about the ground: people, vehicles, fences, mac
 "Source band, basis",Tested,The study compared or ranked several bands
 "Source band, basis",Spectra,The study read the band from spectra of its recordings
 "Source band, basis",Chosen,"The study set the band in advance, from known physics"
+"Network size, role",Proposed,The network that the study puts forward as its own
+"Network size, role",Compared,A network that the study runs or quotes beside its own
+"Network size, pair",Rule,"One pair per experiment: of all pairs that differ at least fivefold in size, the one with the highest mean score"

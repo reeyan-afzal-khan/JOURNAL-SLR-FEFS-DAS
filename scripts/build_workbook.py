@@ -106,6 +106,8 @@ def stage(wb, title, name, widths, derived=(), inputs=(), numeric=(), height=30,
             elif h in rec:
                 v = rec[h]
                 c.value = number(v) if h in numeric and v != "" else (v or None)
+                if isinstance(c.value, int) and c.value >= 1000 and h != "Year":
+                    c.number_format = "#,##0"
                 if isinstance(c.value, str) and c.value[:1] in "=+-@" and len(c.value) > 1:
                     c.value, c.data_type = v, "s"
             c.font, c.alignment, c.border = body, al, BOX
@@ -311,6 +313,7 @@ def main():
     ws9.freeze_panes = "C2"
     ws9.auto_filter.ref = f"A1:D{n9}"
     stage(wb, "10 Source Bands", "10_source_bands", {"Target": 38, "Study ID": 10, "Citation Key": 30, "Application Domain": 26, "Low (Hz)": 9, "High (Hz)": 9, "Basis": 11, "How the Study Arrived at It": 62}, numeric=("Low (Hz)", "High (Hz)"), height=16)
+    stage(wb, "11 Model Sizes", "11_model_sizes", {"Study ID": 10, "Citation Key": 30, "Data Set": 32, "Network": 36, "Role": 11, "Size": 13, "Size Unit": 12, "Score": 9, "Metric": 20, "Location in Paper": 46}, numeric=("Size", "Score"), height=16)
     stage(wb, "Search Strings", "search_strings", {"Database": 20, "Search Date": 12, "Fields": 20, "Search String": 120, "Filters": 26, "Hits": 8, "Records Exported": 11}, numeric=("Hits", "Records Exported"), height=120, tab=GREY)
     stage(wb, "Codebook", "codebook", {"Field": 22, "Value": 40, "Definition": 90}, height=16, tab=GREY)
     stage(wb, "PRISMA Checklist", "prisma_checklist", {"Part": 17, "Item": 7, "Topic": 38, "Reported": 11, "Where": 48, "Note": 78}, numeric=("Item",), height=26, tab=GREY)
@@ -416,7 +419,7 @@ def main():
     chart(d.ws, "I4", "Studies by application and feature type", Reference(d.ws, min_col=1, min_row=a, max_row=b), [Reference(d.ws, min_col=c, min_row=a - 1, max_row=b) for c in (4, 5, 6)], [ORANGE, BLUE, PLUM], stacked=True, h=10)
 
     # ---- Geo-disciplines
-    d = dash("# Geo", "Studies by geo-discipline", "What a study asks of the ground or of a structure in it. A study can count in two rows, so there is no total.", widths=(34, 11, 13, 11, 11, 11, 11, 11, 11))
+    d = dash("# Geo", "Studies by geo-discipline", "What a study asks of the ground or of a structure in it. A study can count in two rows, so there is no total.", widths=(42, 11, 13, 11, 11, 11, 11, 11, 11))
     geo = sorted({t for v in field("Geo-Discipline") for t in v.split("; ")} - {"None"}, key=lambda t: (-sum(t in v.split("; ") for v in field("Geo-Discipline")), t)) + ["None"]
     a, b = d.table(["Geo-discipline", "Studies", "Handcrafted", "Learned", "Hybrid", "Level 1", "Level 2", "Level 3", "Public data"],
                    [[x, token(I4("Geo-Discipline"), x)] + [token(I4("Geo-Discipline"), x, f',{I4("Feature Type")},"{t}"') for t in ("Handcrafted", "Learned", "Hybrid")] +
@@ -443,7 +446,7 @@ def main():
     chart(d.ws, "H4", "Studies by document type", Reference(d.ws, min_col=1, min_row=a, max_row=b), [Reference(d.ws, min_col=2, min_row=a - 1, max_row=b)], [BLUE], h=5)
 
     # ---- Eligibility and QA
-    d = dash("# E&QA", "Full-text stage and quality scores", "Four criteria score 0, 0.5 or 1. A study needs 2.5 of 4.", widths=(56, 12, 12, 12, 12, 12))
+    d = dash("# E&QA", "Full-text stage and quality scores", "Four criteria score 0, 0.5 or 1. A study needs 2.5 of 4.", widths=(72, 12, 12, 12, 12, 12))
     a, b = d.table(["Quality score of included studies", "Studies", "Share"], [[x, f'=COUNTIFS({I3("QA Total")},A{{r}},{I3("Decision")},"Include")', share] for x in (2.5, 3, 3.5, 4)], fmts={1: "0.0", 3: "0.0%"})
     chart(d.ws, "G4", "Quality score of included studies", Reference(d.ws, min_col=1, min_row=a, max_row=b), [Reference(d.ws, min_col=2, min_row=a - 1, max_row=b)], [BLUE], kind="col")
     a, b = d.table(["Criterion", "Mean score", "Full marks", "Half marks", "No marks"], [[x, f'=AVERAGEIFS({I3("QA " + x)},{I3("Decision")},"Include")'] + [f'=COUNTIFS({I3("QA " + x)},{v},{I3("Decision")},"Include")' for v in (1, .5, 0)] for x in ("Objectives", "Methodology", "Limitations", "Findings")], total=False, fmts={2: "0.00"}, caption="Scores by criterion (included studies)")
@@ -451,7 +454,7 @@ def main():
     why = [r[H3.index("Retrieval Note")] for r in el if r[H3.index("Retrieval Note")]]
     d.table(["Reason", "Reports", "Share"], [[x, f'=COUNTIF({I3("Retrieval Note")},A{{r}})', share] for x in sorted(set(why), key=lambda x: (-why.count(x), x))], fmts={3: "0.0%"}, caption="Reports not retrieved")
     out = [(r[H3.index("Exclusion Code")], r[H3.index("Note")]) for r in el if r[H3.index("Exclusion Code")]]
-    d.table(["Reason", "Reports"], [[f"{c}: {t}", f'=COUNTIFS({I3("Exclusion Code")},"{c}")'] for c, t in sorted(set(out))], caption="Excluded after full-text reading")
+    d.table(["Reason", "Reports"], [[f"{c}: {t}", f'=COUNTIFS({I3("Exclusion Code")},"{c}",{I3("Note")},"{t}")'] for c, t in sorted(set(out))], caption="Excluded after full-text reading")
 
     # ---- Techniques
     d = dash("# Techniques", "Learning models and selection methods", "The main proposed model of each study. Selection methods can overlap.")
@@ -493,7 +496,7 @@ def main():
     d.ws.row_dimensions[a - 1].height = 42
 
     # ---- Evidence scorecard
-    d = dash("# Evidence", "What to keep and what to discard", "Direction of effect in the included studies. The rule in the yellow cells sets the verdict.", widths=(38, 11, 11, 11, 11, 11, 11, 11, 11, 18))
+    d = dash("# Evidence", "What to keep and what to discard", "Direction of effect in the included studies. The rule in the yellow cells sets the verdict.", widths=(38, 13, 13, 13, 13, 13, 11, 11, 11, 18))
     ws = d.ws
     for r, (t, v, f) in enumerate((("Fewest studies for a verdict", 3, "0"), ("Keep: smallest share in favor", .7, "0%"), ("Discard first: smallest share against", .5, "0%")), 4):
         put(ws, f"A{r}", t)
@@ -574,8 +577,8 @@ def main():
              "# Techniques": "Model families and selection methods", "# Metrics": "Evaluation metrics", "# Setup": "Validation level, risk of bias, data availability and labels", "# Features": "Feature domains and their use by application",
              "# Evidence": "Keep, conditional and discard verdicts by feature family", "# Comparisons": "Outcome of within-study comparisons, also with one value per study",
              "1 Identification": f"All {n1 - 1} exported records", "2 Screening": f"{n2 - 1} open-access records with ratings and decisions", "3 Eligibility": f"{n3 - 1} reports sought, with retrieval, quality scores and decisions", "4 Included": f"{n4 - 1} studies with {len(H4)} fields each: the paper, the data, the codes, the results and remarks",
-             "5 Feature Evidence": "What each study reports for or against a feature family", "6 Comparisons": "Paired results taken from the same paper", "7 Sensitivity": "Closed-access papers on feature selection, read at abstract level only", "8 Benchmarks": "Accuracy and model size on the two public benchmarks", "9 Study Effects": "Median gain of each study for each kind of comparison", "10 Source Bands": "Frequency bands that carried the target. An empty low value means everything below the high value", "Search Strings": "Exact queries, dates and hits", "Codebook": "Meaning of every code", "PRISMA Checklist": "Where each item of PRISMA 2020 is reported"}
-    order = ["Readme"] + dash_order + ["1 Identification", "2 Screening", "3 Eligibility", "4 Included", "5 Feature Evidence", "6 Comparisons", "7 Sensitivity", "8 Benchmarks", "9 Study Effects", "10 Source Bands", "Search Strings", "Codebook", "PRISMA Checklist"]
+             "5 Feature Evidence": "What each study reports for or against a feature family", "6 Comparisons": "Paired results taken from the same paper", "7 Sensitivity": "Closed-access papers on feature selection, read at abstract level only", "8 Benchmarks": "Accuracy and model size on the two public benchmarks", "9 Study Effects": "Median gain of each study for each kind of comparison", "10 Source Bands": "Frequency bands that carried the target. An empty low value means everything below the high value", "11 Model Sizes": "Every network whose size and score a study states, where it does so for at least two", "Search Strings": "Exact queries, dates and hits", "Codebook": "Meaning of every code", "PRISMA Checklist": "Where each item of PRISMA 2020 is reported"}
+    order = ["Readme"] + dash_order + ["1 Identification", "2 Screening", "3 Eligibility", "4 Included", "5 Feature Evidence", "6 Comparisons", "7 Sensitivity", "8 Benchmarks", "9 Study Effects", "10 Source Bands", "11 Model Sizes", "Search Strings", "Codebook", "PRISMA Checklist"]
     for s in order[1:]:
         r += 1
         c = put(ws, f"A{r}", s, color=HEAD)

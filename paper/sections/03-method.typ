@@ -2,7 +2,7 @@
 
 = Methodology <sec:method>
 
-The review has two parts. A map of the field describes who publishes what and where, and a systematic review answers the research questions. Both run on one Excel workbook, so every number in this paper can be traced to a row. The structure follows the open workflow of #by("alselwi2024rnn"), who reviewed recurrent networks with a chain of spreadsheets and charts. We added sheets for feature evidence, within-study comparisons, geo-disciplines and two sensitivity checks.
+The review has two parts. A map of the field describes who publishes what and where, and a systematic review answers the research questions. Both run on one Excel workbook, so every number in this paper can be traced to a row. The structure follows the open workflow of #by("alselwi2024rnn"), who reviewed recurrent networks with a chain of spreadsheets and charts. We added sheets for feature evidence, within-study comparisons, model sizes, geo-disciplines and two sensitivity checks.
 
 == Mapping knowledge domains
 
@@ -15,7 +15,7 @@ The review follows PRISMA 2020 @page2021prisma and its extension for searches, P
 === Identification
 Searches ran in two rounds (@tab:sources). On April 10, 2026, the authors queried Web of Science, Scopus and IEEE Xplore for open-access papers in English from 2020 to 2025. The search string joins four groups of terms with AND: the sensor, the representation, the learning method and the application (@tab:terms). The second round, on December 27, 2026, covered OpenAlex @priem2022openalex and Europe PMC and extended the window to the day of the search. It also added queries aimed at feature selection, Transformers and lightweight models, which the first string had reached only in part. The two rounds returned #n("identified") records, #n("duplicates") of them duplicates. Google Scholar was left out because its result lists cannot be filtered or reproduced reliably.
 
-#fig("prisma", wide: true, alt: "PRISMA flow diagram from 878 records to 102 included studies")[PRISMA 2020 flow of records. Open access was a condition for screening, so records without a free full text leave the flow early. #drawn]
+#fig("prisma", wide: true, alt: "PRISMA flow diagram from 878 records to 134 included studies")[PRISMA 2020 flow of records. Open access was a condition for screening, so records without a free full text leave the flow early. #drawn]
 
 #tbl("sources", [Sources searched.],
   notes: [The full search strings are in the workbook.],
@@ -59,7 +59,7 @@ Every extraction had to be checkable against the full text, so only open-access 
 )
 
 === Eligibility
-Screening left #n("sought_db") reports, and reference lists and hand searching added #n("sought_other"). We obtained the full text of #n("assessed") of these #n("sought"). The other #n("not_retrieved") could not be retrieved, #n("refused") of them because the site that hosts them refused automated access. Each full text was scored on the four questions in @tab:quality, and papers below 2.5 of 4 were dropped. The workflow we followed used a bar of 3.5. We set a lower one and kept the score as a variable, because weak reporting is itself a finding. After #n("excluded_fulltext") exclusions, #n("included") studies remained; #n("qa/4.0") of them scored 4.0 and #n("qa/3.5") scored 3.5.
+Screening left #n("sought_db") reports, and reference lists and hand searching added #n("sought_other"). We obtained the full text of #n("assessed") of these #n("sought"). Where a host refused a script, we opened its reports one at a time in a browser, some of them through a university subscription. The other #n("not_retrieved") could not be retrieved, #n("refused") of them because the host asks for proof that the reader is human. Five of the included studies have a free copy behind such a check, and for these we read the published version through the subscription. Each full text was scored on the four questions in @tab:quality, and papers below 2.5 of 4 were dropped. The workflow we followed used a bar of 3.5. We set a lower one and kept the score as a variable, because weak reporting is itself a finding. One paper fell under EC1 at this stage because all of its signals were simulated. After #n("excluded_fulltext") exclusions, #n("included") studies remained; #n("qa/4.0") of them scored 4.0 and #n("qa/3.5") scored 3.5.
 
 #tbl("quality", [Quality questions and scores of the included studies.],
   notes: [The three columns on the right count studies.],
@@ -91,8 +91,10 @@ A family covered by at least three studies is rated _keep_ when $s_f >= 0.7$, _d
 
 The second method compares values inside one study. We extracted #n("pairs_n") pairs from #n("pairs_studies") studies in which the authors changed one element and kept the rest fixed as far as the paper shows, for example the same network with and without spatial features. Changes are signed so that a positive value always means better. Several pairs can come from one paper and are not independent, so we report medians twice: over all pairs, and with one value per study, which is the median of its pairs. For kinds of comparison covered by at least six studies, the ranks of these values also give a 95% interval for the median that assumes nothing about their distribution. We ran no significance tests.
 
+Model size gets a rule of its own, because a pair picked by hand can prove either side. Size and score of at least two networks are stated in #n("sizes/studies") studies, for #n("sizes/networks") networks in all. In each of their experiments we took all pairs that differ at least fivefold in size and kept the one with the highest mean score, which favors neither the small nor the large network. We also noted whether the small one was the study's own proposal.
+
 === Automation
-The second round of searching, the ratings and the data extraction were carried out with a large language model, Claude Opus 5.6 (Anthropic), that worked from the written codebook and the full texts. Each decision is stored with its score and code, and each compared value with the table or figure it came from, so a reader can check or overturn it. The workbook has blank columns for a second reviewer. An independent second screening has not been done, and we therefore report no agreement statistic such as Cohen's kappa @cohen1960coefficient.
+The second round of searching, the retrieval of reports, the ratings and the data extraction were carried out with a large language model, Claude Opus 5.6 (Anthropic), that worked from the written codebook and the full texts. Each decision is stored with its score and code, and each compared value with the table or figure it came from, so a reader can check or overturn it. The workbook has blank columns for a second reviewer. An independent second screening has not been done, and we therefore report no agreement statistic such as Cohen's kappa @cohen1960coefficient.
 
 == Visualization and reproducibility
 

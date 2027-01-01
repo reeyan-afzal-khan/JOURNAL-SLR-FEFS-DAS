@@ -43,8 +43,29 @@
 },
 {
 "id": "S03",
+"key": "li2020fiber",
+"label": "Li et al. (2020)",
+"year": 2020,
+"app": "Railway",
+"task": "Detect and name three intrusions at a high-speed line",
+"domain": "Spatiotemporal image, Learned",
+"features": "Learned",
+"ftype": "Learned",
+"selection": "None",
+"count": "Not applicable",
+"model": "ConvLSTM with alarm smoothing over recent windows",
+"cat": "Deep learning",
+"level": "Level 2: separate recordings, events or times",
+"rob": "Low",
+"best": "85.6% of threats found with 8.0% false alarms; 88.9% and 6.0% with 35 channels",
+"avail": "Not stated",
+"sclass": "None",
+"country": "China"
+},
+{
+"id": "S04",
 "key": "peng2020identifications",
-"label": "Peng et al. (2020)",
+"label": "Peng et al. (2020b)",
 "year": 2020,
 "app": "Perimeter and human activity",
 "task": "Identify people by gait",
@@ -63,7 +84,28 @@
 "country": "United States"
 },
 {
-"id": "S04",
+"id": "S05",
+"key": "peng2020distributed",
+"label": "Peng et al. (2020a)",
+"year": 2020,
+"app": "Pipelines and cables",
+"task": "Name four impacts and seven elbow defects",
+"domain": "Frequency, Learned",
+"features": "First 1,200 spectral lines (0-4 kHz) of seven sensors",
+"ftype": "Learned",
+"selection": "Stacked sparse autoencoder",
+"count": "8,400 to 10 (-99.9%)",
+"model": "One hidden layer of 10 neurons; CNN, self-organizing map and autoencoder compared",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "Unclear",
+"best": "99.1% for seven elbow conditions; above 80% in every draw for four hammer heads",
+"avail": "Not stated",
+"sclass": "Learned bottleneck",
+"country": "United States"
+},
+{
+"id": "S06",
 "key": "uzundurukan2020deep",
 "label": "Uzundurukan and Kara (2020)",
 "year": 2020,
@@ -84,7 +126,7 @@
 "country": "Türkiye"
 },
 {
-"id": "S05",
+"id": "S07",
 "key": "wang2020multi",
 "label": "Wang et al. (2020)",
 "year": 2020,
@@ -105,7 +147,7 @@
 "country": "China"
 },
 {
-"id": "S06",
+"id": "S08",
 "key": "wu2020vertical",
 "label": "Wu et al. (2020)",
 "year": 2020,
@@ -126,7 +168,7 @@
 "country": "China"
 },
 {
-"id": "S07",
+"id": "S09",
 "key": "bublin2021event",
 "label": "Bublin (2021)",
 "year": 2021,
@@ -147,7 +189,7 @@
 "country": "Austria"
 },
 {
-"id": "S08",
+"id": "S10",
 "key": "ekechukwu2021well",
 "label": "Ekechukwu and Sharma (2021)",
 "year": 2021,
@@ -168,7 +210,7 @@
 "country": "United States"
 },
 {
-"id": "S09",
+"id": "S11",
 "key": "shi2021recognition",
 "label": "Shi et al. (2021)",
 "year": 2021,
@@ -189,7 +231,7 @@
 "country": "China"
 },
 {
-"id": "S10",
+"id": "S12",
 "key": "tejedor2021multi",
 "label": "Tejedor et al. (2021)",
 "year": 2021,
@@ -210,7 +252,7 @@
 "country": "Spain"
 },
 {
-"id": "S11",
+"id": "S13",
 "key": "zhang2021tunnel",
 "label": "Zhang et al. (2021)",
 "year": 2021,
@@ -231,7 +273,7 @@
 "country": "China"
 },
 {
-"id": "S12",
+"id": "S14",
 "key": "almudevar2022unsupervised",
 "label": "Almudévar et al. (2022)",
 "year": 2022,
@@ -252,7 +294,7 @@
 "country": "Spain"
 },
 {
-"id": "S13",
+"id": "S15",
 "key": "ge2022high",
 "label": "Ge et al. (2022)",
 "year": 2022,
@@ -273,7 +315,7 @@
 "country": "China"
 },
 {
-"id": "S14",
+"id": "S16",
 "key": "huot2022detection",
 "label": "Huot et al. (2022)",
 "year": 2022,
@@ -294,7 +336,7 @@
 "country": "United States"
 },
 {
-"id": "S15",
+"id": "S17",
 "key": "pan2022cable",
 "label": "Pan et al. (2022)",
 "year": 2022,
@@ -315,7 +357,28 @@
 "country": "China"
 },
 {
-"id": "S16",
+"id": "S18",
+"key": "shi2022multi",
+"label": "Shi et al. (2022)",
+"year": 2022,
+"app": "Perimeter and human activity",
+"task": "Eight events over a buried fiber",
+"domain": "Time, Frequency, Cepstral, Spatiotemporal image, Learned",
+"features": "Waveform, amplitude spectrum, MFCC, time-space map",
+"ftype": "Hybrid",
+"selection": "Pruning of fused feature channels",
+"count": "One third of the fused channels kept",
+"model": "AlexNet branches with channel attention",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "Unclear",
+"best": "99.11% with four representations; 97.93% with three",
+"avail": "On request",
+"sclass": "Model compression",
+"country": "China"
+},
+{
+"id": "S19",
 "key": "xu2022real",
 "label": "Xu et al. (2022)",
 "year": 2022,
@@ -336,7 +399,7 @@
 "country": "China"
 },
 {
-"id": "S17",
+"id": "S20",
 "key": "yang2022railway",
 "label": "Yang et al. (2022)",
 "year": 2022,
@@ -357,7 +420,7 @@
 "country": "China"
 },
 {
-"id": "S18",
+"id": "S21",
 "key": "zhang2022otdr",
 "label": "Zhang et al. (2022a)",
 "year": 2022,
@@ -378,7 +441,7 @@
 "country": "China"
 },
 {
-"id": "S19",
+"id": "S22",
 "key": "zhang2022optical",
 "label": "Zhang et al. (2022b)",
 "year": 2022,
@@ -399,7 +462,7 @@
 "country": "China"
 },
 {
-"id": "S20",
+"id": "S23",
 "key": "zheng2022deep",
 "label": "Zheng et al. (2022)",
 "year": 2022,
@@ -420,7 +483,7 @@
 "country": "China"
 },
 {
-"id": "S21",
+"id": "S24",
 "key": "barantsov2023multichannel",
 "label": "Barantsov et al. (2023)",
 "year": 2023,
@@ -441,7 +504,28 @@
 "country": "Russia"
 },
 {
-"id": "S22",
+"id": "S25",
+"key": "cao2023open",
+"label": "Cao et al. (2023)",
+"year": 2023,
+"app": "General event benchmarks",
+"task": "Six-event classification",
+"domain": "Time, Entropy, Spatiotemporal image, Learned",
+"features": "Amplitude, energy and shape statistics and entropy of the signal and its difference, for the SVM",
+"ftype": "Learned",
+"selection": "None",
+"count": "Not applicable",
+"model": "Two convolution layers and one linear layer; SVM as second baseline",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "High",
+"best": "94.0% for the CNN, 82.6% for the SVM",
+"avail": "Public",
+"sclass": "None",
+"country": "China"
+},
+{
+"id": "S26",
 "key": "chen2023pattern",
 "label": "Chen et al. (2023)",
 "year": 2023,
@@ -462,7 +546,7 @@
 "country": "China"
 },
 {
-"id": "S23",
+"id": "S27",
 "key": "chiang2023distributed",
 "label": "Chiang et al. (2023)",
 "year": 2023,
@@ -483,7 +567,28 @@
 "country": "United Kingdom"
 },
 {
-"id": "S24",
+"id": "S28",
+"key": "chien2023automatic",
+"label": "Chien et al. (2023)",
+"year": 2023,
+"app": "Seismology",
+"task": "Sort detections made during stimulation into classes",
+"domain": "Time-frequency, Learned",
+"features": "Learned",
+"ftype": "Learned",
+"selection": "Autoencoder",
+"count": "8,700 to 9 (-99.9%)",
+"model": "Five-layer convolutional autoencoder with Gaussian mixture",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "Unclear",
+"best": "Mean silhouette highest with seven classes; 0.34 and 0.35 for the two best",
+"avail": "On request",
+"sclass": "Learned bottleneck",
+"country": "United States"
+},
+{
+"id": "S29",
 "key": "corera2023long",
 "label": "Corera et al. (2023)",
 "year": 2023,
@@ -504,7 +609,7 @@
 "country": "Spain"
 },
 {
-"id": "S25",
+"id": "S30",
 "key": "gemeinhardt2023machine",
 "label": "Gemeinhardt and Sharma (2024)",
 "year": 2023,
@@ -525,7 +630,7 @@
 "country": "United States"
 },
 {
-"id": "S26",
+"id": "S31",
 "key": "he2023defect",
 "label": "He et al. (2023)",
 "year": 2023,
@@ -546,7 +651,28 @@
 "country": "China"
 },
 {
-"id": "S27",
+"id": "S32",
+"key": "hu2024tff",
+"label": "Hu et al. (2024b)",
+"year": 2023,
+"app": "Perimeter and human activity",
+"task": "Five events on a road",
+"domain": "Time, Frequency, Learned",
+"features": "Gramian angular difference field; folded amplitude spectrum",
+"ftype": "Learned",
+"selection": "None",
+"count": "Not applicable",
+"model": "VGG16 and AlexNet, fused with weights from their precision",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "High",
+"best": "99.30%",
+"avail": "Not stated",
+"sclass": "None",
+"country": "China"
+},
+{
+"id": "S33",
 "key": "kayan2023intensity",
 "label": "Kayan et al. (2023)",
 "year": 2023,
@@ -567,7 +693,7 @@
 "country": "Türkiye"
 },
 {
-"id": "S28",
+"id": "S34",
 "key": "luo2023real",
 "label": "Luo et al. (2023)",
 "year": 2023,
@@ -588,7 +714,7 @@
 "country": "China"
 },
 {
-"id": "S29",
+"id": "S35",
 "key": "luong2023shot",
 "label": "Luong et al. (2023)",
 "year": 2023,
@@ -609,7 +735,7 @@
 "country": "Germany"
 },
 {
-"id": "S30",
+"id": "S36",
 "key": "ma2023yolox",
 "label": "Ma et al. (2023)",
 "year": 2023,
@@ -630,7 +756,70 @@
 "country": "China"
 },
 {
-"id": "S31",
+"id": "S37",
+"key": "meng2023comparative",
+"label": "Meng et al. (2023)",
+"year": 2023,
+"app": "General event benchmarks",
+"task": "Hammer knocks, wind from a fan and background",
+"domain": "Spatiotemporal image, Time-frequency, Learned",
+"features": "Phase in time and distance; spectrogram of one position",
+"ftype": "Learned",
+"selection": "None",
+"count": "Not applicable",
+"model": "ResNet-50",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "Unclear",
+"best": "99.49% with time-space images",
+"avail": "Not stated",
+"sclass": "None",
+"country": "China"
+},
+{
+"id": "S38",
+"key": "saleh2023human",
+"label": "Saleh et al. (2023)",
+"year": 2023,
+"app": "Perimeter and human activity",
+"task": "Tell pairs of activities apart",
+"domain": "Cepstral, Time",
+"features": "Envelope of ten gammatone channels; its local maxima and mean",
+"ftype": "Handcrafted",
+"selection": "None",
+"count": "Not applicable",
+"model": "One SVM per pair",
+"cat": "Machine learning",
+"level": "Level 1: random or unspecified split",
+"rob": "High",
+"best": "95.3 to 97.2% per pair",
+"avail": "Not available",
+"sclass": "None",
+"country": "Malaysia"
+},
+{
+"id": "S39",
+"key": "sun2023intelligent",
+"label": "Sun et al. (2023)",
+"year": 2023,
+"app": "Perimeter and human activity",
+"task": "Five events near an underwater cable",
+"domain": "Spatiotemporal image, Learned",
+"features": "Learned",
+"ftype": "Learned",
+"selection": "Masking of patches with signal fading",
+"count": "75% of 900 patches masked",
+"model": "Masked autoencoder with a ViT-Base encoder",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "Unclear",
+"best": "96.61%",
+"avail": "On request",
+"sclass": "Masking or token study",
+"country": "China"
+},
+{
+"id": "S40",
 "key": "xie2023label",
 "label": "Xie et al. (2023)",
 "year": 2023,
@@ -651,9 +840,9 @@
 "country": "China"
 },
 {
-"id": "S32",
+"id": "S41",
 "key": "yang2023phase",
-"label": "Yang et al. (2023)",
+"label": "Yang et al. (2023b)",
 "year": 2023,
 "app": "General event benchmarks",
 "task": "Multi-target vibration sequence recognition",
@@ -672,7 +861,28 @@
 "country": "China"
 },
 {
-"id": "S33",
+"id": "S42",
+"key": "yang2023real",
+"label": "Yang et al. (2023a)",
+"year": 2023,
+"app": "Railway",
+"task": "Five events beside a high-speed line, from few samples",
+"domain": "Spatiotemporal image, Spatial, Time",
+"features": "Region statistics, texture energy, and the area, outline and shape of the active region",
+"ftype": "Handcrafted",
+"selection": "Karhunen-Loeve transform",
+"count": "7 components keep every classifier above 97%",
+"model": "SVM with class weights",
+"cat": "Machine learning",
+"level": "Level 1: random or unspecified split",
+"rob": "High",
+"best": "98.83%",
+"avail": "On request",
+"sclass": "Projection",
+"country": "China"
+},
+{
+"id": "S43",
 "key": "yao2023vibration",
 "label": "Yao et al. (2023)",
 "year": 2023,
@@ -693,7 +903,7 @@
 "country": "China"
 },
 {
-"id": "S34",
+"id": "S44",
 "key": "zahoor2023automated",
 "label": "Zahoor et al. (2023)",
 "year": 2023,
@@ -714,7 +924,7 @@
 "country": "Italy"
 },
 {
-"id": "S35",
+"id": "S45",
 "key": "zhirnov2023fiber",
 "label": "Zhirnov et al. (2023)",
 "year": 2023,
@@ -735,7 +945,7 @@
 "country": "Russia"
 },
 {
-"id": "S36",
+"id": "S46",
 "key": "zhu2023seismic",
 "label": "Zhu et al. (2023b)",
 "year": 2023,
@@ -756,7 +966,7 @@
 "country": "United States"
 },
 {
-"id": "S37",
+"id": "S47",
 "key": "brusamarello2024multilayer",
 "label": "Brusamarello et al. (2024)",
 "year": 2024,
@@ -777,7 +987,7 @@
 "country": "Brazil"
 },
 {
-"id": "S38",
+"id": "S48",
 "key": "duthe2024unsupervised",
 "label": "Duthé et al. (2024)",
 "year": 2024,
@@ -798,9 +1008,9 @@
 "country": "Switzerland"
 },
 {
-"id": "S39",
+"id": "S49",
 "key": "hu2024markov",
-"label": "Hu et al. (2024)",
+"label": "Hu et al. (2024a)",
 "year": 2024,
 "app": "Perimeter and human activity",
 "task": "Four fence events",
@@ -819,7 +1029,49 @@
 "country": "China"
 },
 {
-"id": "S40",
+"id": "S50",
+"key": "inoue2024enhanced",
+"label": "Inoue and Koshikiya (2024)",
+"year": 2024,
+"app": "Pipelines and cables",
+"task": "Tell tunnel, duct and overhead sections of a telecom cable apart",
+"domain": "Frequency, Time",
+"features": "26 peaks of the smoothed spectrum; 40 maxima and 40 means of short frames",
+"ftype": "Handcrafted",
+"selection": "Number of peaks and frames at the top of the accuracy curve",
+"count": "26 peaks and 80 frame values",
+"model": "One hidden layer with five neurons",
+"cat": "Machine learning",
+"level": "Level 3: new day, site, array or data set",
+"rob": "Unclear",
+"best": "79.0%; 87.2% after a vote over 21 neighboring positions",
+"avail": "Not available",
+"sclass": "Wrapper",
+"country": "Japan"
+},
+{
+"id": "S51",
+"key": "kamanga2024enhancing",
+"label": "Kamanga et al. (2024)",
+"year": 2024,
+"app": "General event benchmarks",
+"task": "Six-event classification",
+"domain": "Cepstral, Spatiotemporal image, Learned",
+"features": "MFCC; difference of the phase between time steps",
+"ftype": "Hybrid",
+"selection": "None",
+"count": "Not applicable",
+"model": "AlexNet, pre-trained, trained on MFCC and then on phase images",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "High",
+"best": "98.2%",
+"avail": "Public",
+"sclass": "None",
+"country": "China"
+},
+{
+"id": "S52",
 "key": "li2024detection",
 "label": "Li et al. (2024)",
 "year": 2024,
@@ -840,7 +1092,70 @@
 "country": "China"
 },
 {
-"id": "S41",
+"id": "S53",
+"key": "liang2024method",
+"label": "Liang et al. (2024)",
+"year": 2024,
+"app": "Railway",
+"task": "Find moving trains and their tracks",
+"domain": "Spatiotemporal image, Learned",
+"features": "Learned from the image",
+"ftype": "Learned",
+"selection": "None",
+"count": "Not applicable",
+"model": "Four convolution and two pooling layers",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "Unclear",
+"best": "98.61% correct tracks",
+"avail": "Not stated",
+"sclass": "None",
+"country": "China"
+},
+{
+"id": "S54",
+"key": "rahman2024remote",
+"label": "Rahman et al. (2024)",
+"year": 2024,
+"app": "Railway",
+"task": "Tell train, normal track and two odd spots apart along a test loop",
+"domain": "Time, Frequency",
+"features": "Mean, skewness, kurtosis; band energy ratio, spectral kurtosis, spectral contrast",
+"ftype": "Hybrid",
+"selection": "One-way ANOVA ranking",
+"count": "Top three of eleven time and of eleven frequency features",
+"model": "1D CNN and LSTM, then a vote along the track",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "High",
+"best": "97.27%, F1 85",
+"avail": "On request",
+"sclass": "Filter",
+"country": "United States"
+},
+{
+"id": "S55",
+"key": "shi2024event",
+"label": "Shi et al. (2024)",
+"year": 2024,
+"app": "Perimeter and human activity",
+"task": "Recognize an event type without training samples of it",
+"domain": "Spatiotemporal image, Learned",
+"features": "Learned",
+"ftype": "Learned",
+"selection": "None",
+"count": "Not applicable",
+"model": "ResNet-18 networks guided by reinforcement learning, SVM on top",
+"cat": "Hybrid",
+"level": "Level 1: random or unspecified split",
+"rob": "Unclear",
+"best": "42% for the unseen class, 74% overall",
+"avail": "On request",
+"sclass": "None",
+"country": "China"
+},
+{
+"id": "S56",
 "key": "yu2024daseventnet",
 "label": "Yu et al. (2024)",
 "year": 2024,
@@ -861,7 +1176,7 @@
 "country": "United States"
 },
 {
-"id": "S42",
+"id": "S57",
 "key": "yuan2024intrusion",
 "label": "Yuan et al. (2024)",
 "year": 2024,
@@ -882,7 +1197,7 @@
 "country": "China"
 },
 {
-"id": "S43",
+"id": "S58",
 "key": "zeng2024stnet",
 "label": "Zeng et al. (2024)",
 "year": 2024,
@@ -903,7 +1218,7 @@
 "country": "China"
 },
 {
-"id": "S44",
+"id": "S59",
 "key": "zhan2024with",
 "label": "Zhan et al. (2024)",
 "year": 2024,
@@ -924,7 +1239,7 @@
 "country": "China"
 },
 {
-"id": "S45",
+"id": "S60",
 "key": "zhang2024water",
 "label": "Zhang et al. (2024b)",
 "year": 2024,
@@ -945,7 +1260,7 @@
 "country": "China"
 },
 {
-"id": "S46",
+"id": "S61",
 "key": "zhang2024distributed",
 "label": "Zhang et al. (2024a)",
 "year": 2024,
@@ -966,7 +1281,7 @@
 "country": "China"
 },
 {
-"id": "S47",
+"id": "S62",
 "key": "zhang2024fiber",
 "label": "Zhang (2024)",
 "year": 2024,
@@ -987,7 +1302,28 @@
 "country": "China"
 },
 {
-"id": "S48",
+"id": "S63",
+"key": "zhou2024mixed",
+"label": "Zhou et al. (2024)",
+"year": 2024,
+"app": "Perimeter and human activity",
+"task": "Separate and name events that happen at once",
+"domain": "Time, Time-frequency, Learned",
+"features": "Separated waveforms, then spectrogram embeddings",
+"ftype": "Learned",
+"selection": "None",
+"count": "Not applicable",
+"model": "U-Net per event and pre-trained AlexNet",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "Unclear",
+"best": "90.1% with all four events at once; 96.3 to 100% for single events",
+"avail": "On request",
+"sclass": "None",
+"country": "China"
+},
+{
+"id": "S64",
 "key": "colares2025fiber",
 "label": "Colares et al. (2025)",
 "year": 2025,
@@ -1008,7 +1344,7 @@
 "country": "Brazil"
 },
 {
-"id": "S49",
+"id": "S65",
 "key": "dione2025intrusion",
 "label": "Dione et al. (2025)",
 "year": 2025,
@@ -1029,7 +1365,7 @@
 "country": "France"
 },
 {
-"id": "S50",
+"id": "S66",
 "key": "duan2025self",
 "label": "Duan et al. (2026b)",
 "year": 2025,
@@ -1050,7 +1386,7 @@
 "country": "China"
 },
 {
-"id": "S51",
+"id": "S67",
 "key": "han2025abnormal",
 "label": "Han et al. (2025a)",
 "year": 2025,
@@ -1071,7 +1407,7 @@
 "country": "China"
 },
 {
-"id": "S52",
+"id": "S68",
 "key": "han2025explainable",
 "label": "Han et al. (2025b)",
 "year": 2025,
@@ -1092,7 +1428,7 @@
 "country": "China"
 },
 {
-"id": "S53",
+"id": "S69",
 "key": "huang2025power",
 "label": "Huang et al. (2025)",
 "year": 2025,
@@ -1113,7 +1449,7 @@
 "country": "China"
 },
 {
-"id": "S54",
+"id": "S70",
 "key": "jeong2025spatiotemporal",
 "label": "Jeong et al. (2025)",
 "year": 2025,
@@ -1134,7 +1470,7 @@
 "country": "South Korea"
 },
 {
-"id": "S55",
+"id": "S71",
 "key": "jiang2025vibration",
 "label": "Jiang et al. (2025)",
 "year": 2025,
@@ -1155,7 +1491,7 @@
 "country": "China"
 },
 {
-"id": "S56",
+"id": "S72",
 "key": "kozmin2025intelligent",
 "label": "Kozmin et al. (2025a)",
 "year": 2025,
@@ -1176,7 +1512,7 @@
 "country": "Russia"
 },
 {
-"id": "S57",
+"id": "S73",
 "key": "kozmin2025semi",
 "label": "Kozmin et al. (2025b)",
 "year": 2025,
@@ -1197,7 +1533,7 @@
 "country": "Russia"
 },
 {
-"id": "S58",
+"id": "S74",
 "key": "li2025event",
 "label": "Li et al. (2025a)",
 "year": 2025,
@@ -1218,7 +1554,7 @@
 "country": "China"
 },
 {
-"id": "S59",
+"id": "S75",
 "key": "li2025optical",
 "label": "Li et al. (2025b)",
 "year": 2025,
@@ -1239,7 +1575,28 @@
 "country": "China"
 },
 {
-"id": "S60",
+"id": "S76",
+"key": "lin2025rapid",
+"label": "Lin et al. (2025)",
+"year": 2025,
+"app": "General event benchmarks",
+"task": "Six-event classification from few samples",
+"domain": "Time, Frequency",
+"features": "Mean, standard deviation, peak-to-peak, skewness, kurtosis, RMS, crest factor, autocorrelation at lag 1; spectral centroid, width and energy",
+"ftype": "Handcrafted",
+"selection": "Leave-one-feature-out ablation",
+"count": "11, one removed at a time",
+"model": "TabPFN, a 12-layer Transformer pre-trained on synthetic tables",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "High",
+"best": "89.0% with 10 samples per class, 100% with 50",
+"avail": "Public",
+"sclass": "Wrapper",
+"country": "China"
+},
+{
+"id": "S77",
 "key": "liu2025rapid",
 "label": "Liu et al. (2025b)",
 "year": 2025,
@@ -1260,7 +1617,7 @@
 "country": "China"
 },
 {
-"id": "S61",
+"id": "S78",
 "key": "liu2025rapidb",
 "label": "Liu et al. (2025a)",
 "year": 2025,
@@ -1281,7 +1638,7 @@
 "country": "China"
 },
 {
-"id": "S62",
+"id": "S79",
 "key": "luo2025real",
 "label": "Luo et al. (2025)",
 "year": 2025,
@@ -1302,7 +1659,7 @@
 "country": "China"
 },
 {
-"id": "S63",
+"id": "S80",
 "key": "pedersen2025feasibility",
 "label": "Pedersen et al. (2025)",
 "year": 2025,
@@ -1323,7 +1680,28 @@
 "country": "Denmark"
 },
 {
-"id": "S64",
+"id": "S81",
+"key": "pierau2025acoustic",
+"label": "Pierau et al. (2025)",
+"year": 2025,
+"app": "Perimeter and human activity",
+"task": "Find and name events at a fence and over a buried cable",
+"domain": "Time-frequency, Spatiotemporal image, Learned",
+"features": "Mean spectral level in 3, 5 or 10 bands",
+"ftype": "Learned",
+"selection": "Search that drops and splits bands, scored by the detector",
+"count": "3, 5 or 10 bands out of 0-2500 Hz or 0-1000 Hz",
+"model": "YOLOv7-tiny, pre-trained on COCO",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "High",
+"best": "mAP 81.8% at the fence, 60.4% over the buried cable",
+"avail": "On request",
+"sclass": "Band, channel or mode choice",
+"country": "Australia"
+},
+{
+"id": "S82",
 "key": "qin2025identification",
 "label": "Qin et al. (2025)",
 "year": 2025,
@@ -1344,7 +1722,7 @@
 "country": "China"
 },
 {
-"id": "S65",
+"id": "S83",
 "key": "rodriguez2025automatic",
 "label": "Rodriguez et al. (2025)",
 "year": 2025,
@@ -1365,7 +1743,7 @@
 "country": "Spain"
 },
 {
-"id": "S66",
+"id": "S84",
 "key": "tee2025fiber",
 "label": "Tee et al. (2025)",
 "year": 2025,
@@ -1386,7 +1764,7 @@
 "country": "Malaysia"
 },
 {
-"id": "S67",
+"id": "S85",
 "key": "tomasov2025advancing",
 "label": "Tomasov et al. (2025a)",
 "year": 2025,
@@ -1407,7 +1785,28 @@
 "country": "Czechia"
 },
 {
-"id": "S68",
+"id": "S86",
+"key": "xu2025real",
+"label": "Xu et al. (2025)",
+"year": 2025,
+"app": "Industrial machinery",
+"task": "Four states of conveyor rollers after lossy compression",
+"domain": "Frequency, Learned",
+"features": "First 500 points of the Fourier spectrum",
+"ftype": "Learned",
+"selection": "Opus audio codec",
+"count": "50 to 80 times less data",
+"model": "Spiking network with 42 neurons",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "High",
+"best": "98.7% from compressed data",
+"avail": "On request",
+"sclass": "Projection",
+"country": "China"
+},
+{
+"id": "S87",
 "key": "yu2025time",
 "label": "Yu et al. (2025)",
 "year": 2025,
@@ -1428,7 +1827,7 @@
 "country": "China"
 },
 {
-"id": "S69",
+"id": "S88",
 "key": "yurekli2025real",
 "label": "Yürekli et al. (2025)",
 "year": 2025,
@@ -1449,7 +1848,7 @@
 "country": "Türkiye"
 },
 {
-"id": "S70",
+"id": "S89",
 "key": "zhang2025contrastive",
 "label": "Zhang et al. (2025)",
 "year": 2025,
@@ -1470,7 +1869,49 @@
 "country": "China"
 },
 {
-"id": "S71",
+"id": "S90",
+"key": "zhang2025enhancing",
+"label": "Zhang et al. (2026a)",
+"year": 2025,
+"app": "Perimeter and human activity",
+"task": "Name five events from few samples",
+"domain": "Mode decomposition, Time, Frequency",
+"features": "Kurtosis of modes 2 and 3; peak factor of the energy curve; kurtosis; center frequency of mode 2; zero crossings",
+"ftype": "Handcrafted",
+"selection": "Modes and features matched to each binary decision",
+"count": "At most 2 of 6 features per decision",
+"model": "Binary tree of four SVMs",
+"cat": "Machine learning",
+"level": "Level 1: random or unspecified split",
+"rob": "Unclear",
+"best": "97.02%",
+"avail": "Not available",
+"sclass": "Band, channel or mode choice",
+"country": "China"
+},
+{
+"id": "S91",
+"key": "zhou2025layer",
+"label": "Zhou et al. (2025)",
+"year": 2025,
+"app": "Perimeter and human activity",
+"task": "Name four intrusions at a fence and reject unknown events",
+"domain": "Time, Learned",
+"features": "Learned",
+"ftype": "Learned",
+"selection": "None",
+"count": "Not applicable",
+"model": "EfficientNetV2-style blocks; adversarial network on the features rejects unknown events",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "High",
+"best": "99.92% on known events; 96.63% and an AUROC of 0.990 with unknown events",
+"avail": "On request",
+"sclass": "None",
+"country": "China"
+},
+{
+"id": "S92",
 "key": "zhu2025controllable",
 "label": "Zhu et al. (2025)",
 "year": 2025,
@@ -1491,7 +1932,7 @@
 "country": "China"
 },
 {
-"id": "S72",
+"id": "S93",
 "key": "almukhametov2026argus",
 "label": "Almukhametov et al. (2026)",
 "year": 2026,
@@ -1512,7 +1953,7 @@
 "country": "Australia"
 },
 {
-"id": "S73",
+"id": "S94",
 "key": "benbrahim2026noise",
 "label": "Benbrahim et al. (2026)",
 "year": 2026,
@@ -1533,7 +1974,7 @@
 "country": "China"
 },
 {
-"id": "S74",
+"id": "S95",
 "key": "chen2026distributed",
 "label": "Chen and Zhang (2026)",
 "year": 2026,
@@ -1554,7 +1995,7 @@
 "country": "Hong Kong"
 },
 {
-"id": "S75",
+"id": "S96",
 "key": "corsaro2026transformer",
 "label": "Corsaro et al. (2027)",
 "year": 2026,
@@ -1575,7 +2016,7 @@
 "country": "Italy"
 },
 {
-"id": "S76",
+"id": "S97",
 "key": "dione2026dastatformer",
 "label": "Dione et al. (2026)",
 "year": 2026,
@@ -1596,7 +2037,7 @@
 "country": "France"
 },
 {
-"id": "S77",
+"id": "S98",
 "key": "duan2026cross",
 "label": "Duan et al. (2026a)",
 "year": 2026,
@@ -1617,7 +2058,7 @@
 "country": "China"
 },
 {
-"id": "S78",
+"id": "S99",
 "key": "fan2026deep",
 "label": "Fan et al. (2026)",
 "year": 2026,
@@ -1638,7 +2079,7 @@
 "country": "China"
 },
 {
-"id": "S79",
+"id": "S100",
 "key": "gao2026nanonet",
 "label": "Gao et al. (2026)",
 "year": 2026,
@@ -1659,7 +2100,7 @@
 "country": "China"
 },
 {
-"id": "S80",
+"id": "S101",
 "key": "gkontzis2026hybrid",
 "label": "Gkontzis and Tomkos (2026)",
 "year": 2026,
@@ -1680,7 +2121,28 @@
 "country": "Greece"
 },
 {
-"id": "S81",
+"id": "S102",
+"key": "huang2026direction",
+"label": "Huang et al. (2027)",
+"year": 2026,
+"app": "Marine and submarine",
+"task": "Detect ships and name their heading quadrant",
+"domain": "Mode decomposition, Spatiotemporal image, Learned",
+"features": "Denoised image and ridge image",
+"ftype": "Learned",
+"selection": "None",
+"count": "Not applicable",
+"model": "RT-DETR with a split time-distance backbone",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "Unclear",
+"best": "mAP50 95.91%, mAP50-95 82.84%",
+"avail": "Public",
+"sclass": "None",
+"country": "China"
+},
+{
+"id": "S103",
 "key": "iribas2026physically",
 "label": "Iribas et al. (2026)",
 "year": 2026,
@@ -1701,7 +2163,7 @@
 "country": "Spain"
 },
 {
-"id": "S82",
+"id": "S104",
 "key": "jeong2026dygnn",
 "label": "Jeong et al. (2026)",
 "year": 2026,
@@ -1722,7 +2184,7 @@
 "country": "South Korea"
 },
 {
-"id": "S83",
+"id": "S105",
 "key": "jiang2026application",
 "label": "Jiang et al. (2026)",
 "year": 2026,
@@ -1743,7 +2205,28 @@
 "country": "China"
 },
 {
-"id": "S84",
+"id": "S106",
+"key": "karapanagiotis2026bridge",
+"label": "Karapanagiotis et al. (2026)",
+"year": 2026,
+"app": "Road traffic",
+"task": "Detect vehicles on a bridge, with speed and axle spacing",
+"domain": "Spatiotemporal image, Learned",
+"features": "Filtered strain rate",
+"ftype": "Learned",
+"selection": "None",
+"count": "Not applicable",
+"model": "YOLOv8, pre-trained on camera images and tuned",
+"cat": "Deep learning",
+"level": "Level 2: separate recordings, events or times",
+"rob": "Low",
+"best": "165 of 165 vehicles found, precision 98.2%",
+"avail": "Not stated",
+"sclass": "None",
+"country": "Germany"
+},
+{
+"id": "S107",
 "key": "khan2026event",
 "label": "Khan et al. (2026)",
 "year": 2026,
@@ -1764,7 +2247,7 @@
 "country": "Malaysia"
 },
 {
-"id": "S85",
+"id": "S108",
 "key": "lin2026lightweight",
 "label": "Lin et al. (2026)",
 "year": 2026,
@@ -1785,9 +2268,9 @@
 "country": "China"
 },
 {
-"id": "S86",
+"id": "S109",
 "key": "liu2026full",
-"label": "Liu et al. (2026)",
+"label": "Liu et al. (2026a)",
 "year": 2026,
 "app": "Industrial machinery",
 "task": "Conveyor idler fault type",
@@ -1806,7 +2289,49 @@
 "country": "China"
 },
 {
-"id": "S87",
+"id": "S110",
+"key": "liu2026calstack",
+"label": "Liu et al. (2026b)",
+"year": 2026,
+"app": "General event benchmarks",
+"task": "Nine-event classification with a reliable confidence",
+"domain": "Frequency",
+"features": "First 2,048 bins of the magnitude spectrum",
+"ftype": "Handcrafted",
+"selection": "ANOVA F screening, bootstrap stability, then PCA",
+"count": "1,024 bins, then at most 128 components",
+"model": "Five classical models and a residual network, each calibrated, then stacked",
+"cat": "Hybrid",
+"level": "Level 2: separate recordings, events or times",
+"rob": "Unclear",
+"best": "95.06%, macro-F1 95.51",
+"avail": "Public",
+"sclass": "Filter; Projection",
+"country": "China"
+},
+{
+"id": "S111",
+"key": "lv2026high",
+"label": "Lv et al. (2026)",
+"year": 2026,
+"app": "General event benchmarks",
+"task": "Six-event classification",
+"domain": "Wavelet, Spatial, Learned",
+"features": "Haar sub-bands inside convolution layers",
+"ftype": "Learned",
+"selection": "None",
+"count": "Not applicable",
+"model": "Two wavelet convolution layers with a residual link",
+"cat": "Deep learning",
+"level": "Level 2: separate recordings, events or times",
+"rob": "Unclear",
+"best": "98.29%",
+"avail": "Public",
+"sclass": "None",
+"country": "China"
+},
+{
+"id": "S112",
 "key": "lyu2026rockfall",
 "label": "Lyu et al. (2026)",
 "year": 2026,
@@ -1827,7 +2352,7 @@
 "country": "Hong Kong"
 },
 {
-"id": "S88",
+"id": "S113",
 "key": "mishima2026monitoring",
 "label": "Mishima et al. (2026)",
 "year": 2026,
@@ -1848,7 +2373,7 @@
 "country": "Japan"
 },
 {
-"id": "S89",
+"id": "S114",
 "key": "morellmonzo2026multispectral",
 "label": "Morell-Monzó et al. (2026)",
 "year": 2026,
@@ -1869,7 +2394,7 @@
 "country": "Spain"
 },
 {
-"id": "S90",
+"id": "S115",
 "key": "qiao2026disturbance",
 "label": "Qiao et al. (2026)",
 "year": 2026,
@@ -1890,7 +2415,28 @@
 "country": "China"
 },
 {
-"id": "S91",
+"id": "S116",
+"key": "rahaman2026deep",
+"label": "Rahaman et al. (2026)",
+"year": 2026,
+"app": "Seismology",
+"task": "Tell microseismic events from noise in triggered windows",
+"domain": "Spatiotemporal image, Learned",
+"features": "Raw gather",
+"ftype": "Learned",
+"selection": "None",
+"count": "Not applicable",
+"model": "Twelve networks; best a residual CNN with channel attention",
+"cat": "Deep learning",
+"level": "Level 3: new day, site, array or data set",
+"rob": "Low",
+"best": "F1 98.50, balanced accuracy 96.6",
+"avail": "Public",
+"sclass": "None",
+"country": "Malaysia"
+},
+{
+"id": "S117",
 "key": "ribeiro2026generalizable",
 "label": "Ribeiro et al. (2026)",
 "year": 2026,
@@ -1911,7 +2457,7 @@
 "country": "Brazil"
 },
 {
-"id": "S92",
+"id": "S118",
 "key": "sawi2026rapid",
 "label": "Sawi et al. (2026)",
 "year": 2026,
@@ -1932,7 +2478,7 @@
 "country": "United States"
 },
 {
-"id": "S93",
+"id": "S119",
 "key": "shi2026gait",
 "label": "Shi et al. (2026)",
 "year": 2026,
@@ -1953,7 +2499,7 @@
 "country": "China"
 },
 {
-"id": "S94",
+"id": "S120",
 "key": "sun2026physics",
 "label": "Sun et al. (2026)",
 "year": 2026,
@@ -1974,7 +2520,7 @@
 "country": "China"
 },
 {
-"id": "S95",
+"id": "S121",
 "key": "tian2026monitoring",
 "label": "Tian et al. (2027)",
 "year": 2026,
@@ -1995,7 +2541,7 @@
 "country": "United States"
 },
 {
-"id": "S96",
+"id": "S122",
 "key": "wan2026physics",
 "label": "Wan et al. (2026)",
 "year": 2026,
@@ -2016,7 +2562,7 @@
 "country": "China"
 },
 {
-"id": "S97",
+"id": "S123",
 "key": "wang2026topology",
 "label": "Wang and Wang (2026)",
 "year": 2026,
@@ -2037,7 +2583,49 @@
 "country": "China"
 },
 {
-"id": "S98",
+"id": "S124",
+"key": "wang2026stfmambaformer",
+"label": "Wang et al. (2027)",
+"year": 2026,
+"app": "General event benchmarks",
+"task": "Six-event classification",
+"domain": "Spatiotemporal image, Frequency, Learned",
+"features": "Patch tokens with weighted token spectra",
+"ftype": "Learned",
+"selection": "None",
+"count": "Not applicable",
+"model": "Mamba2 and local-window Transformer with class prototypes",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "High",
+"best": "99.80%",
+"avail": "Public",
+"sclass": "None",
+"country": "China"
+},
+{
+"id": "S125",
+"key": "xia2026otdr",
+"label": "Xia et al. (2026)",
+"year": 2026,
+"app": "Industrial machinery",
+"task": "Diagnose idler rollers of a belt conveyor",
+"domain": "Mode decomposition, Wavelet, Learned",
+"features": "Morlet scalogram of the best mode",
+"ftype": "Learned",
+"selection": "Mean rank of each mode by correlation, energy entropy and kurtosis",
+"count": "One of eight modes; image shrunk from 64 x 64 to 28 x 28",
+"model": "Small 2D CNN",
+"cat": "Deep learning",
+"level": "Level 2: separate recordings, events or times",
+"rob": "Low",
+"best": "98.93%, F1 99.06",
+"avail": "On request",
+"sclass": "Band, channel or mode choice",
+"country": "China"
+},
+{
+"id": "S126",
 "key": "yeke2026otdr",
 "label": "Yeke et al. (2026)",
 "year": 2026,
@@ -2058,9 +2646,30 @@
 "country": "Türkiye"
 },
 {
-"id": "S99",
+"id": "S127",
+"key": "zeng2026learning",
+"label": "Zeng et al. (2026)",
+"year": 2026,
+"app": "General event benchmarks",
+"task": "Six events from 15 labels per class",
+"domain": "Spatiotemporal image, Learned",
+"features": "Code of a pre-trained encoder",
+"ftype": "Learned",
+"selection": "Encoder trained without labels",
+"count": "80 feature maps",
+"model": "Small CNN-Transformer encoder, DINO pre-training",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "High",
+"best": "96.60% with 90 labels; 99.3% with 1,230",
+"avail": "Public",
+"sclass": "Learned bottleneck",
+"country": "China"
+},
+{
+"id": "S128",
 "key": "zhang2026lightweight",
-"label": "Zhang et al. (2026c)",
+"label": "Zhang et al. (2026d)",
 "year": 2026,
 "app": "Pipelines and cables",
 "task": "Threat distance (5, 10, 15 m) of digging",
@@ -2079,9 +2688,9 @@
 "country": "China"
 },
 {
-"id": "S100",
+"id": "S129",
 "key": "zhang2026mtfnet",
-"label": "Zhang et al. (2026b)",
+"label": "Zhang et al. (2026c)",
 "year": 2026,
 "app": "Perimeter and human activity",
 "task": "Five perimeter events",
@@ -2100,9 +2709,9 @@
 "country": "China"
 },
 {
-"id": "S101",
+"id": "S130",
 "key": "zhang2026support",
-"label": "Zhang et al. (2026d)",
+"label": "Zhang et al. (2026e)",
 "year": 2026,
 "app": "Perimeter and human activity",
 "task": "Reject unknown events near water",
@@ -2121,9 +2730,9 @@
 "country": "China"
 },
 {
-"id": "S102",
+"id": "S131",
 "key": "zhang2026pipeline",
-"label": "Zhang et al. (2026a)",
+"label": "Zhang et al. (2026b)",
 "year": 2026,
 "app": "Pipelines and cables",
 "task": "Leak, hammer, pipe strike and noise",
@@ -2139,6 +2748,69 @@
 "best": "98.71%",
 "avail": "Not stated",
 "sclass": "Filter",
+"country": "China"
+},
+{
+"id": "S132",
+"key": "zhang2026research",
+"label": "Zhang et al. (2027)",
+"year": 2026,
+"app": "Pipelines and cables",
+"task": "Tell how far an excavator is from a gas pipeline",
+"domain": "Mode decomposition, Time-frequency, Learned",
+"features": "Fourier image of the first mode",
+"ftype": "Learned",
+"selection": "First, highest-frequency mode kept",
+"count": "1 mode",
+"model": "CNN with several kernel sizes",
+"cat": "Deep learning",
+"level": "Level 2: separate recordings, events or times",
+"rob": "Unclear",
+"best": "99.0%",
+"avail": "On request",
+"sclass": "Band, channel or mode choice",
+"country": "China"
+},
+{
+"id": "S133",
+"key": "zhong2026feature",
+"label": "Zhong et al. (2026)",
+"year": 2026,
+"app": "Perimeter and human activity",
+"task": "Seven events at a fence",
+"domain": "Time, Frequency, Entropy",
+"features": "Mean amplitude, variance, RMS, kurtosis, level-crossing and zero-crossing rate; peak and RMS frequency, frequency variance, spectral entropy",
+"ftype": "Handcrafted",
+"selection": "None",
+"count": "Not applicable",
+"model": "Pruned trees with class weights, chosen and weighted by out-of-bag error",
+"cat": "Machine learning",
+"level": "Level 1: random or unspecified split",
+"rob": "High",
+"best": "93.46%",
+"avail": "On request",
+"sclass": "None",
+"country": "China"
+},
+{
+"id": "S134",
+"key": "zhuo2026robust",
+"label": "Zhuo et al. (2026)",
+"year": 2026,
+"app": "Road traffic",
+"task": "Trace vehicle paths in noisy time-space images",
+"domain": "Wavelet, Spatiotemporal image, Learned",
+"features": "One low-frequency and three high-frequency sub-bands",
+"ftype": "Learned",
+"selection": "None",
+"count": "Not applicable",
+"model": "Two-branch encoder-decoder with fixed line kernels",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "Unclear",
+"best": "mIoU 60.2%, recall 60.7%",
+"avail": "Not stated",
+"sclass": "None",
 "country": "China"
 }
 ]

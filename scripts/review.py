@@ -27,7 +27,7 @@ KEEP, AGAINST, FEWEST = 0.7, 0.5, 3      # rule on the "# Evidence" sheet
 def book():
     """All data sheets as text tables."""
     names = {"ident": "1 Identification", "screen": "2 Screening", "elig": "3 Eligibility", "inc": "4 Included", "evid": "5 Feature Evidence",
-             "pairs": "6 Comparisons", "sens": "7 Sensitivity", "bench": "8 Benchmarks", "bands": "10 Source Bands"}
+             "pairs": "6 Comparisons", "sens": "7 Sensitivity", "bench": "8 Benchmarks", "bands": "10 Source Bands", "sizes": "11 Model Sizes"}
     raw = pd.read_excel(BOOK, sheet_name=list(names.values()), dtype=object, keep_default_na=False, na_values=[""])
     d = {k: raw[v].dropna(how="all").copy() for k, v in names.items()}
     s = d["screen"]
@@ -72,17 +72,16 @@ def wilson(k, n, z=1.96):
     return round(100 * (mid - half)), round(100 * (mid + half))
 
 
-# the study that supplies most of the comparisons; the results are also computed without it
-INFLUENTIAL = "khan2026event"
+# the two studies that supply most of the comparisons; the results are also computed without them
+INFLUENTIAL = ("khan2026event", "rahaman2026deep")
 # evidence that does not test the family directly; left out in the sensitivity check
 INDIRECT = {"Performance", "Physical", "Cost", "Design", "PCA loading", "Exploration"}
 
 
-def scorecard(direct=False, without=None):
+def scorecard(direct=False, without=()):
     """Direction-of-effect counts and the verdict for every feature family."""
     e = book()["evid"]
-    if without:
-        e = e[e["Citation Key"] != without]
+    e = e[~e["Citation Key"].isin(without)]
     if direct:
         e = e[~e["Evidence Type"].isin(INDIRECT)]
     out = []
@@ -120,6 +119,24 @@ def verdicts_at(keep):
         pro, con = r["supports"] / r["n"], r["against"] / r["n"]
         out[r["family"]] = "Too few studies" if r["studies"] < FEWEST else "Keep" if pro >= keep else "Discard first" if con >= AGAINST and con > pro else "Conditional"
     return out
+
+
+def size_pairs(ratio=5):
+    """A small beside a large network in every experiment that states size and score of several.
+
+    Of all pairs that differ at least `ratio` times in size, the one with the highest mean score is taken,
+    so neither the small nor the large side is favored. "own" marks a small network that the study proposes,
+    "rival" a large one. Pairs are sorted by what was proposed: the small one, the large one, neither.
+    """
+    out = []
+    for (key, data, metric), g in book()["sizes"].groupby(["Citation Key", "Data Set", "Metric"], sort=False):
+        nets = [(float(r["Size"]), float(r["Score"]), r["Network"], r["Role"] == "Proposed") for _, r in g.iterrows()]
+        two = [(s, l) for s in nets for l in nets if l[0] >= ratio * s[0]]
+        if two:
+            s, l = max(two, key=lambda p: (round(p[0][1] + p[1][1], 6), p[1][0] / p[0][0]))
+            out.append(dict(key=key, data=data, metric=metric.split(" (")[0], unit=g["Size Unit"].iloc[0], small=s[2], small_size=s[0], small_score=s[1], large=l[2], large_size=l[0], large_score=l[1],
+                            ratio=round(l[0] / s[0], 1), gain=round(s[1] - l[1], 2), own=s[3], rival=l[3]))
+    return sorted(out, key=lambda r: (not r["own"], not r["rival"], -r["gain"]))
 
 
 def cross(rows, cols, C=None):
@@ -188,10 +205,10 @@ def facts():
     who = Counter(a.strip() for c in C["Authors"] for a in str(c).split(";"))
     f["authors"] = {k: v for k, v in who.most_common() if v >= 3}
     f["evidence_n"] = len(d["evid"])
-    # the most influential study: what it supplies, and what changes without it
-    e, q = d["evid"], P[(P["Citation Key"] != INFLUENTIAL) & P["Points"]]
-    f["influential"] = dict(findings=int((e["Citation Key"] == INFLUENTIAL).sum()), pairs=int((P["Citation Key"] == INFLUENTIAL).sum()),
-                    changed=[r["family"] for r in scorecard(without=INFLUENTIAL) if r["verdict"] != f["score"][r["family"]]["verdict"]],
+    # the two most influential studies: what they supply, and what changes without them
+    e, q = d["evid"], P[~P["Citation Key"].isin(INFLUENTIAL) & P["Points"]]
+    f["influential"] = dict(findings=int(e["Citation Key"].isin(INFLUENTIAL).sum()), pairs=int(P["Citation Key"].isin(INFLUENTIAL).sum()),
+                    changed={r["family"]: r["verdict"] for r in scorecard(without=INFLUENTIAL) if r["verdict"] != f["score"][r["family"]]["verdict"]},
                     median={k: round(g["Gain"].median(), 2) for k, g in q.groupby("Comparison")}, n={k: len(g) for k, g in q.groupby("Comparison")})
     a = C["Accuracy (%)"].dropna()
     f["accuracy"] = dict(n=len(a), median=round(a.median(), 1), ge95=int((a >= 95).sum()), ge98=int((a >= 98).sum()))
@@ -218,6 +235,11 @@ def facts():
     r = 1 - cut["Features After"] / cut["Features Before"]
     f["cut_n"], f["cut_median"], f["cut_low"], f["cut_high"] = len(cut), round(100 * r.median()), round(100 * r.min()), round(100 * r.max(), 1)
     f["params_reported"] = int(C["Parameters (M)"].notna().sum())
+    two = size_pairs()
+    tally = lambda rows: dict(n=len(rows), studies=len({r["key"] for r in rows}), better=sum(r["gain"] > 0 for r in rows), same=sum(r["gain"] == 0 for r in rows), worse=sum(r["gain"] < 0 for r in rows),
+                              median=round(st.median(r["gain"] for r in rows), 2), low=min(r["gain"] for r in rows), high=max(r["gain"] for r in rows), held=sum(r["gain"] >= 0 for r in rows), worst=abs(min(r["gain"] for r in rows)))
+    f["sizes"] = dict(networks=len(d["sizes"]), studies=int(d["sizes"]["Study ID"].nunique()), pairs=two, all=tally(two), own=tally([r for r in two if r["own"]]), other=tally([r for r in two if not r["own"]]),
+                      neither=tally([r for r in two if not r["own"] and not r["rival"]]))
     f["latency_reported"] = int(C["Latency (ms)"].notna().sum())
     f["bjtu"] = int(C["Benchmark"].fillna("").str.contains("BJTU").sum())
     f["tomasov"] = int(C["Benchmark"].fillna("").str.contains("Tomasov").sum())

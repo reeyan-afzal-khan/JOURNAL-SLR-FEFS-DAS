@@ -34,7 +34,7 @@ TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60}
 
 CSV = {"1_identification": "1 Identification", "2_screening": "2 Screening", "3_eligibility": "3 Eligibility", "4_included": "4 Included",
        "5_feature_evidence": "5 Feature Evidence", "6_comparisons": "6 Comparisons", "7_sensitivity": "7 Sensitivity",
-       "8_benchmarks": "8 Benchmarks", "10_source_bands": "10 Source Bands", "search_strings": "Search Strings", "codebook": "Codebook",
+       "8_benchmarks": "8 Benchmarks", "10_source_bands": "10 Source Bands", "11_model_sizes": "11 Model Sizes", "search_strings": "Search Strings", "codebook": "Codebook",
        "prisma_checklist": "PRISMA Checklist"}
 
 
@@ -65,9 +65,18 @@ def data():
         out.append((f"{name}.csv equals sheet '{sheet}'", len(rows) == len(cells) and not bad and len(shared) >= len(rows[0]) - 1,
                     f"{len(rows)} rows, {len(shared)} columns" + (f", {bad} cells differ" if bad else "")))
     inc = {r["Study ID"]: r["Citation Key"] for r in table["4_included"]}
-    for name in ("5_feature_evidence", "6_comparisons", "8_benchmarks", "10_source_bands"):
+    for name in ("5_feature_evidence", "6_comparisons", "8_benchmarks", "10_source_bands", "11_model_sizes"):
         lost = {r["Study ID"] for r in table[name] if inc.get(r["Study ID"]) != r["Citation Key"]}
         out.append((f"{name} refers to included studies", not lost, ", ".join(sorted(lost)) or f"{len({r['Study ID'] for r in table[name]})} studies"))
+    near = lambda a, b, tol: abs(a - b) <= tol * max(a, b)
+    nets = [(r["Citation Key"], float(r["Size"]), float(r["Score"])) for r in table["11_model_sizes"]]
+    seen = [(r["Citation Key"], r["From"], r["Size From"], r["Value From"]) for r in table["6_comparisons"] if r["Size Unit"] == "params"]
+    seen += [(r["Citation Key"], r["To"], r["Size To"], r["Value To"]) for r in table["6_comparisons"] if r["Size Unit"] == "params"]
+    seen += [(r["Citation Key"], r["Model"], r["Parameters"], r["Accuracy (%)"]) for r in table["8_benchmarks"] if r["Model"] not in ("SVM", "Random forest")]
+    seen = [r for r in seen if "ensemble" not in r[1].lower()]      # an ensemble with classical models has no row among the networks
+    listed = {k for k, *_ in nets}
+    odd = [f"{k}, {what}" for k, what, size, score in seen if size and score and k in listed and not any(k == n and near(float(size), s, .003) and abs(float(score) - v) < .006 for n, s, v in nets)]
+    out.append(("sizes and scores of networks are the same on sheets 6, 8 and 11", not odd, "; ".join(odd[:4]) or f"{len(nets)} networks"))
     keys = list(inc.values())
     out.append(("study keys are unique", len(set(keys)) == len(keys), f"{len(keys)} keys"))
     return out
@@ -143,6 +152,25 @@ def boards():
     seen = stacked(wb["# Geo"])[0]
     bad = [k for k, g in f["geo"].items() if k not in seen or (seen[k][1], seen[k][6] + seen[k][7], seen[k][8]) != (g["n"], g["strict"], g["public"])]
     out.append(("# Geo agrees on studies, tests and data", not bad, ", ".join(bad) or f"{len(f['geo'])} groups"))
+    steps = {"Records identified": "identified", "Duplicates removed": "duplicates", "Unique records": "unique", "Removed before screening: not open access": "closed",
+             "Records screened on title and abstract": "screened", "Excluded at screening": "excluded_screening", "Reports sought from databases": "sought_db",
+             "Reports sought from other methods": "sought_other", "Reports not retrieved": "not_retrieved", "Full texts assessed": "assessed",
+             "Excluded after full-text reading": "excluded_fulltext", "Studies included": "included"}
+    column = lambda sheet: [(str(r[0]), r[1]) for r in wb[sheet].iter_rows(values_only=True) if r and r[0] is not None]
+    seen = dict(column("# PRISMA"))
+    bad = [f"{k}: {seen.get(k)} instead of {f[v]}" for k, v in steps.items() if seen.get(k) != f[v]]
+    out.append(("# PRISMA agrees on every step", not bad, "; ".join(bad[:4]) or f"{len(steps)} steps"))
+    seen = dict(column("# Ratings"))
+    want = {**f["codes_screening"], "Total": f["screened"], "Rating below 1.5 only": f["excluded_screening"] - sum(f["codes_screening"].values())}
+    bad = [f"{k}: {seen.get(k)} instead of {v}" for k, v in want.items() if seen.get(k) != v]
+    out.append(("# Ratings agrees on the reasons for exclusion", not bad, "; ".join(bad[:4]) or f"{len(want)} values"))
+    eqa = column("# E&QA")
+    totals, want = [v for k, v in eqa if k == "Total"], [f["included"], f["not_retrieved"], f["excluded_fulltext"]]
+    codes = {c: sum(v for k, v in eqa if k.startswith(c + ": ")) for c in f["codes_fulltext"]}
+    out.append(("# E&QA agrees on the full-text stage", totals == want and codes == f["codes_fulltext"], f"totals {totals}, should be {want}"))
+    seen = dict(column("# Techniques"))
+    bad = [f"{k}: {seen.get(k)} instead of {v}" for k, v in f["selection"].items() if seen.get(k) != v]
+    out.append(("# Techniques agrees on selection", not bad, "; ".join(bad[:4]) or f"{len(f['selection'])} values"))
     flow = [("screened minus excluded equals sought", f["screened"] - f["excluded_screening"], f["sought_db"]),
             ("identified minus duplicates minus closed equals screened", f["identified"] - f["duplicates"] - f["closed"], f["screened"]),
             ("sought minus not retrieved equals assessed", f["sought_db"] + f["sought_other"] - f["not_retrieved"], f["assessed"]),
@@ -182,17 +210,21 @@ def claims(f, bands, inc):
     new, sub, big = "Transfer to new data", "Feature selection", f["influential"]
     same = lambda *v: v[0] if len(set(v)) == 1 else -1          # one word in the text stands for several counts
     made = lambda a: [r["Feature Type"] for r in inc if r["Application Domain"] == a]
-    thin = [app[k] for k in ("Wells", "Marine and submarine", "Industrial machinery")]
-    untested = [geo[k] for k in ("Tunnels", "Wells and storage", "Track bed")]
+    thin = [app[k] for k in ("Wells", "Marine and submarine", "Industrial machinery", "Structures and tunnels")]
+    untested = [geo[k] for k in ("Tunnels", "Track bed")]
+    two, own, other, fair = (f["sizes"][k] for k in ("all", "own", "other", "neither"))
+    tenth = lambda x: round(abs(x) + 1e-9, 1)
     nine = ("Band or mode choice", "Handcrafted vs learned", "Spatial context", "Feature fusion", "Projection or compression", "Model compression", "Transformer vs smaller model", sub, new)
     encoders = sorted(float(r["Parameters (M)"]) for r in inc if r["Parameters (M)"] and r["Model Family"] == "Self-supervised")[-2:]
     met = [f["heldout"], f["cut_n"], f["params_reported"], f["metrics"]["F1 score"], f["metrics"]["False or nuisance alarms"], f["latency_reported"], f["avail"]["Public"], f["code"]]
     return [
         ("we identified {} records and included {} open-access studies from {} to {}, {} of them on questions about the ground", [f["identified"], f["included"], 2020, 2026, f["geo_n"]]),
         ("we coded {} findings on {} feature families and {} comparisons", [f["evidence_n"], len(verdict), f["pairs_n"]]),
-        ("{} families are worth keeping: energy in the frequency band of the source ({} of {} findings in support), spatial context across channels ({} of {}), and compact codes trained for the task ({} of {})",
-         [count("Keep"), band["supports"], band["n"], space["supports"], space["n"], code["supports"], code["n"]]),
-        ("feature subset cost a median of {} points", [med(sub)]),
+        ("{} families are worth keeping: energy in the frequency band of the source ({} of {} findings in support) and spatial context across channels ({} of {})",
+         [count("Keep"), band["supports"], band["n"], space["supports"], space["n"]]),
+        ("Sub-bands outside the source band can be discarded first ({} of {} against)", [out_band["against"], out_band["n"]]),
+        ("raised the score in {} of {} comparisons, while selecting a feature subset cost a median of {} points", [p["Band or mode choice"]["better"], p["Band or mode choice"]["n"], med(sub)]),
+        ("Small networks designed for the task stayed within {} points of networks at least five times their size; small baselines lost in {} of {} pairs", [tenth(own["low"]), other["worse"], other["n"]]),
         ("only {} studies test on separate recordings", [f["heldout"]]),
         ("fell by a median of {} points on new data", [med(new)]),
         ("{} studies use a transformer or self-supervised pre-training, and {} of them appeared in 2025 or 2026", [f["attention"], f["attention_recent"]]),
@@ -205,16 +237,20 @@ def claims(f, bands, inc):
         ("The remaining {} titles and abstracts", [f["screened"]]),
         ("This step excluded {} records, {} of them because", [f["excluded_screening"], f["codes_screening"]["EC2"]]),
         ("Screening left {} reports, and reference lists and hand searching added {}", [f["sought_db"], f["sought_other"]]),
-        ("We obtained the full text of {} of these {}. The other {} could not be retrieved, {} of them", [f["assessed"], f["sought"], f["not_retrieved"], f["refused"]]),
+        ("We obtained the full text of {} of these {}", [f["assessed"], f["sought"]]),
+        ("The other {} could not be retrieved, {} of them because the host asks for proof", [f["not_retrieved"], f["refused"]]),
+        ("Size and score of at least two networks are stated in {} studies, for {} networks in all", [f["sizes"]["studies"], f["sizes"]["networks"]]),
+        ("with a list of {} networks whose size and score are both stated", [f["sizes"]["networks"]]),
         ("After {} exclusions, {} studies remained; {} of them scored 4.0 and {} scored 3.5", [f["excluded_fulltext"], f["included"], f["qa"]["4.0"], f["qa"]["3.5"]]),
         ("we filled {} fields", [f["fields"]]),
         ("This gave {} findings from {} studies", [f["evidence_n"], f["evidence_studies"]]),
         ("We extracted {} pairs from {} studies", [f["pairs_n"], f["pairs_studies"]]),
         ("Output grew from {} studies in 2020 to {} in 2026", [yr["2020"], yr["2026"]]),
-        ("Wells, marine cables and industrial machinery have {} to {} studies each, so", [min(thin), max(thin)]),
+        ("Industrial machinery, structures, marine cables and wells have {} to {} studies each, so", [min(thin), max(thin)]),
+        ("[Industrial machinery, structures, marine cables and wells have {} to {} studies each]", [min(thin), max(thin)]),
         ("{} of the {} studies ask something of the ground", [f["geo_n"], f["included"]]),
-        ("Buried pipelines and cables come first ({}), then earthquakes and other geophysical signals ({}), wells and storage sites ({}) and rockfall ({}). Tunnels, marine cables and belt conveyors have {} each, and defects in the track bed {}",
-         [*(geo[k]["n"] for k in ("Buried pipelines and cables", "Geophysics", "Wells and storage", "Rockfall")), same(*(geo[k]["n"] for k in ("Tunnels", "Marine cables", "Mining and bulk handling"))), geo["Track bed"]["n"]]),
+        ("Buried pipelines and cables come first ({}), then earthquakes and other geophysical signals ({}), wells and storage sites ({}), belt conveyors ({}) and rockfall ({}). Tunnels, the track bed and marine cables have {} each",
+         [*(geo[k]["n"] for k in ("Buried pipelines and cables", "Geophysics", "Wells and storage", "Mining and bulk handling", "Rockfall")), same(*(geo[k]["n"] for k in ("Tunnels", "Track bed", "Marine cables")))]),
         ("All {} studies on structures and tunnels and {} of the {} on industrial machinery use handcrafted ones",
          [same(app["Structures and tunnels"], made("Structures and tunnels").count("Handcrafted")), made("Industrial machinery").count("Handcrafted"), app["Industrial machinery"]]),
         ("When every affiliation is counted, {} studies involve an institution in mainland China", [f["any_country"]["China"]]),
@@ -238,69 +274,90 @@ def claims(f, bands, inc):
         ("{} give the number of inputs before and after", [f["cut_n"]]),
         ("The median cut is {}%", [f["cut_median"]]),
         ("{} studies choose a frequency band, a set of channels or one decomposed mode", [sel["Band, channel or mode choice"]]),
+        ("choosing a band or a mode raised the score in {} of {} comparisons", [p["Band or mode choice"]["better"], p["Band or mode choice"]["n"]]),
         ("of {} comparisons, {} improved, {} got worse", [p["Projection or compression"][k] for k in ("n", "better", "worse")]),
         ("{} studies compress the model itself", [sel["Model compression"]]),
         ("{} of the {} studies that compress a network work on pipelines and cables", [f["selection_app"]["Model compression"]["Pipelines and cables"], sel["Model compression"]]),
         ("{} studies ask the network what it used", [sel["Masking or token study"]]),
         ("{} studies appear in more than one row", [f["selection_twice"]]),
-        ("In all {} comparisons of a feature subset with the full set, the subset lost, by a median of {} points", [p[sub]["worse"], med(sub)]),
+        ("In {} of {} comparisons of a feature subset with the full set, the subset lost, and the median cost was {} points", [p[sub]["worse"], p[sub]["n"], med(sub)]),
         ("{} of the {} come from our own study", [p[sub]["n"] - big["n"][sub], p[sub]["n"]]),
-        ("without them the median is {} point", [med(sub, big["median"])]),
+        ("without them the median cost is {} points", [med(sub, big["median"])]),
         ("against each of the {} feature families. {} families pass the bar for keeping, {} should be discarded first, {} depend on the case, and {} have too few studies",
          [len(verdict), count("Keep"), count("Discard first"), count("Conditional"), count("Too few studies")]),
         ("That left {} findings", [f["direct_n"]]),
-        ("{} verdict moved", [len(f["verdict_changes"])]),
-        ("would just miss it, with {} of {} findings in support", [space["supports"], space["n"]]),
+        ("{} verdicts moved", [len(f["verdict_changes"])]),
+        ("with {} of {} direct findings in its favor", [f["direct"]["Learned compact code"]["supports"], f["direct"]["Learned compact code"]["n"]]),
         ("{} of {} findings support it. The reason is physical", [band["supports"], band["n"]]),
         ("{} of the {} end at {} Hz or below, and {} at {} Hz or below", [sum(b <= 100 for b in bands), len(bands), 100, sum(b <= 10 for b in bands), 10]),
         ("{} of {} findings support it, and they come from {} application areas", [space["supports"], space["n"], space["areas_for"]]),
-        ("All {} findings speak against them", [same(out_band["against"], out_band["n"])]),
+        ("{} of {} findings speak against them and none in their favor", [out_band["against"], out_band["n"]]),
         ("Median change −{} points", [med("Projection or compression")]),
         ("PRISMA flow diagram from {} records to {} included studies", [f["identified"], f["included"]]),
-        ("(a median of {} points), followed by spatial context ({}), learned instead of handcrafted features ({}) and feature fusion ({})",
-         [med(k) for k in ("Band or mode choice", "Spatial context", "Handcrafted vs learned", "Feature fusion")]),
+        ("(a median of {} points), followed by learned instead of handcrafted features ({}), spatial context ({}) and feature fusion ({})",
+         [med(k) for k in ("Band or mode choice", "Handcrafted vs learned", "Spatial context", "Feature fusion")]),
         ("Selecting a subset cost {} points, and testing on data from elsewhere cost {}", [med(sub), med(new)]),
-        ("for {} of them the interval leaves out zero", [sum(one[k]["low"] is not None and (one[k]["low"] > 0 or one[k]["high"] < 0) for k in nine)]),
-        ("they scored lower in {} of the {} studies", [one["Handcrafted vs learned"]["worse"], one["Handcrafted vs learned"]["studies"]]),
-        ("Band choice and subset selection rest on {} studies each and projection on {}", [same(one["Band or mode choice"]["studies"], one[sub]["studies"]), one["Projection or compression"]["studies"]]),
+        ("for {} of the nine choices the interval leaves out zero", [sum(one[k]["low"] is not None and (one[k]["low"] > 0 or one[k]["high"] < 0) for k in nine)]),
+        ("Learned features still scored lower in {} of the {} studies", [one["Handcrafted vs learned"]["worse"], one["Handcrafted vs learned"]["studies"]]),
+        ("Subset selection rests on {} studies, too few for an interval", [one[sub]["studies"] if one[sub]["low"] is None else -1]),
+        ("{} pairs from {} studies. The small network was better in {}, equal in {} and worse in {}, and the median difference is {} points in favor of the larger one",
+         [two["n"], two["studies"], two["better"], two["same"], two["worse"], tenth(two["median"]) if two["median"] < 0 else -1]),
+        ("it won or tied {} of {} pairs and never lost by more than {} points", [own["held"], own["n"], tenth(own["low"])]),
+        ("it lost {} of {}, by a median of {} points and once by {}", [other["worse"], other["n"], tenth(other["median"]), other["worst"]]),
+        ("The {} pairs from studies that proposed neither network are the fairest test, and there the larger one won {} times, by a median of {} points", [fair["n"], fair["worse"], tenth(fair["median"])]),
+        ("won or tied {} of {} pairs against networks up to about {} times larger and never fell more than {} points behind", [own["held"], own["n"], round(max(r["ratio"] for r in f["sizes"]["pairs"]), -3), tenth(own["low"])]),
+        ("served only as a baseline lost {} of {}", [other["worse"], other["n"]]),
         ("Of the {} studies that state an accuracy, {} reach at least 95%, and the median is {}%", [f["accuracy"]["n"], f["accuracy"]["ge95"], f["accuracy"]["median"]]),
         ("In {} studies the test data were drawn at random", [lv[0]]),
         ("{} studies held out whole recordings, events or periods, and {} tested on another day, site, array or data set", [lv[1], lv[2]]),
         ("{} of the {} studies from 2026 used one of these stricter tests, against {} of {} in 2025", [f["strict_year"]["2026"], yr["2026"], f["strict_year"]["2025"], yr["2025"]]),
-        ("All {} comparisons with new data show a loss", [same(p[new]["worse"], p[new]["n"])]),
+        ("{} of the {} comparisons with new data show a loss", [p[new]["worse"], p[new]["n"]]),
+        ("the median is a loss in all {} studies", [same(one[new]["worse"], one[new]["studies"])]),
+        ("The median loss is {} points and the range is wide", [med(new)]),
         ("Of the {} studies, {} report a latency, {} a parameter count and {} both", [f["included"], f["latency_reported"], f["params_reported"], f["both_reported"]]),
         ("yet only {} studies report them", [f["metrics"]["False or nuisance alarms"]]),
         ("{} of the {} hold out recordings, events or sites, against {} of the remaining {}", [f["geo_strict"], f["geo_n"], f["rest_strict"], f["included"] - f["geo_n"]]),
-        ("None of the {} studies on tunnels, wells and track beds has one", [sum(g["n"] for g in untested) if not any(g["strict"] for g in untested) else -1]),
+        ("None of the {} studies on tunnels and track beds has one, and only {} of the {} on wells and storage",
+         [sum(g["n"] for g in untested) if not any(g["strict"] for g in untested) else -1, geo["Wells and storage"]["strict"], geo["Wells and storage"]["n"]]),
         ("The two largest encoders have {} and {} million parameters", [round(x) for x in encoders]),
         ("{} studies share two public sets", [f["two_sets"]]),
         ("{} studies link to their code", [f["code"]]),
         ("met by more than {} of the {} studies", [max(met), f["included"]]),
         ("which removed {} records before screening, and {} reports could not be retrieved", [f["closed"], f["not_retrieved"]]),
         ("the {} studies from MDPI reflect this", [f["publisher"]["MDPI"]]),
-        ("band energy would lose its place on the keep list after {} recoded findings, spatial context after {}, and the learned compact code after {}", [band["slack"], space["slack"], code["slack"]]),
-        ("It supplies {} of the {} findings and {} of the {} comparisons, among them all {} on the split protocol", [big["findings"], f["evidence_n"], big["pairs"], f["pairs_n"], p["Split protocol"]["n"]]),
+        ("band energy would lose its place on the keep list after {} recoded findings and spatial context after {}", [band["slack"], space["slack"]]),
+        ("They supply {} of the {} findings and {} of the {} comparisons, among them all {} on the split protocol and {} of the {} with new data",
+         [big["findings"], f["evidence_n"], big["pairs"], f["pairs_n"], p["Split protocol"]["n"], p[new]["n"] - big["n"][new], p[new]["n"]]),
+        ("Without them {} verdicts change", [len(big["changed"])]),
         ("The median loss on new data shrinks from {} to {} points, and the median cost of feature selection from {} to {} points, now from {} comparisons",
          [med(new), med(new, big["median"]), med(sub), med(sub, big["median"]), big["n"][sub]]),
         ("From {} records, {} open-access studies in {} application areas were coded", [f["identified"], f["included"], areas]),
         ("together with {} findings on feature families and {} comparisons made inside single studies", [f["evidence_n"], f["pairs_n"]]),
-        ("[{} of {} findings], [low], [three studies]", [phase["against"], phase["n"]]),
+        ("[{} of {} findings], [low], [four studies, and one of them disagrees]", [phase["against"], phase["n"]]),
         ("The workbook holds all {} fields", [f["fields"]]),
     ]
 
 
 def statements(f):
     """Words that stand for a count, such as "almost half" or "in every comparison"."""
-    p, yr, moved = f["pairs"], f["years"], f["moved_bar"]
+    p, one, yr, moved, s = f["pairs"], f["by_study"], f["years"], f["moved_bar"], f["score"]
+    join = {k: "Keep" for k in ("Learned compact code", "Spectral descriptors", "Time-frequency images", "Entropy")}
+    band, learned, code = "Band or mode choice", "Handcrafted vs learned", s["Learned compact code"]
     return [
         ("more than half of the sample appeared in the last two years", 2 * (yr["2025"] + yr["2026"]) > f["included"]),
         ("Two applications make up almost half of the work", .4 < (f["app"]["Pipelines and cables"] + f["app"]["Perimeter and human activity"]) / f["included"] < .5),
-        ("almost half of them on questions about the ground", .4 < f["geo_n"] / f["included"] < .5),
-        ("Choosing the band before computing features raised the score in every comparison", p["Band or mode choice"]["better"] == p["Band or mode choice"]["n"]),
-        ("Nothing changes when it is set at 75%. At 65% or less, time–frequency images would join the keep list, and at 80% spatial context would just miss it",
-         moved == {"60": {"Time-frequency images": "Keep"}, "65": {"Time-frequency images": "Keep"}, "75": {}, "80": {"Spatial and cross-channel context": "Conditional"}}),
-        ("Without it no verdict changes", not f["influential"]["changed"]),
-        ("MFCC fell to discard first", f["verdict_changes"] == {"Cepstral coefficients (MFCC)": ["Conditional", "Discard first"]}),
+        ("four in ten of them on questions about the ground", .35 < f["geo_n"] / f["included"] < .45),
+        ("nearly always improves it", .9 < p[band]["better"] / p[band]["n"] < 1),
+        ("Nothing changes when it is set at 75 or 80%. At 65% or less, four families would join the keep list, all with two thirds of their findings in support: the learned compact code, spectral descriptors, time–frequency images and entropy",
+         moved == {"60": join, "65": join, "75": {}, "80": {}} and all(s[k]["pct"] == 67 for k in join)),
+        ("spectral descriptors would pass the bar for keeping, and the marks of location would be left with too few studies",
+         f["influential"]["changed"] == {"Spectral descriptors": "Keep", "Location and acquisition identity": "Too few studies"}),
+        ("The learned compact code joined the keep list", f["verdict_changes"].get("Learned compact code") == ["Conditional", "Keep"]),
+        ("entropy and the marks of location were left with too few studies", {k for k, v in f["verdict_changes"].items() if v[1] == "Too few studies"} == {"Entropy", "Location and acquisition identity"}),
+        ("while a single one would lift the learned compact code onto it", code["supports"] / code["n"] < .7 <= (code["supports"] + 1) / code["n"]),
+        ("Band choice and learned features swap places at the top", p[band]["median"] > p[learned]["median"] and one[band]["median"] < one[learned]["median"]),
+        ("On average, then, size buys very little", abs(f["sizes"]["all"]["median"]) < 1),
+        ("speak against them and none in their favor", s["Sub-bands outside the source band"]["supports"] == 0),
         ("Three of four studies test their model on data drawn from the same recordings", .7 < 1 - f["heldout"] / f["included"] < .8),
     ]
 
@@ -375,14 +432,6 @@ def text():
     bad = [f"not found: {t}" for t, _ in said if fold(t) not in flat] + [f"no longer true: {t}" for t, ok in said if not ok]
     out.append(("sentences that put a count in words are still true", not bad, "; ".join(bad) or f"{len(said)} sentences"))
 
-    # Table of small and large models: the sentence about it is counted from its rows
-    pairs = re.findall(r'\[#by\("\w+"\)\], \[[^\]]*\], \[[^\]]*\], \[[^\]]*\], \[[\d.,]+\], \[([\d.]+)(?: F1)?\], \[([\d.]+)(?: F1)?\]', raw["07-keep"])
-    gain = [round(float(b) - float(a), 2) for a, b in pairs]
-    m = re.search(any_number.join(map(fold, ("in ", " pairs, the small model was better ", " times, equal twice and worse ", " times, never by more than ", " points"))), flat)
-    want = [len(gain), sum(g < 0 for g in gain), sum(g > 0 for g in gain), round(max(gain, default=0), 1)]
-    out.append(("sentence on small and large models follows its table", m and [number(g) for g in m.groups()] == want and sum(g == 0 for g in gain) == 2, f"{want}"))
-    small = sum(g < 1 for g in gain)
-    out.append(("conclusion on model size follows the table", fold(f"in {WORDS[small]} of {WORDS[len(gain)]} pairs the larger model gained less than a point or nothing") in flat, f"{small} of {len(gain)}"))
     out.append(checklist(raw))
 
     bib = (PAPER / "references.bib").read_text(encoding="utf-8")
@@ -399,13 +448,13 @@ def text():
     out.append(("all included studies are in the appendix table", len(table) == f["included"], f"{len(table)} in the table, {len(cited & table)} also discussed"))
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    want = [f"{f['identified']} records", f"{f['included']} open-access studies", f"{f['geo_n']} of them", f"{f['evidence_n']} findings", f"{f['pairs_n']} comparisons", f"{len(f['scorecard'])} feature families"]
+    want = [f"{f['sizes']['networks']} networks", f"{f['identified']} records", f"{f['included']} open-access studies", f"{f['geo_n']} of them", f"{f['evidence_n']} findings", f"{f['pairs_n']} comparisons", f"{len(f['scorecard'])} feature families"]
     gone = [w for w in want if w not in readme]
     out.append(("the README shows the current counts", not gone, "; ".join(f"no '{w}'" for w in gone) or f"{len(want)} counts"))
 
     for kind, call in (("fig", "fig"), ("tab", "tbl|#study-table")):
         names = re.findall(rf'#(?:{call.replace("#", "")})\("([\w\-]+)"', full)
-        first = [full.find(f"@{kind}:{x}") for x in names]
+        first = [m.start() if (m := re.search(rf"@{kind}:{x}(?![\w-])", full)) else -1 for x in names]
         out.append((f"every {'figure' if kind == 'fig' else 'table'} is mentioned in the text", names and min(first) >= 0, ", ".join(x for x, i in zip(names, first) if i < 0) or f"{len(names)}"))
         if kind == "fig":
             files = {p.stem for p in (PAPER / "figures").glob("*.pdf")}

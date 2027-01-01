@@ -5,14 +5,14 @@
 #part[Declaration of competing interest]
 
 #named[
-  All four authors of this review also wrote one of the included studies @khan2026event, and Mohd Safuwan Shahabudin and Irving Vitra Paputungan wrote one of the earlier reviews discussed in @sec:related @shahabudin2025systematic. The included study was scored by the same rules as the others, and @sec:limits reports the results without it. Part of the funding came from TotalEnergies EP Malaysia.
+  All four authors of this review are among the authors of one of the included studies @khan2026event, and Irving Vitra Paputungan is a co-author of a second one @rahaman2026deep. Mohd Safuwan Shahabudin and Irving Vitra Paputungan wrote one of the earlier reviews discussed in @sec:related @shahabudin2025systematic. Both included studies were scored by the same rules as the others, and @sec:limits reports the results without them. Part of the funding came from TotalEnergies EP Malaysia.
 ][
   The statement is part of the title page, which is kept apart from this manuscript for double anonymized review.
 ]
 
 #part[Declaration of generative AI and AI-assisted technologies in the manuscript preparation process]
 
-During the preparation of this work, the authors used Claude Opus 5.6 (Anthropic) in order to run the second round of database queries, to rate the records and code the full texts under a written codebook (@sec:method), to write the scripts that build the workbook, the figures and the tables, and to draft and edit the text. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+During the preparation of this work, the authors used Claude Opus 5.6 (Anthropic) in order to run the second round of database queries, to retrieve reports, to rate the records and code the full texts under a written codebook (@sec:method), to write the scripts that build the workbook, the figures and the tables, and to draft and edit the text. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
 
 #part[Data availability] <sec:data>
 
@@ -40,6 +40,7 @@ During the preparation of this work, the authors used Claude Opus 5.6 (Anthropic
   ([ANN], [Artificial neural network]),
   ([ANOVA], [Analysis of variance]),
   ([AUC], [Area under the curve]),
+  ([AUROC], [Area under the ROC curve]),
   ([BA], [Balanced accuracy]),
   ([BJTU], [Beijing Jiaotong University, and its public data set]),
   ([BP], [Backpropagation]),
@@ -69,6 +70,7 @@ During the preparation of this work, the authors used Claude Opus 5.6 (Anthropic
   ([MAE], [Masked autoencoder]),
   ([mAP], [Mean average precision]),
   ([MFCC], [Mel-frequency cepstral coefficient]),
+  ([mIoU], [Mean intersection over union]),
   ([MLP], [Multilayer perceptron]),
   ([MTF], [Markov transition field]),
   ([OTDR], [Optical time-domain reflectometry]),
@@ -116,7 +118,7 @@ During the preparation of this work, the authors used Claude Opus 5.6 (Anthropic
   // The long table is anchored here so that it follows the running text.
   #let studies = json("../data/studies.json")
   #let code(key) = studies.find(s => s.key == key).id
-  #study-table("studies", studies, notes: [Type: H handcrafted, L learned, Hy hybrid. Test: 1 random or unspecified split, 2 separate recordings, events or periods, 3 new day, site, array or data set. Risk of bias: L low, U unclear, H high. Four studies (#code("gemeinhardt2023machine"), #code("duan2025self"), #code("corsaro2026transformer") and #code("tian2026monitoring")) appeared online one year before the year given here; @fig:landscape counts them in the earlier year.])[The included studies.]
+  #study-table("studies", studies, notes: [Type: H handcrafted, L learned, Hy hybrid. Test: 1 random or unspecified split, 2 separate recordings, events or periods, 3 new day, site, array or data set. Risk of bias: L low, U unclear, H high. Nine studies (#("gemeinhardt2023machine", "hu2024tff", "duan2025self", "zhang2025enhancing", "corsaro2026transformer", "huang2026direction", "tian2026monitoring", "wang2026stfmambaformer", "zhang2026research").map(code).join(", ", last: " and ")) appeared online one year before the year given here; @fig:landscape counts them in the earlier year.])[The included studies.]
 ]
 
 #named[

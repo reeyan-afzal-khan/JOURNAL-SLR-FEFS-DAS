@@ -23,82 +23,82 @@
  "sought_db": 163,
  "sought_other": 5,
  "sought": 168,
- "not_retrieved": 56,
- "assessed": 112,
- "excluded_fulltext": 10,
+ "not_retrieved": 22,
+ "assessed": 146,
+ "excluded_fulltext": 12,
  "codes_fulltext": {
-  "EC1": 3,
-  "EC8": 3,
+  "EC8": 4,
+  "EC1": 4,
   "EC3": 2,
   "EC7": 1,
   "EC5": 1
  },
- "included": 102,
- "included_db": 98,
+ "included": 134,
+ "included_db": 129,
  "years": {
-  "2020": 6,
+  "2020": 8,
   "2021": 5,
-  "2022": 9,
-  "2023": 16,
-  "2024": 11,
-  "2025": 24,
-  "2026": 31
+  "2022": 10,
+  "2023": 23,
+  "2024": 17,
+  "2025": 29,
+  "2026": 42
  },
  "app": {
-  "Pipelines and cables": 25,
-  "Perimeter and human activity": 22,
-  "General event benchmarks": 15,
-  "Seismology": 10,
-  "Road traffic": 8,
-  "Railway": 7,
+  "Perimeter and human activity": 32,
+  "Pipelines and cables": 28,
+  "General event benchmarks": 23,
+  "Seismology": 12,
+  "Railway": 11,
+  "Road traffic": 10,
+  "Industrial machinery": 6,
   "Structures and tunnels": 5,
-  "Marine and submarine": 4,
-  "Industrial machinery": 4,
+  "Marine and submarine": 5,
   "Wells": 2
  },
  "app_pct": {
-  "Pipelines and cables": 25,
-  "Perimeter and human activity": 22,
-  "General event benchmarks": 15,
-  "Seismology": 10,
-  "Road traffic": 8,
-  "Railway": 7,
-  "Structures and tunnels": 5,
-  "Marine and submarine": 4,
+  "Perimeter and human activity": 24,
+  "Pipelines and cables": 21,
+  "General event benchmarks": 17,
+  "Seismology": 9,
+  "Railway": 8,
+  "Road traffic": 7,
   "Industrial machinery": 4,
-  "Wells": 2
+  "Structures and tunnels": 4,
+  "Marine and submarine": 4,
+  "Wells": 1
  },
  "ftype": {
-  "Learned": 61,
-  "Handcrafted": 29,
-  "Hybrid": 12
+  "Learned": 83,
+  "Handcrafted": 36,
+  "Hybrid": 15
  },
  "ftype_pct": {
-  "Learned": 60,
-  "Handcrafted": 28,
-  "Hybrid": 12
+  "Learned": 62,
+  "Handcrafted": 27,
+  "Hybrid": 11
  },
  "cat": {
-  "Deep learning": 61,
-  "Machine learning": 26,
-  "Hybrid": 15
+  "Deep learning": 86,
+  "Machine learning": 31,
+  "Hybrid": 17
  },
  "cat_pct": {
-  "Deep learning": 60,
-  "Machine learning": 25,
-  "Hybrid": 15
+  "Deep learning": 64,
+  "Machine learning": 23,
+  "Hybrid": 13
  },
  "model": {
-  "CNN": 37,
-  "Transformer": 13,
+  "CNN": 53,
+  "Transformer": 16,
+  "Support vector machine": 10,
+  "CNN + recurrent": 8,
   "Gradient boosting": 8,
-  "Support vector machine": 7,
-  "CNN + recurrent": 6,
-  "Self-supervised": 6,
-  "Autoencoder or generative": 5,
-  "Ensemble": 4,
-  "Shallow neural network": 3,
-  "Random forest": 3,
+  "Self-supervised": 8,
+  "Shallow neural network": 6,
+  "Autoencoder or generative": 6,
+  "Ensemble": 5,
+  "Random forest": 4,
   "Graph network": 2,
   "Recurrent network": 2,
   "Clustering": 2,
@@ -108,76 +108,79 @@
   "Learned threshold": 1
  },
  "model_pct": {
-  "CNN": 36,
-  "Transformer": 13,
-  "Gradient boosting": 8,
+  "CNN": 40,
+  "Transformer": 12,
   "Support vector machine": 7,
   "CNN + recurrent": 6,
+  "Gradient boosting": 6,
   "Self-supervised": 6,
-  "Autoencoder or generative": 5,
+  "Shallow neural network": 4,
+  "Autoencoder or generative": 4,
   "Ensemble": 4,
-  "Shallow neural network": 3,
   "Random forest": 3,
-  "Graph network": 2,
-  "Recurrent network": 2,
-  "Clustering": 2,
+  "Graph network": 1,
+  "Recurrent network": 1,
+  "Clustering": 1,
   "Gaussian mixture": 1,
   "Hidden Markov model": 1,
   "Logistic regression": 1,
   "Learned threshold": 1
  },
  "country": {
-  "China": 56,
-  "United States": 9,
+  "China": 80,
+  "United States": 12,
   "Spain": 6,
   "Türkiye": 5,
   "Russia": 4,
+  "Malaysia": 4,
   "Brazil": 3,
+  "Germany": 2,
   "Italy": 2,
+  "Japan": 2,
   "France": 2,
   "South Korea": 2,
-  "Malaysia": 2,
+  "Australia": 2,
   "Hong Kong": 2,
   "Austria": 1,
   "United Kingdom": 1,
-  "Germany": 1,
   "Switzerland": 1,
   "Denmark": 1,
   "Czechia": 1,
-  "Australia": 1,
-  "Greece": 1,
-  "Japan": 1
+  "Greece": 1
  },
  "country_pct": {
-  "China": 55,
+  "China": 60,
   "United States": 9,
-  "Spain": 6,
-  "Türkiye": 5,
-  "Russia": 4,
-  "Brazil": 3,
-  "Italy": 2,
-  "France": 2,
-  "South Korea": 2,
-  "Malaysia": 2,
-  "Hong Kong": 2,
+  "Spain": 4,
+  "Türkiye": 4,
+  "Russia": 3,
+  "Malaysia": 3,
+  "Brazil": 2,
+  "Germany": 1,
+  "Italy": 1,
+  "Japan": 1,
+  "France": 1,
+  "South Korea": 1,
+  "Australia": 1,
+  "Hong Kong": 1,
   "Austria": 1,
   "United Kingdom": 1,
-  "Germany": 1,
   "Switzerland": 1,
   "Denmark": 1,
   "Czechia": 1,
-  "Australia": 1,
-  "Greece": 1,
-  "Japan": 1
+  "Greece": 1
  },
  "venue": {
   "Sensors": 29,
+  "Optics Express": 11,
   "IEEE Access": 8,
   "Scientific Reports": 6,
   "Electronics": 4,
   "Applied Sciences": 4,
+  "Optical Fiber Technology": 4,
   "Journal of Physics: Conference Series": 4,
   "Photonics": 3,
+  "Optics & Laser Technology": 2,
   "Nature Communications": 2,
   "Optica Applicata": 2,
   "IEEE Internet of Things Journal": 2,
@@ -189,9 +192,15 @@
   "Energies": 1,
   "Symmetry": 1,
   "Frontiers in Earth Science": 1,
+  "Results in Optics": 1,
+  "Computers and Geotechnics": 1,
   "IEEE Sensors Journal": 1,
+  "Neurocomputing": 1,
   "Applied Optics": 1,
   "2023 Asia Communications and Photonics Conference/2023 International Photonics and Optoelectronics Meetings (ACP/POEM)": 1,
+  "Chinese Optics Letters": 1,
+  "Frontiers in Artificial Intelligence and Applications": 1,
+  "Green Energy and Intelligent Transportation": 1,
   "Journal of Geophysical Research: Solid Earth": 1,
   "Water": 1,
   "IEEE Photonics Journal": 1,
@@ -204,6 +213,7 @@
   "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing": 1,
   "Journal of Informatics and Web Engineering": 1,
   "Advanced Photonics": 1,
+  "Measurement": 1,
   "International Journal of Research and Innovation in Applied Science": 1,
   "Computers & Geosciences": 1,
   "Lecture Notes in Computer Science": 1,
@@ -211,26 +221,37 @@
   "Journal of Sensor and Actuator Networks": 1,
   "Smart Cities": 1,
   "Lifeline Emergency and Safety": 1,
+  "Procedia Structural Integrity": 1,
   "International Journal of Intelligent Engineering and Systems": 1,
   "Machine Learning: Science and Technology": 1,
+  "Array": 1,
   "Applied Ocean Research": 1,
+  "Engineering Applications of Artificial Intelligence": 1,
   "2026 International Conference on Optical Network Design and Modelling (ONDM)": 1,
   "Journal of Transport Geography": 1,
   "Light: Science & Applications": 1,
-  "Pattern Analysis and Applications": 1
+  "Laser and Particle Beams": 1,
+  "Optics Continuum": 1,
+  "Pattern Analysis and Applications": 1,
+  "Optics and Lasers in Engineering": 1,
+  "Mechanics & Industry": 1,
+  "iOptics": 1
  },
  "venue_pct": {
-  "Sensors": 28,
-  "IEEE Access": 8,
-  "Scientific Reports": 6,
-  "Electronics": 4,
-  "Applied Sciences": 4,
-  "Journal of Physics: Conference Series": 4,
-  "Photonics": 3,
-  "Nature Communications": 2,
-  "Optica Applicata": 2,
-  "IEEE Internet of Things Journal": 2,
-  "e-Journal of Nondestructive Testing": 2,
+  "Sensors": 22,
+  "Optics Express": 8,
+  "IEEE Access": 6,
+  "Scientific Reports": 4,
+  "Electronics": 3,
+  "Applied Sciences": 3,
+  "Optical Fiber Technology": 3,
+  "Journal of Physics: Conference Series": 3,
+  "Photonics": 2,
+  "Optics & Laser Technology": 1,
+  "Nature Communications": 1,
+  "Optica Applicata": 1,
+  "IEEE Internet of Things Journal": 1,
+  "e-Journal of Nondestructive Testing": 1,
   "2020 IEEE International Conference on Big Data": 1,
   "Journal of Scientific, Technology and Engineering Research": 1,
   "IOP Conference Series: Earth and Environmental Science": 1,
@@ -238,9 +259,15 @@
   "Energies": 1,
   "Symmetry": 1,
   "Frontiers in Earth Science": 1,
+  "Results in Optics": 1,
+  "Computers and Geotechnics": 1,
   "IEEE Sensors Journal": 1,
+  "Neurocomputing": 1,
   "Applied Optics": 1,
   "2023 Asia Communications and Photonics Conference/2023 International Photonics and Optoelectronics Meetings (ACP/POEM)": 1,
+  "Chinese Optics Letters": 1,
+  "Frontiers in Artificial Intelligence and Applications": 1,
+  "Green Energy and Intelligent Transportation": 1,
   "Journal of Geophysical Research: Solid Earth": 1,
   "Water": 1,
   "IEEE Photonics Journal": 1,
@@ -253,6 +280,7 @@
   "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing": 1,
   "Journal of Informatics and Web Engineering": 1,
   "Advanced Photonics": 1,
+  "Measurement": 1,
   "International Journal of Research and Innovation in Applied Science": 1,
   "Computers & Geosciences": 1,
   "Lecture Notes in Computer Science": 1,
@@ -260,26 +288,36 @@
   "Journal of Sensor and Actuator Networks": 1,
   "Smart Cities": 1,
   "Lifeline Emergency and Safety": 1,
+  "Procedia Structural Integrity": 1,
   "International Journal of Intelligent Engineering and Systems": 1,
   "Machine Learning: Science and Technology": 1,
+  "Array": 1,
   "Applied Ocean Research": 1,
+  "Engineering Applications of Artificial Intelligence": 1,
   "2026 International Conference on Optical Network Design and Modelling (ONDM)": 1,
   "Journal of Transport Geography": 1,
   "Light: Science & Applications": 1,
-  "Pattern Analysis and Applications": 1
+  "Laser and Particle Beams": 1,
+  "Optics Continuum": 1,
+  "Pattern Analysis and Applications": 1,
+  "Optics and Lasers in Engineering": 1,
+  "Mechanics & Industry": 1,
+  "iOptics": 1
  },
  "publisher": {
   "MDPI": 47,
+  "Elsevier": 19,
   "IEEE": 18,
+  "Optica Publishing Group": 13,
   "Springer Nature": 11,
   "IOP Publishing": 6,
-  "Elsevier": 3,
+  "Chinese Laser Press": 2,
   "Wroclaw University of Science and Technology": 2,
   "NDT.net": 2,
   "JSTER": 1,
   "Seismological Society of America": 1,
   "Frontiers": 1,
-  "Optica Publishing Group": 1,
+  "IOS Press": 1,
   "American Geophysical Union": 1,
   "EWA Publishing": 1,
   "PLOS": 1,
@@ -288,20 +326,23 @@
   "RSIS International": 1,
   "Science China Press": 1,
   "Tsinghua University Press": 1,
-  "INASS": 1
+  "INASS": 1,
+  "EDP Sciences": 1
  },
  "publisher_pct": {
-  "MDPI": 46,
-  "IEEE": 18,
-  "Springer Nature": 11,
-  "IOP Publishing": 6,
-  "Elsevier": 3,
-  "Wroclaw University of Science and Technology": 2,
-  "NDT.net": 2,
+  "MDPI": 35,
+  "Elsevier": 14,
+  "IEEE": 13,
+  "Optica Publishing Group": 10,
+  "Springer Nature": 8,
+  "IOP Publishing": 4,
+  "Chinese Laser Press": 1,
+  "Wroclaw University of Science and Technology": 1,
+  "NDT.net": 1,
   "JSTER": 1,
   "Seismological Society of America": 1,
   "Frontiers": 1,
-  "Optica Publishing Group": 1,
+  "IOS Press": 1,
   "American Geophysical Union": 1,
   "EWA Publishing": 1,
   "PLOS": 1,
@@ -310,109 +351,113 @@
   "RSIS International": 1,
   "Science China Press": 1,
   "Tsinghua University Press": 1,
-  "INASS": 1
+  "INASS": 1,
+  "EDP Sciences": 1
  },
  "reftype": {
-  "Journal article": 89,
-  "Conference paper": 13
+  "Journal article": 119,
+  "Conference paper": 15
  },
  "reftype_pct": {
-  "Journal article": 87,
-  "Conference paper": 13
+  "Journal article": 89,
+  "Conference paper": 11
  },
  "avail": {
-  "On request": 35,
-  "Not stated": 32,
-  "Public": 29,
-  "Not available": 6
+  "On request": 48,
+  "Not stated": 39,
+  "Public": 38,
+  "Not available": 9
  },
  "avail_pct": {
-  "On request": 34,
-  "Not stated": 31,
+  "On request": 36,
+  "Not stated": 29,
   "Public": 28,
-  "Not available": 6
+  "Not available": 7
  },
  "label": {
-  "Supervised": 88,
-  "Semi- or self-supervised": 9,
-  "Unsupervised": 5
+  "Supervised": 117,
+  "Semi- or self-supervised": 11,
+  "Unsupervised": 6
  },
  "label_pct": {
-  "Supervised": 86,
-  "Semi- or self-supervised": 9,
-  "Unsupervised": 5
+  "Supervised": 87,
+  "Semi- or self-supervised": 8,
+  "Unsupervised": 4
  },
  "level": {
-  "Level 1: random or unspecified split": 76,
-  "Level 2: separate recordings, events or times": 14,
-  "Level 3: new day, site, array or data set": 12
+  "Level 1: random or unspecified split": 100,
+  "Level 2: separate recordings, events or times": 20,
+  "Level 3: new day, site, array or data set": 14
  },
  "level_pct": {
   "Level 1: random or unspecified split": 75,
-  "Level 2: separate recordings, events or times": 14,
-  "Level 3: new day, site, array or data set": 12
+  "Level 2: separate recordings, events or times": 15,
+  "Level 3: new day, site, array or data set": 10
  },
  "rob": {
-  "Unclear": 58,
-  "Low": 25,
-  "High": 19
+  "Unclear": 73,
+  "High": 32,
+  "Low": 29
  },
  "rob_pct": {
-  "Unclear": 57,
-  "Low": 25,
-  "High": 19
+  "Unclear": 54,
+  "High": 24,
+  "Low": 22
  },
  "domain": {
-  "Learned": 73,
-  "Time": 40,
-  "Spatiotemporal image": 36,
-  "Frequency": 33,
-  "Time-frequency": 23,
-  "Spatial": 21,
-  "Wavelet": 12,
-  "Cepstral": 10,
-  "Mode decomposition": 7,
-  "Entropy": 1
+  "Learned": 97,
+  "Time": 52,
+  "Spatiotemporal image": 52,
+  "Frequency": 44,
+  "Time-frequency": 28,
+  "Spatial": 23,
+  "Wavelet": 15,
+  "Cepstral": 13,
+  "Mode decomposition": 11,
+  "Entropy": 3
  },
  "selection": {
-  "None": 56,
-  "Filter": 9,
-  "Band, channel or mode choice": 8,
-  "Projection": 8,
+  "None": 73,
+  "Band, channel or mode choice": 12,
+  "Projection": 11,
+  "Filter": 11,
+  "Learned bottleneck": 7,
   "Embedded": 7,
-  "Model compression": 6,
-  "Masking or token study": 6,
-  "Learned bottleneck": 4,
-  "Wrapper": 4
+  "Model compression": 7,
+  "Masking or token study": 7,
+  "Wrapper": 6
  },
- "with_selection": 46,
+ "with_selection": 61,
  "metrics": {
-  "Accuracy": 76,
-  "F1 score": 36,
-  "Precision or recall": 18,
-  "Speed or latency": 15,
-  "False or nuisance alarms": 13,
-  "AUC or ROC": 7,
+  "Accuracy": 102,
+  "F1 score": 55,
+  "Precision or recall": 39,
+  "Speed or latency": 30,
+  "False or nuisance alarms": 19,
+  "AUC or ROC": 13,
+  "Detection mAP": 7,
   "Regression or location error": 6,
-  "Detection mAP": 4,
-  "Error rate": 2
+  "Error rate": 3
  },
  "any_country": {
-  "China": 58,
-  "United States": 9,
+  "China": 83,
+  "United States": 13,
   "Spain": 6,
   "Türkiye": 5,
+  "Italy": 5,
   "Hong Kong": 4,
   "Russia": 4,
-  "Italy": 4,
-  "Germany": 3,
+  "Germany": 4,
+  "Malaysia": 4,
   "Brazil": 3,
   "France": 3,
   "Switzerland": 2,
+  "Japan": 2,
   "Sweden": 2,
   "South Korea": 2,
   "Denmark": 2,
-  "Malaysia": 2,
+  "Australia": 2,
+  "Indonesia": 2,
   "Norway": 1,
   "Libya": 1,
   "Austria": 1,
@@ -422,17 +467,14 @@
   "Belgium": 1,
   "Faroe Islands": 1,
   "Czechia": 1,
-  "Australia": 1,
   "Greece": 1,
-  "Pakistan": 1,
-  "Indonesia": 1,
-  "Japan": 1
+  "Pakistan": 1
  },
  "qa": {
-  "2.5": 8,
-  "3.0": 12,
-  "3.5": 47,
-  "4.0": 35
+  "2.5": 12,
+  "3.0": 22,
+  "3.5": 61,
+  "4.0": 39
  },
  "scorecard": [
   {
@@ -440,178 +482,214 @@
    "areas": 8,
    "areas_for": 8,
    "family": "Band energy in the source band",
-   "supports": 10,
+   "supports": 11,
    "neutral": 0,
    "against": 1,
-   "n": 11,
-   "studies": 11,
-   "share": 0.9090909090909091,
-   "pct": 91,
+   "n": 12,
+   "studies": 12,
+   "share": 0.9166666666666666,
+   "pct": 92,
    "interval": [
-    62,
-    98
+    65,
+    99
    ],
    "verdict": "Keep"
   },
   {
-   "slack": 1,
-   "areas": 3,
-   "areas_for": 2,
-   "family": "Learned compact code",
-   "supports": 4,
-   "neutral": 1,
-   "against": 0,
-   "n": 5,
-   "studies": 5,
-   "share": 0.8,
-   "pct": 80,
-   "interval": [
-    38,
-    96
-   ],
-   "verdict": "Keep"
-  },
-  {
-   "slack": 2,
+   "slack": 4,
    "areas": 6,
-   "areas_for": 5,
+   "areas_for": 6,
    "family": "Spatial and cross-channel context",
-   "supports": 11,
+   "supports": 17,
    "neutral": 2,
    "against": 1,
-   "n": 14,
-   "studies": 13,
-   "share": 0.7857142857142857,
-   "pct": 79,
+   "n": 20,
+   "studies": 19,
+   "share": 0.85,
+   "pct": 85,
    "interval": [
-    52,
-    92
+    64,
+    95
    ],
    "verdict": "Keep"
   },
   {
    "slack": null,
    "areas": 4,
-   "areas_for": 4,
-   "family": "Time-frequency images",
-   "supports": 4,
-   "neutral": 0,
-   "against": 2,
-   "n": 6,
-   "studies": 6,
+   "areas_for": 2,
+   "family": "Learned compact code",
+   "supports": 6,
+   "neutral": 3,
+   "against": 0,
+   "n": 9,
+   "studies": 9,
    "share": 0.6666666666666666,
    "pct": 67,
    "interval": [
-    30,
-    90
-   ],
-   "verdict": "Conditional"
-  },
-  {
-   "slack": null,
-   "areas": 4,
-   "areas_for": 2,
-   "family": "Mode decomposition (EMD, VMD)",
-   "supports": 4,
-   "neutral": 1,
-   "against": 3,
-   "n": 8,
-   "studies": 7,
-   "share": 0.5,
-   "pct": 50,
-   "interval": [
-    22,
-    78
-   ],
-   "verdict": "Conditional"
-  },
-  {
-   "slack": null,
-   "areas": 3,
-   "areas_for": 2,
-   "family": "Spectral descriptors",
-   "supports": 2,
-   "neutral": 2,
-   "against": 0,
-   "n": 4,
-   "studies": 4,
-   "share": 0.5,
-   "pct": 50,
-   "interval": [
-    15,
-    85
-   ],
-   "verdict": "Conditional"
-  },
-  {
-   "slack": null,
-   "areas": 6,
-   "areas_for": 5,
-   "family": "Amplitude and energy",
-   "supports": 6,
-   "neutral": 3,
-   "against": 4,
-   "n": 13,
-   "studies": 13,
-   "share": 0.46153846153846156,
-   "pct": 46,
-   "interval": [
-    23,
-    71
+    35,
+    88
    ],
    "verdict": "Conditional"
   },
   {
    "slack": null,
    "areas": 5,
-   "areas_for": 3,
-   "family": "Shape factors and higher moments",
-   "supports": 3,
-   "neutral": 2,
-   "against": 2,
-   "n": 7,
-   "studies": 6,
-   "share": 0.42857142857142855,
-   "pct": 43,
+   "areas_for": 4,
+   "family": "Spectral descriptors",
+   "supports": 6,
+   "neutral": 3,
+   "against": 0,
+   "n": 9,
+   "studies": 9,
+   "share": 0.6666666666666666,
+   "pct": 67,
    "interval": [
-    16,
-    75
+    35,
+    88
    ],
    "verdict": "Conditional"
   },
   {
    "slack": null,
-   "areas": 4,
-   "areas_for": 3,
-   "family": "Wavelet features",
-   "supports": 3,
-   "neutral": 1,
+   "areas": 5,
+   "areas_for": 5,
+   "family": "Time-frequency images",
+   "supports": 6,
+   "neutral": 0,
    "against": 3,
-   "n": 7,
-   "studies": 7,
-   "share": 0.42857142857142855,
-   "pct": 43,
+   "n": 9,
+   "studies": 9,
+   "share": 0.6666666666666666,
+   "pct": 67,
    "interval": [
-    16,
-    75
+    35,
+    88
+   ],
+   "verdict": "Conditional"
+  },
+  {
+   "slack": null,
+   "areas": 3,
+   "areas_for": 2,
+   "family": "Entropy",
+   "supports": 2,
+   "neutral": 0,
+   "against": 1,
+   "n": 3,
+   "studies": 3,
+   "share": 0.6666666666666666,
+   "pct": 67,
+   "interval": [
+    21,
+    94
+   ],
+   "verdict": "Conditional"
+  },
+  {
+   "slack": null,
+   "areas": 5,
+   "areas_for": 4,
+   "family": "Mode decomposition (EMD, VMD)",
+   "supports": 7,
+   "neutral": 2,
+   "against": 4,
+   "n": 13,
+   "studies": 11,
+   "share": 0.5384615384615384,
+   "pct": 54,
+   "interval": [
+    29,
+    77
+   ],
+   "verdict": "Conditional"
+  },
+  {
+   "slack": null,
+   "areas": 7,
+   "areas_for": 5,
+   "family": "Shape factors and higher moments",
+   "supports": 5,
+   "neutral": 3,
+   "against": 2,
+   "n": 10,
+   "studies": 9,
+   "share": 0.5,
+   "pct": 50,
+   "interval": [
+    24,
+    76
    ],
    "verdict": "Conditional"
   },
   {
    "slack": null,
    "areas": 6,
-   "areas_for": 3,
-   "family": "Cepstral coefficients (MFCC)",
-   "supports": 3,
+   "areas_for": 4,
+   "family": "Wavelet features",
+   "supports": 5,
    "neutral": 2,
    "against": 3,
-   "n": 8,
-   "studies": 7,
-   "share": 0.375,
-   "pct": 38,
+   "n": 10,
+   "studies": 10,
+   "share": 0.5,
+   "pct": 50,
    "interval": [
-    14,
+    24,
+    76
+   ],
+   "verdict": "Conditional"
+  },
+  {
+   "slack": null,
+   "areas": 7,
+   "areas_for": 6,
+   "family": "Amplitude and energy",
+   "supports": 8,
+   "neutral": 3,
+   "against": 6,
+   "n": 17,
+   "studies": 17,
+   "share": 0.47058823529411764,
+   "pct": 47,
+   "interval": [
+    26,
     69
+   ],
+   "verdict": "Conditional"
+  },
+  {
+   "slack": null,
+   "areas": 6,
+   "areas_for": 5,
+   "family": "Cepstral coefficients (MFCC)",
+   "supports": 5,
+   "neutral": 3,
+   "against": 3,
+   "n": 11,
+   "studies": 10,
+   "share": 0.45454545454545453,
+   "pct": 45,
+   "interval": [
+    21,
+    72
+   ],
+   "verdict": "Conditional"
+  },
+  {
+   "slack": null,
+   "areas": 3,
+   "areas_for": 2,
+   "family": "Other image encodings",
+   "supports": 2,
+   "neutral": 2,
+   "against": 1,
+   "n": 5,
+   "studies": 5,
+   "share": 0.4,
+   "pct": 40,
+   "interval": [
+    12,
+    77
    ],
    "verdict": "Conditional"
   },
@@ -619,10 +697,10 @@
    "slack": null,
    "areas": 3,
    "areas_for": 1,
-   "family": "Other image encodings",
+   "family": "Phase components",
    "supports": 1,
-   "neutral": 2,
-   "against": 1,
+   "neutral": 1,
+   "against": 2,
    "n": 4,
    "studies": 4,
    "share": 0.25,
@@ -631,34 +709,34 @@
     5,
     70
    ],
-   "verdict": "Conditional"
+   "verdict": "Discard first"
   },
   {
    "slack": null,
-   "areas": 4,
+   "areas": 5,
    "areas_for": 0,
    "family": "Sub-bands outside the source band",
    "supports": 0,
-   "neutral": 0,
-   "against": 7,
-   "n": 7,
-   "studies": 7,
+   "neutral": 1,
+   "against": 10,
+   "n": 11,
+   "studies": 11,
    "share": 0.0,
    "pct": 0,
    "interval": [
     0,
-    35
+    26
    ],
    "verdict": "Discard first"
   },
   {
    "slack": null,
-   "areas": 3,
+   "areas": 2,
    "areas_for": 0,
-   "family": "Phase components",
+   "family": "Location and acquisition identity",
    "supports": 0,
-   "neutral": 1,
-   "against": 2,
+   "neutral": 0,
+   "against": 3,
    "n": 3,
    "studies": 3,
    "share": 0.0,
@@ -673,7 +751,7 @@
    "slack": null,
    "areas": 2,
    "areas_for": 2,
-   "family": "Entropy",
+   "family": "Zero-crossing rate",
    "supports": 2,
    "neutral": 0,
    "against": 0,
@@ -702,42 +780,6 @@
    "interval": [
     21,
     100
-   ],
-   "verdict": "Too few studies"
-  },
-  {
-   "slack": null,
-   "areas": 1,
-   "areas_for": 1,
-   "family": "Zero-crossing rate",
-   "supports": 1,
-   "neutral": 0,
-   "against": 0,
-   "n": 1,
-   "studies": 1,
-   "share": 1.0,
-   "pct": 100,
-   "interval": [
-    21,
-    100
-   ],
-   "verdict": "Too few studies"
-  },
-  {
-   "slack": null,
-   "areas": 2,
-   "areas_for": 0,
-   "family": "Location and acquisition identity",
-   "supports": 0,
-   "neutral": 0,
-   "against": 2,
-   "n": 2,
-   "studies": 2,
-   "share": 0.0,
-   "pct": 0,
-   "interval": [
-    0,
-    66
    ],
    "verdict": "Too few studies"
   }
@@ -748,99 +790,461 @@
    "areas": 8,
    "areas_for": 8,
    "family": "Band energy in the source band",
-   "supports": 10,
+   "supports": 11,
    "neutral": 0,
    "against": 1,
-   "n": 11,
-   "studies": 11,
-   "share": 0.9090909090909091,
-   "pct": 91,
+   "n": 12,
+   "studies": 12,
+   "share": 0.9166666666666666,
+   "pct": 92,
    "interval": [
-    62,
-    98
-   ],
-   "verdict": "Keep"
-  },
-  "Learned compact code": {
-   "slack": 1,
-   "areas": 3,
-   "areas_for": 2,
-   "family": "Learned compact code",
-   "supports": 4,
-   "neutral": 1,
-   "against": 0,
-   "n": 5,
-   "studies": 5,
-   "share": 0.8,
-   "pct": 80,
-   "interval": [
-    38,
-    96
+    65,
+    99
    ],
    "verdict": "Keep"
   },
   "Spatial and cross-channel context": {
-   "slack": 2,
+   "slack": 4,
    "areas": 6,
-   "areas_for": 5,
+   "areas_for": 6,
    "family": "Spatial and cross-channel context",
-   "supports": 11,
+   "supports": 17,
    "neutral": 2,
    "against": 1,
-   "n": 14,
-   "studies": 13,
-   "share": 0.7857142857142857,
-   "pct": 79,
+   "n": 20,
+   "studies": 19,
+   "share": 0.85,
+   "pct": 85,
    "interval": [
-    52,
-    92
+    64,
+    95
    ],
    "verdict": "Keep"
   },
-  "Time-frequency images": {
-   "slack": null,
-   "areas": 4,
-   "areas_for": 4,
-   "family": "Time-frequency images",
-   "supports": 4,
-   "neutral": 0,
-   "against": 2,
-   "n": 6,
-   "studies": 6,
-   "share": 0.6666666666666666,
-   "pct": 67,
-   "interval": [
-    30,
-    90
-   ],
-   "verdict": "Conditional"
-  },
-  "Mode decomposition (EMD, VMD)": {
+  "Learned compact code": {
    "slack": null,
    "areas": 4,
    "areas_for": 2,
-   "family": "Mode decomposition (EMD, VMD)",
-   "supports": 4,
-   "neutral": 1,
-   "against": 3,
-   "n": 8,
-   "studies": 7,
-   "share": 0.5,
-   "pct": 50,
+   "family": "Learned compact code",
+   "supports": 6,
+   "neutral": 3,
+   "against": 0,
+   "n": 9,
+   "studies": 9,
+   "share": 0.6666666666666666,
+   "pct": 67,
    "interval": [
-    22,
-    78
+    35,
+    88
    ],
    "verdict": "Conditional"
   },
   "Spectral descriptors": {
    "slack": null,
+   "areas": 5,
+   "areas_for": 4,
+   "family": "Spectral descriptors",
+   "supports": 6,
+   "neutral": 3,
+   "against": 0,
+   "n": 9,
+   "studies": 9,
+   "share": 0.6666666666666666,
+   "pct": 67,
+   "interval": [
+    35,
+    88
+   ],
+   "verdict": "Conditional"
+  },
+  "Time-frequency images": {
+   "slack": null,
+   "areas": 5,
+   "areas_for": 5,
+   "family": "Time-frequency images",
+   "supports": 6,
+   "neutral": 0,
+   "against": 3,
+   "n": 9,
+   "studies": 9,
+   "share": 0.6666666666666666,
+   "pct": 67,
+   "interval": [
+    35,
+    88
+   ],
+   "verdict": "Conditional"
+  },
+  "Entropy": {
+   "slack": null,
    "areas": 3,
    "areas_for": 2,
-   "family": "Spectral descriptors",
+   "family": "Entropy",
+   "supports": 2,
+   "neutral": 0,
+   "against": 1,
+   "n": 3,
+   "studies": 3,
+   "share": 0.6666666666666666,
+   "pct": 67,
+   "interval": [
+    21,
+    94
+   ],
+   "verdict": "Conditional"
+  },
+  "Mode decomposition (EMD, VMD)": {
+   "slack": null,
+   "areas": 5,
+   "areas_for": 4,
+   "family": "Mode decomposition (EMD, VMD)",
+   "supports": 7,
+   "neutral": 2,
+   "against": 4,
+   "n": 13,
+   "studies": 11,
+   "share": 0.5384615384615384,
+   "pct": 54,
+   "interval": [
+    29,
+    77
+   ],
+   "verdict": "Conditional"
+  },
+  "Shape factors and higher moments": {
+   "slack": null,
+   "areas": 7,
+   "areas_for": 5,
+   "family": "Shape factors and higher moments",
+   "supports": 5,
+   "neutral": 3,
+   "against": 2,
+   "n": 10,
+   "studies": 9,
+   "share": 0.5,
+   "pct": 50,
+   "interval": [
+    24,
+    76
+   ],
+   "verdict": "Conditional"
+  },
+  "Wavelet features": {
+   "slack": null,
+   "areas": 6,
+   "areas_for": 4,
+   "family": "Wavelet features",
+   "supports": 5,
+   "neutral": 2,
+   "against": 3,
+   "n": 10,
+   "studies": 10,
+   "share": 0.5,
+   "pct": 50,
+   "interval": [
+    24,
+    76
+   ],
+   "verdict": "Conditional"
+  },
+  "Amplitude and energy": {
+   "slack": null,
+   "areas": 7,
+   "areas_for": 6,
+   "family": "Amplitude and energy",
+   "supports": 8,
+   "neutral": 3,
+   "against": 6,
+   "n": 17,
+   "studies": 17,
+   "share": 0.47058823529411764,
+   "pct": 47,
+   "interval": [
+    26,
+    69
+   ],
+   "verdict": "Conditional"
+  },
+  "Cepstral coefficients (MFCC)": {
+   "slack": null,
+   "areas": 6,
+   "areas_for": 5,
+   "family": "Cepstral coefficients (MFCC)",
+   "supports": 5,
+   "neutral": 3,
+   "against": 3,
+   "n": 11,
+   "studies": 10,
+   "share": 0.45454545454545453,
+   "pct": 45,
+   "interval": [
+    21,
+    72
+   ],
+   "verdict": "Conditional"
+  },
+  "Other image encodings": {
+   "slack": null,
+   "areas": 3,
+   "areas_for": 2,
+   "family": "Other image encodings",
    "supports": 2,
    "neutral": 2,
+   "against": 1,
+   "n": 5,
+   "studies": 5,
+   "share": 0.4,
+   "pct": 40,
+   "interval": [
+    12,
+    77
+   ],
+   "verdict": "Conditional"
+  },
+  "Phase components": {
+   "slack": null,
+   "areas": 3,
+   "areas_for": 1,
+   "family": "Phase components",
+   "supports": 1,
+   "neutral": 1,
+   "against": 2,
+   "n": 4,
+   "studies": 4,
+   "share": 0.25,
+   "pct": 25,
+   "interval": [
+    5,
+    70
+   ],
+   "verdict": "Discard first"
+  },
+  "Sub-bands outside the source band": {
+   "slack": null,
+   "areas": 5,
+   "areas_for": 0,
+   "family": "Sub-bands outside the source band",
+   "supports": 0,
+   "neutral": 1,
+   "against": 10,
+   "n": 11,
+   "studies": 11,
+   "share": 0.0,
+   "pct": 0,
+   "interval": [
+    0,
+    26
+   ],
+   "verdict": "Discard first"
+  },
+  "Location and acquisition identity": {
+   "slack": null,
+   "areas": 2,
+   "areas_for": 0,
+   "family": "Location and acquisition identity",
+   "supports": 0,
+   "neutral": 0,
+   "against": 3,
+   "n": 3,
+   "studies": 3,
+   "share": 0.0,
+   "pct": 0,
+   "interval": [
+    0,
+    56
+   ],
+   "verdict": "Discard first"
+  },
+  "Zero-crossing rate": {
+   "slack": null,
+   "areas": 2,
+   "areas_for": 2,
+   "family": "Zero-crossing rate",
+   "supports": 2,
+   "neutral": 0,
    "against": 0,
+   "n": 2,
+   "studies": 2,
+   "share": 1.0,
+   "pct": 100,
+   "interval": [
+    34,
+    100
+   ],
+   "verdict": "Too few studies"
+  },
+  "Autoregressive coefficients": {
+   "slack": null,
+   "areas": 1,
+   "areas_for": 1,
+   "family": "Autoregressive coefficients",
+   "supports": 1,
+   "neutral": 0,
+   "against": 0,
+   "n": 1,
+   "studies": 1,
+   "share": 1.0,
+   "pct": 100,
+   "interval": [
+    21,
+    100
+   ],
+   "verdict": "Too few studies"
+  }
+ },
+ "direct": {
+  "Band energy in the source band": {
+   "slack": 2,
+   "areas": 6,
+   "areas_for": 6,
+   "family": "Band energy in the source band",
+   "supports": 8,
+   "neutral": 0,
+   "against": 1,
+   "n": 9,
+   "studies": 9,
+   "share": 0.8888888888888888,
+   "pct": 89,
+   "interval": [
+    56,
+    98
+   ],
+   "verdict": "Keep"
+  },
+  "Learned compact code": {
+   "slack": 2,
+   "areas": 3,
+   "areas_for": 2,
+   "family": "Learned compact code",
+   "supports": 6,
+   "neutral": 1,
+   "against": 0,
+   "n": 7,
+   "studies": 7,
+   "share": 0.8571428571428571,
+   "pct": 86,
+   "interval": [
+    49,
+    97
+   ],
+   "verdict": "Keep"
+  },
+  "Spatial and cross-channel context": {
+   "slack": 4,
+   "areas": 6,
+   "areas_for": 6,
+   "family": "Spatial and cross-channel context",
+   "supports": 17,
+   "neutral": 2,
+   "against": 1,
+   "n": 20,
+   "studies": 19,
+   "share": 0.85,
+   "pct": 85,
+   "interval": [
+    64,
+    95
+   ],
+   "verdict": "Keep"
+  },
+  "Mode decomposition (EMD, VMD)": {
+   "slack": null,
+   "areas": 5,
+   "areas_for": 4,
+   "family": "Mode decomposition (EMD, VMD)",
+   "supports": 6,
+   "neutral": 2,
+   "against": 1,
+   "n": 9,
+   "studies": 9,
+   "share": 0.6666666666666666,
+   "pct": 67,
+   "interval": [
+    35,
+    88
+   ],
+   "verdict": "Conditional"
+  },
+  "Time-frequency images": {
+   "slack": null,
+   "areas": 5,
+   "areas_for": 5,
+   "family": "Time-frequency images",
+   "supports": 6,
+   "neutral": 0,
+   "against": 3,
+   "n": 9,
+   "studies": 9,
+   "share": 0.6666666666666666,
+   "pct": 67,
+   "interval": [
+    35,
+    88
+   ],
+   "verdict": "Conditional"
+  },
+  "Spectral descriptors": {
+   "slack": null,
+   "areas": 5,
+   "areas_for": 4,
+   "family": "Spectral descriptors",
+   "supports": 5,
+   "neutral": 3,
+   "against": 0,
+   "n": 8,
+   "studies": 8,
+   "share": 0.625,
+   "pct": 62,
+   "interval": [
+    31,
+    86
+   ],
+   "verdict": "Conditional"
+  },
+  "Shape factors and higher moments": {
+   "slack": null,
+   "areas": 7,
+   "areas_for": 5,
+   "family": "Shape factors and higher moments",
+   "supports": 5,
+   "neutral": 3,
+   "against": 1,
+   "n": 9,
+   "studies": 8,
+   "share": 0.5555555555555556,
+   "pct": 56,
+   "interval": [
+    27,
+    81
+   ],
+   "verdict": "Conditional"
+  },
+  "Wavelet features": {
+   "slack": null,
+   "areas": 6,
+   "areas_for": 4,
+   "family": "Wavelet features",
+   "supports": 5,
+   "neutral": 2,
+   "against": 3,
+   "n": 10,
+   "studies": 10,
+   "share": 0.5,
+   "pct": 50,
+   "interval": [
+    24,
+    76
+   ],
+   "verdict": "Conditional"
+  },
+  "Other image encodings": {
+   "slack": null,
+   "areas": 3,
+   "areas_for": 2,
+   "family": "Other image encodings",
+   "supports": 2,
+   "neutral": 1,
+   "against": 1,
    "n": 4,
    "studies": 4,
    "share": 0.5,
@@ -854,60 +1258,24 @@
   "Amplitude and energy": {
    "slack": null,
    "areas": 6,
-   "areas_for": 5,
+   "areas_for": 4,
    "family": "Amplitude and energy",
    "supports": 6,
    "neutral": 3,
-   "against": 4,
-   "n": 13,
-   "studies": 13,
-   "share": 0.46153846153846156,
-   "pct": 46,
-   "interval": [
-    23,
-    71
-   ],
-   "verdict": "Conditional"
-  },
-  "Shape factors and higher moments": {
-   "slack": null,
-   "areas": 5,
-   "areas_for": 3,
-   "family": "Shape factors and higher moments",
-   "supports": 3,
-   "neutral": 2,
-   "against": 2,
-   "n": 7,
-   "studies": 6,
+   "against": 5,
+   "n": 14,
+   "studies": 14,
    "share": 0.42857142857142855,
    "pct": 43,
    "interval": [
-    16,
-    75
-   ],
-   "verdict": "Conditional"
-  },
-  "Wavelet features": {
-   "slack": null,
-   "areas": 4,
-   "areas_for": 3,
-   "family": "Wavelet features",
-   "supports": 3,
-   "neutral": 1,
-   "against": 3,
-   "n": 7,
-   "studies": 7,
-   "share": 0.42857142857142855,
-   "pct": 43,
-   "interval": [
-    16,
-    75
+    21,
+    67
    ],
    "verdict": "Conditional"
   },
   "Cepstral coefficients (MFCC)": {
    "slack": null,
-   "areas": 6,
+   "areas": 4,
    "areas_for": 3,
    "family": "Cepstral coefficients (MFCC)",
    "supports": 3,
@@ -923,14 +1291,14 @@
    ],
    "verdict": "Conditional"
   },
-  "Other image encodings": {
+  "Phase components": {
    "slack": null,
    "areas": 3,
    "areas_for": 1,
-   "family": "Other image encodings",
+   "family": "Phase components",
    "supports": 1,
-   "neutral": 2,
-   "against": 1,
+   "neutral": 1,
+   "against": 2,
    "n": 4,
    "studies": 4,
    "share": 0.25,
@@ -939,49 +1307,31 @@
     5,
     70
    ],
-   "verdict": "Conditional"
+   "verdict": "Discard first"
   },
   "Sub-bands outside the source band": {
    "slack": null,
-   "areas": 4,
+   "areas": 3,
    "areas_for": 0,
    "family": "Sub-bands outside the source band",
    "supports": 0,
-   "neutral": 0,
-   "against": 7,
-   "n": 7,
-   "studies": 7,
-   "share": 0.0,
-   "pct": 0,
-   "interval": [
-    0,
-    35
-   ],
-   "verdict": "Discard first"
-  },
-  "Phase components": {
-   "slack": null,
-   "areas": 3,
-   "areas_for": 0,
-   "family": "Phase components",
-   "supports": 0,
    "neutral": 1,
-   "against": 2,
-   "n": 3,
-   "studies": 3,
+   "against": 3,
+   "n": 4,
+   "studies": 4,
    "share": 0.0,
    "pct": 0,
    "interval": [
     0,
-    56
+    49
    ],
    "verdict": "Discard first"
   },
-  "Entropy": {
+  "Zero-crossing rate": {
    "slack": null,
    "areas": 2,
    "areas_for": 2,
-   "family": "Entropy",
+   "family": "Zero-crossing rate",
    "supports": 2,
    "neutral": 0,
    "against": 0,
@@ -1013,329 +1363,21 @@
    ],
    "verdict": "Too few studies"
   },
-  "Zero-crossing rate": {
-   "slack": null,
-   "areas": 1,
-   "areas_for": 1,
-   "family": "Zero-crossing rate",
-   "supports": 1,
-   "neutral": 0,
-   "against": 0,
-   "n": 1,
-   "studies": 1,
-   "share": 1.0,
-   "pct": 100,
-   "interval": [
-    21,
-    100
-   ],
-   "verdict": "Too few studies"
-  },
-  "Location and acquisition identity": {
-   "slack": null,
-   "areas": 2,
-   "areas_for": 0,
-   "family": "Location and acquisition identity",
-   "supports": 0,
-   "neutral": 0,
-   "against": 2,
-   "n": 2,
-   "studies": 2,
-   "share": 0.0,
-   "pct": 0,
-   "interval": [
-    0,
-    66
-   ],
-   "verdict": "Too few studies"
-  }
- },
- "direct": {
-  "Learned compact code": {
-   "slack": 2,
-   "areas": 2,
-   "areas_for": 2,
-   "family": "Learned compact code",
-   "supports": 4,
-   "neutral": 0,
-   "against": 0,
-   "n": 4,
-   "studies": 4,
-   "share": 1.0,
-   "pct": 100,
-   "interval": [
-    51,
-    100
-   ],
-   "verdict": "Keep"
-  },
-  "Band energy in the source band": {
-   "slack": 2,
-   "areas": 6,
-   "areas_for": 6,
-   "family": "Band energy in the source band",
-   "supports": 7,
-   "neutral": 0,
-   "against": 1,
-   "n": 8,
-   "studies": 8,
-   "share": 0.875,
-   "pct": 88,
-   "interval": [
-    53,
-    98
-   ],
-   "verdict": "Keep"
-  },
-  "Spatial and cross-channel context": {
-   "slack": 2,
-   "areas": 6,
-   "areas_for": 5,
-   "family": "Spatial and cross-channel context",
-   "supports": 11,
-   "neutral": 2,
-   "against": 1,
-   "n": 14,
-   "studies": 13,
-   "share": 0.7857142857142857,
-   "pct": 79,
-   "interval": [
-    52,
-    92
-   ],
-   "verdict": "Keep"
-  },
-  "Time-frequency images": {
-   "slack": null,
-   "areas": 4,
-   "areas_for": 4,
-   "family": "Time-frequency images",
-   "supports": 4,
-   "neutral": 0,
-   "against": 2,
-   "n": 6,
-   "studies": 6,
-   "share": 0.6666666666666666,
-   "pct": 67,
-   "interval": [
-    30,
-    90
-   ],
-   "verdict": "Conditional"
-  },
-  "Mode decomposition (EMD, VMD)": {
-   "slack": null,
-   "areas": 4,
-   "areas_for": 2,
-   "family": "Mode decomposition (EMD, VMD)",
-   "supports": 3,
-   "neutral": 1,
-   "against": 1,
-   "n": 5,
-   "studies": 5,
-   "share": 0.6,
-   "pct": 60,
-   "interval": [
-    23,
-    88
-   ],
-   "verdict": "Conditional"
-  },
-  "Shape factors and higher moments": {
-   "slack": null,
-   "areas": 4,
-   "areas_for": 3,
-   "family": "Shape factors and higher moments",
-   "supports": 3,
-   "neutral": 2,
-   "against": 1,
-   "n": 6,
-   "studies": 5,
-   "share": 0.5,
-   "pct": 50,
-   "interval": [
-    19,
-    81
-   ],
-   "verdict": "Conditional"
-  },
-  "Spectral descriptors": {
-   "slack": null,
-   "areas": 3,
-   "areas_for": 2,
-   "family": "Spectral descriptors",
-   "supports": 2,
-   "neutral": 2,
-   "against": 0,
-   "n": 4,
-   "studies": 4,
-   "share": 0.5,
-   "pct": 50,
-   "interval": [
-    15,
-    85
-   ],
-   "verdict": "Conditional"
-  },
-  "Wavelet features": {
-   "slack": null,
-   "areas": 4,
-   "areas_for": 3,
-   "family": "Wavelet features",
-   "supports": 3,
-   "neutral": 1,
-   "against": 3,
-   "n": 7,
-   "studies": 7,
-   "share": 0.42857142857142855,
-   "pct": 43,
-   "interval": [
-    16,
-    75
-   ],
-   "verdict": "Conditional"
-  },
-  "Amplitude and energy": {
-   "slack": null,
-   "areas": 5,
-   "areas_for": 3,
-   "family": "Amplitude and energy",
-   "supports": 4,
-   "neutral": 3,
-   "against": 3,
-   "n": 10,
-   "studies": 10,
-   "share": 0.4,
-   "pct": 40,
-   "interval": [
-    17,
-    69
-   ],
-   "verdict": "Conditional"
-  },
-  "Other image encodings": {
-   "slack": null,
-   "areas": 3,
-   "areas_for": 1,
-   "family": "Other image encodings",
-   "supports": 1,
-   "neutral": 1,
-   "against": 1,
-   "n": 3,
-   "studies": 3,
-   "share": 0.3333333333333333,
-   "pct": 33,
-   "interval": [
-    6,
-    79
-   ],
-   "verdict": "Conditional"
-  },
-  "Cepstral coefficients (MFCC)": {
-   "slack": null,
-   "areas": 4,
-   "areas_for": 1,
-   "family": "Cepstral coefficients (MFCC)",
-   "supports": 1,
-   "neutral": 2,
-   "against": 3,
-   "n": 6,
-   "studies": 5,
-   "share": 0.16666666666666666,
-   "pct": 17,
-   "interval": [
-    3,
-    56
-   ],
-   "verdict": "Discard first"
-  },
-  "Phase components": {
-   "slack": null,
-   "areas": 3,
-   "areas_for": 0,
-   "family": "Phase components",
-   "supports": 0,
-   "neutral": 1,
-   "against": 2,
-   "n": 3,
-   "studies": 3,
-   "share": 0.0,
-   "pct": 0,
-   "interval": [
-    0,
-    56
-   ],
-   "verdict": "Discard first"
-  },
-  "Sub-bands outside the source band": {
-   "slack": null,
-   "areas": 3,
-   "areas_for": 0,
-   "family": "Sub-bands outside the source band",
-   "supports": 0,
-   "neutral": 0,
-   "against": 3,
-   "n": 3,
-   "studies": 3,
-   "share": 0.0,
-   "pct": 0,
-   "interval": [
-    0,
-    56
-   ],
-   "verdict": "Discard first"
-  },
-  "Autoregressive coefficients": {
-   "slack": null,
-   "areas": 1,
-   "areas_for": 1,
-   "family": "Autoregressive coefficients",
-   "supports": 1,
-   "neutral": 0,
-   "against": 0,
-   "n": 1,
-   "studies": 1,
-   "share": 1.0,
-   "pct": 100,
-   "interval": [
-    21,
-    100
-   ],
-   "verdict": "Too few studies"
-  },
   "Entropy": {
    "slack": null,
-   "areas": 1,
+   "areas": 2,
    "areas_for": 1,
    "family": "Entropy",
    "supports": 1,
    "neutral": 0,
-   "against": 0,
-   "n": 1,
-   "studies": 1,
-   "share": 1.0,
-   "pct": 100,
+   "against": 1,
+   "n": 2,
+   "studies": 2,
+   "share": 0.5,
+   "pct": 50,
    "interval": [
-    21,
-    100
-   ],
-   "verdict": "Too few studies"
-  },
-  "Zero-crossing rate": {
-   "slack": null,
-   "areas": 1,
-   "areas_for": 1,
-   "family": "Zero-crossing rate",
-   "supports": 1,
-   "neutral": 0,
-   "against": 0,
-   "n": 1,
-   "studies": 1,
-   "share": 1.0,
-   "pct": 100,
-   "interval": [
-    21,
-    100
+    9,
+    91
    ],
    "verdict": "Too few studies"
   },
@@ -1358,50 +1400,65 @@
    "verdict": "Too few studies"
   }
  },
- "direct_n": 83,
+ "direct_n": 121,
  "verdict_changes": {
-  "Cepstral coefficients (MFCC)": [
+  "Learned compact code": [
    "Conditional",
-   "Discard first"
+   "Keep"
+  ],
+  "Entropy": [
+   "Conditional",
+   "Too few studies"
+  ],
+  "Location and acquisition identity": [
+   "Discard first",
+   "Too few studies"
   ]
  },
- "refused": 48,
- "multi_country": 18,
- "both_reported": 13,
+ "refused": 16,
+ "multi_country": 22,
+ "both_reported": 18,
  "qa_items": {
   "Objectives": {
-   "1": 102
+   "1": 134
   },
   "Methodology": {
-   "1": 94,
-   "0.5": 8
+   "1": 120,
+   "0.5": 14
   },
   "Limitations": {
-   "0.5": 62,
-   "1": 36,
-   "0": 4
+   "0.5": 85,
+   "1": 41,
+   "0": 8
   },
   "Findings": {
-   "1": 85,
-   "0.5": 17
+   "1": 108,
+   "0.5": 26
   }
  },
- "attention": 19,
- "attention_recent": 16,
- "selection_uses": 52,
- "selection_twice": 5,
+ "attention": 24,
+ "attention_recent": 20,
+ "selection_uses": 68,
+ "selection_twice": 6,
  "selection_app": {
   "None": {
-   "Perimeter and human activity": 14,
+   "Perimeter and human activity": 20,
    "Pipelines and cables": 13,
-   "Road traffic": 7,
-   "General event benchmarks": 7,
-   "Seismology": 5,
-   "Railway": 4,
+   "General event benchmarks": 12,
+   "Road traffic": 9,
+   "Seismology": 6,
+   "Railway": 6,
    "Structures and tunnels": 2,
+   "Marine and submarine": 2,
    "Industrial machinery": 2,
-   "Wells": 1,
-   "Marine and submarine": 1
+   "Wells": 1
+  },
+  "Learned bottleneck": {
+   "Pipelines and cables": 2,
+   "Perimeter and human activity": 2,
+   "Seismology": 1,
+   "Railway": 1,
+   "General event benchmarks": 1
   },
   "Embedded": {
    "Pipelines and cables": 2,
@@ -1411,129 +1468,124 @@
    "General event benchmarks": 1
   },
   "Band, channel or mode choice": {
-   "Perimeter and human activity": 2,
-   "Wells": 1,
-   "Pipelines and cables": 1,
-   "Structures and tunnels": 1,
-   "General event benchmarks": 1,
-   "Industrial machinery": 1,
-   "Marine and submarine": 1
-  },
-  "Learned bottleneck": {
-   "Perimeter and human activity": 2,
-   "Pipelines and cables": 1,
-   "Railway": 1
-  },
-  "Projection": {
+   "Perimeter and human activity": 4,
    "Pipelines and cables": 2,
-   "Marine and submarine": 2,
-   "General event benchmarks": 1,
+   "Industrial machinery": 2,
+   "Wells": 1,
    "Structures and tunnels": 1,
-   "Industrial machinery": 1,
-   "Seismology": 1
+   "General event benchmarks": 1,
+   "Marine and submarine": 1
   },
   "Model compression": {
    "Pipelines and cables": 4,
-   "General event benchmarks": 2
+   "General event benchmarks": 2,
+   "Perimeter and human activity": 1
+  },
+  "Projection": {
+   "General event benchmarks": 2,
+   "Pipelines and cables": 2,
+   "Industrial machinery": 2,
+   "Marine and submarine": 2,
+   "Railway": 1,
+   "Structures and tunnels": 1,
+   "Seismology": 1
   },
   "Masking or token study": {
+   "Perimeter and human activity": 2,
    "General event benchmarks": 2,
    "Seismology": 1,
    "Pipelines and cables": 1,
-   "Railway": 1,
-   "Perimeter and human activity": 1
-  },
-  "Filter": {
-   "Perimeter and human activity": 2,
-   "Seismology": 2,
-   "General event benchmarks": 2,
-   "Structures and tunnels": 1,
-   "Railway": 1,
-   "Pipelines and cables": 1
+   "Railway": 1
   },
   "Wrapper": {
+   "General event benchmarks": 2,
    "Seismology": 2,
-   "Road traffic": 1,
-   "General event benchmarks": 1
+   "Pipelines and cables": 1,
+   "Road traffic": 1
+  },
+  "Filter": {
+   "General event benchmarks": 3,
+   "Railway": 2,
+   "Perimeter and human activity": 2,
+   "Seismology": 2,
+   "Structures and tunnels": 1,
+   "Pipelines and cables": 1
   }
  },
  "selection_ftype": {
   "None": {
-   "Learned": 41,
-   "Handcrafted": 9,
-   "Hybrid": 6
+   "Learned": 55,
+   "Handcrafted": 11,
+   "Hybrid": 7
+  },
+  "Learned bottleneck": {
+   "Learned": 7
   },
   "Embedded": {
    "Handcrafted": 6,
    "Hybrid": 1
   },
   "Band, channel or mode choice": {
-   "Handcrafted": 4,
-   "Hybrid": 2,
-   "Learned": 2
-  },
-  "Learned bottleneck": {
-   "Learned": 4
-  },
-  "Projection": {
-   "Handcrafted": 6,
-   "Learned": 1,
-   "Hybrid": 1
+   "Handcrafted": 5,
+   "Learned": 5,
+   "Hybrid": 2
   },
   "Model compression": {
-   "Learned": 6
+   "Learned": 6,
+   "Hybrid": 1
+  },
+  "Projection": {
+   "Handcrafted": 8,
+   "Learned": 2,
+   "Hybrid": 1
   },
   "Masking or token study": {
-   "Learned": 6
-  },
-  "Filter": {
-   "Handcrafted": 6,
-   "Hybrid": 2,
-   "Learned": 1
+   "Learned": 7
   },
   "Wrapper": {
-   "Handcrafted": 4
+   "Handcrafted": 6
+  },
+  "Filter": {
+   "Handcrafted": 7,
+   "Hybrid": 3,
+   "Learned": 1
   }
  },
  "selection_by_app": [
   {
-   "app": "Pipelines and cables",
-   "n": 25,
+   "app": "Perimeter and human activity",
+   "n": 32,
    "used": 12,
-   "pct": 48,
+   "pct": 38,
+   "top": [
+    "Band, channel or mode choice"
+   ],
+   "count": 4
+  },
+  {
+   "app": "Pipelines and cables",
+   "n": 28,
+   "used": 15,
+   "pct": 54,
    "top": [
     "Model compression"
    ],
    "count": 4
   },
   {
-   "app": "Perimeter and human activity",
-   "n": 22,
-   "used": 8,
-   "pct": 36,
-   "top": [
-    "Band, channel or mode choice",
-    "Learned bottleneck",
-    "Filter"
-   ],
-   "count": 2
-  },
-  {
    "app": "General event benchmarks",
-   "n": 15,
-   "used": 8,
-   "pct": 53,
+   "n": 23,
+   "used": 11,
+   "pct": 48,
    "top": [
-    "Masking or token study",
-    "Model compression",
     "Filter"
    ],
-   "count": 2
+   "count": 3
   },
   {
    "app": "Seismology",
-   "n": 10,
-   "used": 5,
+   "n": 12,
+   "used": 6,
    "pct": 50,
    "top": [
     "Wrapper",
@@ -1543,27 +1595,35 @@
    "count": 2
   },
   {
+   "app": "Railway",
+   "n": 11,
+   "used": 5,
+   "pct": 45,
+   "top": [
+    "Filter"
+   ],
+   "count": 2
+  },
+  {
    "app": "Road traffic",
-   "n": 8,
+   "n": 10,
    "used": 1,
-   "pct": 13,
+   "pct": 10,
    "top": [
     "Wrapper"
    ],
    "count": 1
   },
   {
-   "app": "Railway",
-   "n": 7,
-   "used": 3,
-   "pct": 43,
+   "app": "Industrial machinery",
+   "n": 6,
+   "used": 4,
+   "pct": 67,
    "top": [
-    "Learned bottleneck",
-    "Filter",
-    "Embedded",
-    "Masking or token study"
+    "Projection",
+    "Band, channel or mode choice"
    ],
-   "count": 1
+   "count": 2
   },
   {
    "app": "Structures and tunnels",
@@ -1579,24 +1639,13 @@
   },
   {
    "app": "Marine and submarine",
-   "n": 4,
+   "n": 5,
    "used": 3,
-   "pct": 75,
+   "pct": 60,
    "top": [
     "Projection"
    ],
    "count": 2
-  },
-  {
-   "app": "Industrial machinery",
-   "n": 4,
-   "used": 2,
-   "pct": 50,
-   "top": [
-    "Projection",
-    "Band, channel or mode choice"
-   ],
-   "count": 1
   },
   {
    "app": "Wells",
@@ -1611,198 +1660,208 @@
  ],
  "domain_ftype": {
   "Mode decomposition": {
-   "Handcrafted": 6,
-   "Learned": 1
+   "Handcrafted": 7,
+   "Learned": 4
   },
   "Time": {
-   "Handcrafted": 20,
-   "Learned": 15,
-   "Hybrid": 5
+   "Handcrafted": 26,
+   "Learned": 19,
+   "Hybrid": 7
   },
   "Spatiotemporal image": {
-   "Learned": 32,
-   "Hybrid": 4
+   "Learned": 45,
+   "Hybrid": 6,
+   "Handcrafted": 1
   },
   "Learned": {
-   "Learned": 61,
-   "Hybrid": 12
+   "Learned": 83,
+   "Hybrid": 14
   },
   "Frequency": {
-   "Handcrafted": 19,
-   "Hybrid": 8,
-   "Learned": 6
+   "Handcrafted": 24,
+   "Learned": 10,
+   "Hybrid": 10
   },
   "Spatial": {
-   "Handcrafted": 13,
-   "Learned": 7,
+   "Handcrafted": 14,
+   "Learned": 8,
    "Hybrid": 1
   },
   "Time-frequency": {
-   "Learned": 20,
+   "Learned": 25,
    "Hybrid": 2,
    "Handcrafted": 1
   },
-  "Wavelet": {
-   "Handcrafted": 5,
-   "Hybrid": 4,
-   "Learned": 3
-  },
   "Cepstral": {
-   "Learned": 4,
-   "Hybrid": 3,
-   "Handcrafted": 3
+   "Hybrid": 5,
+   "Handcrafted": 4,
+   "Learned": 4
   },
   "Entropy": {
-   "Handcrafted": 1
+   "Handcrafted": 2,
+   "Learned": 1
+  },
+  "Wavelet": {
+   "Learned": 6,
+   "Handcrafted": 5,
+   "Hybrid": 4
   }
  },
  "domain_app": {
   "Mode decomposition": {
-   "Perimeter and human activity": 3,
-   "Industrial machinery": 2,
+   "Perimeter and human activity": 4,
+   "Industrial machinery": 3,
+   "Pipelines and cables": 2,
    "Structures and tunnels": 1,
-   "Pipelines and cables": 1
+   "Marine and submarine": 1
   },
   "Time": {
-   "Pipelines and cables": 10,
-   "Perimeter and human activity": 6,
-   "General event benchmarks": 6,
+   "Perimeter and human activity": 13,
+   "Pipelines and cables": 11,
+   "General event benchmarks": 8,
    "Structures and tunnels": 5,
+   "Railway": 5,
    "Road traffic": 4,
    "Seismology": 4,
-   "Railway": 3,
    "Marine and submarine": 1,
    "Industrial machinery": 1
   },
   "Spatiotemporal image": {
+   "Perimeter and human activity": 13,
    "Pipelines and cables": 9,
-   "Perimeter and human activity": 9,
-   "Seismology": 5,
-   "Road traffic": 4,
-   "Railway": 3,
-   "General event benchmarks": 3,
-   "Wells": 1,
-   "Marine and submarine": 1,
-   "Industrial machinery": 1
-  },
-  "Learned": {
-   "Pipelines and cables": 20,
-   "Perimeter and human activity": 19,
-   "General event benchmarks": 13,
+   "General event benchmarks": 8,
    "Seismology": 6,
+   "Railway": 6,
    "Road traffic": 6,
-   "Railway": 5,
    "Marine and submarine": 2,
    "Wells": 1,
    "Industrial machinery": 1
   },
+  "Learned": {
+   "Perimeter and human activity": 26,
+   "Pipelines and cables": 22,
+   "General event benchmarks": 19,
+   "Seismology": 8,
+   "Road traffic": 8,
+   "Railway": 7,
+   "Marine and submarine": 3,
+   "Industrial machinery": 3,
+   "Wells": 1
+  },
   "Frequency": {
-   "Pipelines and cables": 9,
-   "Perimeter and human activity": 6,
+   "Pipelines and cables": 11,
+   "Perimeter and human activity": 10,
+   "General event benchmarks": 5,
    "Structures and tunnels": 4,
-   "Railway": 3,
+   "Railway": 4,
    "Marine and submarine": 3,
    "Seismology": 3,
-   "General event benchmarks": 2,
+   "Industrial machinery": 2,
    "Wells": 1,
-   "Industrial machinery": 1,
    "Road traffic": 1
   },
   "Spatial": {
-   "General event benchmarks": 6,
+   "General event benchmarks": 7,
    "Road traffic": 3,
    "Seismology": 3,
    "Perimeter and human activity": 2,
    "Pipelines and cables": 2,
+   "Railway": 2,
    "Structures and tunnels": 2,
-   "Marine and submarine": 2,
-   "Railway": 1
+   "Marine and submarine": 2
   },
   "Time-frequency": {
-   "Pipelines and cables": 9,
-   "General event benchmarks": 7,
-   "Perimeter and human activity": 4,
+   "Pipelines and cables": 10,
+   "General event benchmarks": 8,
+   "Perimeter and human activity": 6,
+   "Seismology": 2,
    "Railway": 1,
-   "Seismology": 1,
    "Industrial machinery": 1
   },
-  "Wavelet": {
-   "Pipelines and cables": 3,
-   "General event benchmarks": 3,
-   "Perimeter and human activity": 3,
-   "Railway": 1,
-   "Structures and tunnels": 1,
-   "Seismology": 1
-  },
   "Cepstral": {
+   "Perimeter and human activity": 4,
    "Pipelines and cables": 3,
-   "Perimeter and human activity": 2,
+   "General event benchmarks": 2,
    "Railway": 1,
    "Industrial machinery": 1,
    "Seismology": 1,
-   "General event benchmarks": 1,
    "Road traffic": 1
   },
   "Entropy": {
-   "Structures and tunnels": 1
+   "General event benchmarks": 1,
+   "Structures and tunnels": 1,
+   "Perimeter and human activity": 1
+  },
+  "Wavelet": {
+   "General event benchmarks": 4,
+   "Pipelines and cables": 3,
+   "Perimeter and human activity": 3,
+   "Railway": 1,
+   "Structures and tunnels": 1,
+   "Seismology": 1,
+   "Industrial machinery": 1,
+   "Road traffic": 1
   }
  },
  "level_ftype": {
   "Level 1: random or unspecified split": {
-   "Learned": 44,
-   "Handcrafted": 22,
-   "Hybrid": 10
-  },
-  "Level 3: new day, site, array or data set": {
-   "Learned": 7,
-   "Handcrafted": 5
+   "Learned": 60,
+   "Handcrafted": 27,
+   "Hybrid": 13
   },
   "Level 2: separate recordings, events or times": {
-   "Learned": 10,
-   "Hybrid": 2,
-   "Handcrafted": 2
+   "Learned": 15,
+   "Handcrafted": 3,
+   "Hybrid": 2
+  },
+  "Level 3: new day, site, array or data set": {
+   "Learned": 8,
+   "Handcrafted": 6
   }
  },
  "model_ftype": {
   "Support vector machine": {
-   "Handcrafted": 7
+   "Handcrafted": 10
   },
   "CNN": {
-   "Learned": 29,
-   "Hybrid": 7,
+   "Learned": 43,
+   "Hybrid": 9,
    "Handcrafted": 1
+  },
+  "CNN + recurrent": {
+   "Learned": 7,
+   "Hybrid": 1
+  },
+  "Shallow neural network": {
+   "Handcrafted": 3,
+   "Learned": 2,
+   "Hybrid": 1
   },
   "Gradient boosting": {
    "Handcrafted": 7,
    "Hybrid": 1
   },
   "Ensemble": {
-   "Handcrafted": 2,
+   "Handcrafted": 3,
    "Hybrid": 1,
    "Learned": 1
   },
-  "Shallow neural network": {
-   "Handcrafted": 2,
-   "Hybrid": 1
-  },
   "Random forest": {
-   "Handcrafted": 3
+   "Handcrafted": 4
   },
   "Gaussian mixture": {
    "Handcrafted": 1
   },
   "Autoencoder or generative": {
-   "Learned": 5
+   "Learned": 6
   },
   "Transformer": {
-   "Learned": 11,
-   "Hybrid": 2
-  },
-  "CNN + recurrent": {
-   "Learned": 6
+   "Learned": 13,
+   "Hybrid": 2,
+   "Handcrafted": 1
   },
   "Self-supervised": {
-   "Learned": 6
+   "Learned": 8
   },
   "Hidden Markov model": {
    "Handcrafted": 1
@@ -1824,20 +1883,21 @@
    "Handcrafted": 1
   }
  },
- "heldout": 26,
+ "heldout": 34,
  "strict_year": {
+  "2020": 1,
   "2021": 1,
   "2022": 3,
   "2023": 2,
-  "2024": 3,
+  "2024": 4,
   "2025": 3,
-  "2026": 14
+  "2026": 20
  },
- "two_sets": 15,
+ "two_sets": 22,
  "ftype_year": {
   "2020": {
-   "Handcrafted": 3,
-   "Learned": 3
+   "Learned": 5,
+   "Handcrafted": 3
   },
   "2021": {
    "Handcrafted": 3,
@@ -1845,53 +1905,61 @@
   },
   "2022": {
    "Learned": 8,
-   "Handcrafted": 1
+   "Handcrafted": 1,
+   "Hybrid": 1
   },
   "2023": {
-   "Learned": 10,
-   "Handcrafted": 4,
+   "Learned": 15,
+   "Handcrafted": 6,
    "Hybrid": 2
   },
   "2024": {
-   "Learned": 8,
-   "Handcrafted": 3
+   "Learned": 11,
+   "Handcrafted": 4,
+   "Hybrid": 2
   },
   "2025": {
-   "Learned": 13,
-   "Handcrafted": 7,
+   "Learned": 16,
+   "Handcrafted": 9,
    "Hybrid": 4
   },
   "2026": {
-   "Learned": 19,
-   "Handcrafted": 8,
+   "Learned": 28,
+   "Handcrafted": 10,
    "Hybrid": 4
   }
  },
  "institution": {
+  "Beijing Jiaotong University": 4,
   "Shanghai Jiao Tong University": 4,
-  "Beijing Jiaotong University": 3,
+  "Sichuan University": 3,
+  "Shantou University": 3,
   "Wuhan National Laboratory for Optoelectronics": 3,
+  "Southern University of Science and Technology": 3,
+  "University of Science and Technology Beijing": 3,
+  "Yanshan University": 3,
   "Atilim University": 2,
+  "University of Pittsburgh": 2,
   "Louisiana State University": 2,
   "Nanjing University": 2,
-  "Southern University of Science and Technology": 2,
   "Qilu University of Technology": 2,
   "Bauman Moscow State Technical University": 2,
+  "Changchun University of Science and Technology": 2,
   "Universidad Pública de Navarra (UPNA)": 2,
   "Izmir Institute of Technology": 2,
-  "Sichuan University": 2,
+  "Jilin University": 2,
+  "Xi'an University of Science and Technology": 2,
   "Wuhan University of Technology": 2,
   "Institut Mines-Télécom": 2,
   "Xihua University": 2,
   "Gwangju Institute of Science and Technology": 2,
   "Novosibirsk State University": 2,
   "Nanjing University of Information Science and Technology": 2,
-  "Yanshan University": 2,
+  "Soochow University": 2,
+  "Universiti Teknologi Petronas": 2,
   "Lawrence Berkeley National Laboratory": 1,
-  "University of Pittsburgh": 1,
   "University of Electronic Science and Technology of China": 1,
   "Hochschule Campus Wien": 1,
-  "Shantou University": 1,
   "Universidad San Pablo CEU": 1,
   "Universidad de Zaragoza": 1,
   "Stanford University": 1,
@@ -1899,40 +1967,50 @@
   "Zhejiang Ocean University": 1,
   "Xinjiang University": 1,
   "Chinese Academy of Sciences": 1,
-  "Changchun University of Science and Technology": 1,
   "Queen Mary University of London": 1,
+  "University of California San Diego": 1,
+  "University of Shanghai for Science and Technology": 1,
   "AP Sensing GmbH": 1,
   "Hebei University of Engineering": 1,
+  "Universiti Tenaga Nasional": 1,
   "PLA Information Engineering University": 1,
-  "Xi'an University of Science and Technology": 1,
+  "Information Engineering University": 1,
   "University of Campania \"Luigi Vanvitelli\"": 1,
   "California Institute of Technology": 1,
   "Universidade Tecnológica Federal do Paraná": 1,
   "ETH Zurich": 1,
   "China State Grid Taizhou Power Supply Company": 1,
+  "NTT": 1,
+  "Yantai Vocational College": 1,
+  "Georgia Southern University": 1,
   "Pennsylvania State University": 1,
   "China Yangtze Power Co., Ltd. (China)": 1,
   "Donghua University": 1,
   "Zhejiang University": 1,
   "Shanghai University": 1,
+  "Huazhong University of Science and Technology": 1,
   "Universidade Estadual de Campinas (UNICAMP)": 1,
   "Northeast Electric Power University": 1,
   "Anhui University": 1,
   "Technical University of Denmark": 1,
+  "Monash University": 1,
   "Consejo Superior de Investigaciones Científicas": 1,
   "Multimedia University": 1,
   "Brno University of Technology": 1,
   "Karabük University": 1,
   "Pingdingshan University": 1,
+  "Chongqing University of Posts and Telecommunications": 1,
+  "Anhui Normal University": 1,
   "NingboTech University": 1,
   "Curtin University": 1,
   "Hong Kong University of Science and Technology": 1,
   "University of Catania": 1,
   "North China Electric Power University": 1,
   "University of Patras": 1,
+  "Guangdong Polytechnic Normal University": 1,
   "University of Science and Technology of China": 1,
-  "Universiti Teknologi Petronas": 1,
-  "Soochow University": 1,
+  "Bundesanstalt für Materialforschung und -prüfung (BAM)": 1,
+  "Jilin Agricultural Science and Technology University": 1,
   "Hong Kong Polytechnic University": 1,
   "NEC (Japan)": 1,
   "Universitat Politècnica de València": 1,
@@ -1943,342 +2021,371 @@
   "Ministry of Emergency Management of the People's Republic of China": 1,
   "Texas A&M University": 1,
   "Renmin University of China": 1,
+  "Hebei Port Group": 1,
+  "Jimei University": 1,
   "Southeast University": 1,
   "PLA Army Engineering University": 1,
   "Changchun University": 1,
   "Shanghai University of Engineering Science": 1
  },
  "authors": {
+  "Shi, Yi": 6,
+  "Tang, Ming": 4,
   "He, Zuyuan": 4,
-  "Shi, Yi": 3,
+  "Zhang, Jianwei": 3,
+  "Wang, Maoning": 3,
+  "Zhong, Yuzhong": 3,
+  "Huang, Sheng": 3,
   "Ge, Zhao": 3,
   "Wu, Hao": 3,
-  "Tang, Ming": 3,
-  "Chen, Jiageng": 3
+  "Shao, Liyang": 3,
+  "Chen, Xiaojuan": 3,
+  "Liu, Fei": 3,
+  "Zhou, Xian": 3,
+  "Chen, Jiageng": 3,
+  "Liu, Haitao": 3,
+  "Xu, Yunfan": 3,
+  "Qi, Yuefeng": 3,
+  "Bi, Weihong": 3
  },
- "evidence_n": 103,
+ "evidence_n": 149,
  "influential": {
-  "findings": 5,
-  "pairs": 23,
-  "changed": [],
+  "findings": 6,
+  "pairs": 41,
+  "changed": {
+   "Spectral descriptors": "Keep",
+   "Location and acquisition identity": "Too few studies"
+  },
   "median": {
-   "Band or mode choice": 10.0,
+   "Band or mode choice": 13.4,
    "Feature fusion": 2.7,
-   "Feature selection": -1.0,
-   "Handcrafted vs learned": 9.16,
-   "Model compression": 0.0,
-   "Projection or compression": -0.15,
-   "Representation": 3.52,
-   "Spatial context": 7.6,
+   "Feature selection": -0.84,
+   "Handcrafted vs learned": 10.23,
+   "Model compression": -0.37,
+   "Projection or compression": -0.55,
+   "Representation": 2.38,
+   "Spatial context": 7.0,
    "Transfer to new data": -9.22,
-   "Transformer vs smaller model": -0.33,
+   "Transformer vs smaller model": 0.54,
    "Window length": 0.81
   },
   "n": {
-   "Band or mode choice": 3,
-   "Feature fusion": 9,
-   "Feature selection": 3,
-   "Handcrafted vs learned": 15,
-   "Model compression": 7,
-   "Projection or compression": 13,
-   "Representation": 18,
-   "Spatial context": 9,
+   "Band or mode choice": 13,
+   "Feature fusion": 17,
+   "Feature selection": 4,
+   "Handcrafted vs learned": 19,
+   "Model compression": 15,
+   "Projection or compression": 22,
+   "Representation": 33,
+   "Spatial context": 15,
    "Transfer to new data": 8,
-   "Transformer vs smaller model": 9,
-   "Window length": 3
+   "Transformer vs smaller model": 18,
+   "Window length": 5
   }
  },
  "accuracy": {
-  "n": 75,
+  "n": 101,
   "median": 97.3,
-  "ge95": 51,
-  "ge98": 31
+  "ge95": 72,
+  "ge98": 45
  },
- "code": 9,
+ "code": 10,
  "fields": 63,
- "evidence_studies": 60,
- "pairs_n": 122,
- "pairs_studies": 52,
+ "evidence_studies": 86,
+ "pairs_n": 212,
+ "pairs_studies": 75,
  "pairs": {
   "Band or mode choice": {
-   "n": 4,
-   "points": 3,
-   "studies": 4,
-   "better": 4,
+   "n": 14,
+   "points": 13,
+   "studies": 7,
+   "better": 13,
    "same": 0,
-   "worse": 0,
-   "median": 10.0,
-   "low": 8.38,
+   "worse": 1,
+   "median": 13.4,
+   "low": -1.8,
    "high": 53.25
   },
   "Feature fusion": {
-   "n": 11,
-   "points": 11,
-   "studies": 9,
-   "better": 10,
+   "n": 19,
+   "points": 19,
+   "studies": 15,
+   "better": 16,
    "same": 0,
-   "worse": 1,
+   "worse": 3,
    "median": 2.98,
-   "low": -1.87,
-   "high": 8.1
+   "low": -2.87,
+   "high": 17.0
   },
   "Feature selection": {
-   "n": 5,
-   "points": 5,
-   "studies": 3,
-   "better": 0,
+   "n": 6,
+   "points": 6,
+   "studies": 4,
+   "better": 1,
    "same": 0,
    "worse": 5,
-   "median": -3.2,
+   "median": -2.1,
    "low": -8.39,
-   "high": -0.68
+   "high": 0.44
   },
   "Handcrafted vs learned": {
-   "n": 18,
-   "points": 17,
-   "studies": 15,
-   "better": 13,
+   "n": 22,
+   "points": 21,
+   "studies": 19,
+   "better": 16,
    "same": 0,
-   "worse": 5,
-   "median": 5.7,
+   "worse": 6,
+   "median": 9.16,
    "low": -16.43,
    "high": 56.0
   },
   "Model compression": {
-   "n": 7,
-   "points": 7,
-   "studies": 7,
-   "better": 1,
+   "n": 15,
+   "points": 15,
+   "studies": 12,
+   "better": 4,
    "same": 3,
-   "worse": 3,
-   "median": 0.0,
+   "worse": 8,
+   "median": -0.37,
    "low": -3.4,
    "high": 7.4
   },
   "Projection or compression": {
-   "n": 13,
-   "points": 13,
-   "studies": 5,
-   "better": 5,
+   "n": 22,
+   "points": 22,
+   "studies": 10,
+   "better": 8,
    "same": 1,
-   "worse": 7,
-   "median": -0.15,
-   "low": -7.25,
+   "worse": 13,
+   "median": -0.55,
+   "low": -10.8,
    "high": 10.06
   },
   "Representation": {
-   "n": 18,
-   "points": 18,
-   "studies": 11,
-   "better": 17,
+   "n": 33,
+   "points": 33,
+   "studies": 21,
+   "better": 31,
    "same": 0,
-   "worse": 1,
-   "median": 3.52,
-   "low": -0.05,
-   "high": 18.7
+   "worse": 2,
+   "median": 2.38,
+   "low": -0.5,
+   "high": 27.32
   },
   "Spatial context": {
-   "n": 11,
-   "points": 11,
-   "studies": 9,
-   "better": 10,
+   "n": 17,
+   "points": 17,
+   "studies": 13,
+   "better": 16,
    "same": 0,
    "worse": 1,
-   "median": 7.6,
+   "median": 7.0,
    "low": -29.4,
    "high": 26.02
   },
   "Split protocol": {
-   "n": 11,
-   "points": 11,
-   "studies": 1,
-   "better": 8,
+   "n": 13,
+   "points": 13,
+   "studies": 2,
+   "better": 9,
    "same": 0,
-   "worse": 3,
-   "median": 6.48,
+   "worse": 4,
+   "median": 2.04,
    "low": -6.25,
    "high": 26.27
   },
   "Transfer to new data": {
-   "n": 11,
-   "points": 11,
-   "studies": 7,
-   "better": 0,
+   "n": 23,
+   "points": 23,
+   "studies": 8,
+   "better": 4,
    "same": 0,
-   "worse": 11,
+   "worse": 19,
    "median": -12.25,
    "low": -81.52,
-   "high": -0.7
+   "high": 8.25
   },
   "Transformer vs smaller model": {
-   "n": 10,
-   "points": 10,
-   "studies": 7,
-   "better": 4,
+   "n": 22,
+   "points": 22,
+   "studies": 13,
+   "better": 10,
    "same": 1,
-   "worse": 5,
-   "median": -0.17,
-   "low": -9.0,
-   "high": 9.76
+   "worse": 11,
+   "median": -0.07,
+   "low": -11.64,
+   "high": 14.0
   },
   "Window length": {
-   "n": 3,
-   "points": 3,
-   "studies": 1,
-   "better": 2,
+   "n": 6,
+   "points": 6,
+   "studies": 3,
+   "better": 4,
    "same": 0,
-   "worse": 1,
-   "median": 0.81,
-   "low": -0.08,
-   "high": 4.86
+   "worse": 2,
+   "median": 0.96,
+   "low": -12.0,
+   "high": 14.26
   }
  },
  "by_study": {
   "Band or mode choice": {
-   "studies": 3,
-   "median": 10.0,
-   "better": 3,
+   "studies": 6,
+   "median": 9.48,
+   "better": 6,
    "same": 0,
    "worse": 0,
-   "low": null,
-   "high": null
+   "low": 3.35,
+   "high": 53.25
   },
   "Feature fusion": {
-   "studies": 9,
+   "studies": 15,
    "median": 2.7,
-   "better": 8,
+   "better": 13,
    "same": 0,
-   "worse": 1,
-   "low": 0.38,
-   "high": 5.2
+   "worse": 2,
+   "low": 0.54,
+   "high": 4.87
   },
   "Feature selection": {
-   "studies": 3,
-   "median": -3.2,
-   "better": 0,
+   "studies": 4,
+   "median": -2.02,
+   "better": 1,
    "same": 0,
    "worse": 3,
    "low": null,
    "high": null
   },
   "Handcrafted vs learned": {
-   "studies": 14,
-   "median": 7.43,
-   "better": 11,
+   "studies": 18,
+   "median": 9.83,
+   "better": 14,
    "same": 0,
-   "worse": 3,
-   "low": -0.05,
+   "worse": 4,
+   "low": 1.8,
    "high": 14.32
   },
   "Model compression": {
-   "studies": 7,
-   "median": 0.0,
-   "better": 1,
+   "studies": 12,
+   "median": -0.08,
+   "better": 3,
    "same": 3,
-   "worse": 3,
-   "low": -3.4,
-   "high": 7.4
+   "worse": 6,
+   "low": -0.93,
+   "high": 1.21
   },
   "Projection or compression": {
-   "studies": 5,
-   "median": -0.35,
-   "better": 2,
+   "studies": 10,
+   "median": -0.68,
+   "better": 3,
    "same": 0,
-   "worse": 3,
-   "low": null,
-   "high": null
+   "worse": 7,
+   "low": -3.7,
+   "high": 2.0
   },
   "Representation": {
-   "studies": 11,
-   "median": 4.42,
-   "better": 11,
+   "studies": 21,
+   "median": 2.38,
+   "better": 21,
    "same": 0,
    "worse": 0,
-   "low": 0.58,
-   "high": 11.64
+   "low": 1.26,
+   "high": 5.02
   },
   "Spatial context": {
-   "studies": 9,
+   "studies": 13,
    "median": 7.6,
-   "better": 8,
+   "better": 12,
    "same": 0,
    "worse": 1,
    "low": 1.62,
    "high": 16.6
   },
   "Split protocol": {
-   "studies": 1,
-   "median": 6.48,
-   "better": 1,
+   "studies": 2,
+   "median": 3.27,
+   "better": 2,
    "same": 0,
    "worse": 0,
    "low": null,
    "high": null
   },
   "Transfer to new data": {
-   "studies": 7,
-   "median": -11.0,
+   "studies": 8,
+   "median": -13.91,
    "better": 0,
    "same": 0,
-   "worse": 7,
+   "worse": 8,
    "low": -69.9,
    "high": -4.22
   },
   "Transformer vs smaller model": {
-   "studies": 7,
-   "median": -0.7,
-   "better": 3,
+   "studies": 13,
+   "median": -0.02,
+   "better": 6,
    "same": 0,
-   "worse": 4,
-   "low": -3.0,
-   "high": 9.76
+   "worse": 7,
+   "low": -2.46,
+   "high": 3.02
   },
   "Window length": {
-   "studies": 1,
+   "studies": 3,
    "median": 0.81,
-   "better": 1,
+   "better": 2,
    "same": 0,
-   "worse": 0,
+   "worse": 1,
    "low": null,
    "high": null
   }
  },
  "moved_bar": {
   "60": {
-   "Time-frequency images": "Keep"
+   "Learned compact code": "Keep",
+   "Spectral descriptors": "Keep",
+   "Time-frequency images": "Keep",
+   "Entropy": "Keep"
   },
   "65": {
-   "Time-frequency images": "Keep"
+   "Learned compact code": "Keep",
+   "Spectral descriptors": "Keep",
+   "Time-frequency images": "Keep",
+   "Entropy": "Keep"
   },
   "75": {},
-  "80": {
-   "Spatial and cross-channel context": "Conditional"
-  }
+  "80": {}
  },
- "geo_n": 49,
- "geo_strict": 17,
- "rest_strict": 9,
- "geo_twice": 5,
+ "geo_n": 56,
+ "geo_strict": 20,
+ "rest_strict": 14,
+ "geo_twice": 7,
  "geo": {
   "Buried pipelines and cables": {
-   "n": 24,
-   "strict": 8,
+   "n": 26,
+   "strict": 9,
    "public": 5,
    "handcrafted": 5,
-   "learned": 14,
+   "learned": 16,
    "hybrid": 5
   },
   "Geophysics": {
-   "n": 10,
-   "strict": 5,
-   "public": 6,
+   "n": 12,
+   "strict": 6,
+   "public": 7,
    "handcrafted": 4,
-   "learned": 6,
+   "learned": 8,
    "hybrid": 0
   },
   "Wells and storage": {
+   "n": 7,
+   "strict": 1,
+   "public": 2,
+   "handcrafted": 2,
+   "learned": 5,
+   "hybrid": 0
+  },
+  "Mining and bulk handling": {
    "n": 5,
-   "strict": 0,
+   "strict": 2,
    "public": 1,
    "handcrafted": 2,
    "learned": 3,
@@ -2300,6 +2407,14 @@
    "learned": 0,
    "hybrid": 0
   },
+  "Track bed": {
+   "n": 3,
+   "strict": 0,
+   "public": 0,
+   "handcrafted": 1,
+   "learned": 0,
+   "hybrid": 2
+  },
   "Marine cables": {
    "n": 3,
    "strict": 2,
@@ -2307,30 +2422,484 @@
    "handcrafted": 2,
    "learned": 1,
    "hybrid": 0
-  },
-  "Mining and bulk handling": {
-   "n": 3,
-   "strict": 1,
-   "public": 1,
-   "handcrafted": 2,
-   "learned": 1,
-   "hybrid": 0
-  },
-  "Track bed": {
-   "n": 2,
-   "strict": 0,
-   "public": 0,
-   "handcrafted": 1,
-   "learned": 0,
-   "hybrid": 1
   }
  },
- "cut_n": 14,
- "cut_median": 85,
+ "cut_n": 19,
+ "cut_median": 86,
  "cut_low": 25,
- "cut_high": 99.8,
- "params_reported": 25,
- "latency_reported": 29,
- "bjtu": 12,
- "tomasov": 6
+ "cut_high": 99.9,
+ "params_reported": 32,
+ "sizes": {
+  "networks": 180,
+  "studies": 27,
+  "pairs": [
+   {
+    "key": "jiang2025vibration",
+    "data": "Buried cable",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "1DCNN-BiGRU-AFM, a CNN with GRU",
+    "small_size": 760000.0,
+    "small_score": 99.64,
+    "large": "ViT-VSEC",
+    "large_size": 50660000.0,
+    "large_score": 95.64,
+    "ratio": 66.7,
+    "gain": 4.0,
+    "own": true,
+    "rival": false
+   },
+   {
+    "key": "han2025explainable",
+    "data": "Metro construction",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "RTO, a small Transformer",
+    "small_size": 648000.0,
+    "small_score": 98.43,
+    "large": "DenseNet-121",
+    "large_size": 7976000.0,
+    "large_score": 94.5,
+    "ratio": 12.3,
+    "gain": 3.93,
+    "own": true,
+    "rival": false
+   },
+   {
+    "key": "xie2023label",
+    "data": "Railway perimeter",
+    "metric": "F1",
+    "unit": "parameters",
+    "small": "One-layer autoencoder",
+    "small_size": 1340.0,
+    "small_score": 86.5,
+    "large": "Two-layer autoencoder",
+    "large_size": 47200.0,
+    "large_score": 83.3,
+    "ratio": 35.2,
+    "gain": 3.2,
+    "own": true,
+    "rival": false
+   },
+   {
+    "key": "gao2026nanonet",
+    "data": "Damage prevention, field",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "DAS-NanoNet, a searched CNN",
+    "small_size": 1224.0,
+    "small_score": 98.19,
+    "large": "DAS-MAE, a masked autoencoder",
+    "large_size": 28000000.0,
+    "large_score": 95.0,
+    "ratio": 22875.8,
+    "gain": 3.19,
+    "own": true,
+    "rival": false
+   },
+   {
+    "key": "zeng2026learning",
+    "data": "BJTU, 90 labels",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "CNN-Transformer encoder",
+    "small_size": 750000.0,
+    "small_score": 96.6,
+    "large": "NextViT-S",
+    "large_size": 31770000.0,
+    "large_score": 94.55,
+    "ratio": 42.4,
+    "gain": 2.05,
+    "own": true,
+    "rival": false
+   },
+   {
+    "key": "zhang2026mtfnet",
+    "data": "Two installations",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "MTFNet",
+    "small_size": 120000.0,
+    "small_score": 99.55,
+    "large": "Network of an earlier study",
+    "large_size": 1700000.0,
+    "large_score": 98.78,
+    "ratio": 14.2,
+    "gain": 0.77,
+    "own": true,
+    "rival": false
+   },
+   {
+    "key": "jiang2025vibration",
+    "data": "Manhole",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "1DCNN-BiGRU-AFM, a CNN with GRU",
+    "small_size": 760000.0,
+    "small_score": 99.93,
+    "large": "ViT-VSEC",
+    "large_size": 50660000.0,
+    "large_score": 99.6,
+    "ratio": 66.7,
+    "gain": 0.33,
+    "own": true,
+    "rival": false
+   },
+   {
+    "key": "lin2026lightweight",
+    "data": "Two mixed sources",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "TIGER with uniform bands",
+    "small_size": 822000.0,
+    "small_score": 97.17,
+    "large": "TF-GridNet",
+    "large_size": 8196000.0,
+    "large_score": 96.95,
+    "ratio": 10.0,
+    "gain": 0.22,
+    "own": true,
+    "rival": false
+   },
+   {
+    "key": "jiang2026application",
+    "data": "Train signals",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "RepVGG-NAM",
+    "small_size": 13300000.0,
+    "small_score": 97.45,
+    "large": "VGG16",
+    "large_size": 138350000.0,
+    "large_score": 97.25,
+    "ratio": 10.4,
+    "gain": 0.2,
+    "own": true,
+    "rival": false
+   },
+   {
+    "key": "xia2026otdr",
+    "data": "Conveyor idlers",
+    "metric": "F1",
+    "unit": "parameters",
+    "small": "2-D CNN",
+    "small_size": 420739.0,
+    "small_score": 99.06,
+    "large": "MobileNetV2",
+    "large_size": 7266450.0,
+    "large_score": 98.89,
+    "ratio": 17.3,
+    "gain": 0.17,
+    "own": true,
+    "rival": false
+   },
+   {
+    "key": "ma2023yolox",
+    "data": "Broken wires",
+    "metric": "F1",
+    "unit": "parameters",
+    "small": "Pruned YOLOXs",
+    "small_size": 133629.0,
+    "small_score": 100.0,
+    "large": "YOLOXs",
+    "large_size": 8619648.0,
+    "large_score": 100.0,
+    "ratio": 64.5,
+    "gain": 0.0,
+    "own": true,
+    "rival": false
+   },
+   {
+    "key": "gao2026nanonet",
+    "data": "BJTU, released split",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "DAS-NanoNet, a searched CNN",
+    "small_size": 1391.0,
+    "small_score": 99.68,
+    "large": "DAS-MAE, a masked autoencoder",
+    "large_size": 28000000.0,
+    "large_score": 99.68,
+    "ratio": 20129.4,
+    "gain": 0.0,
+    "own": true,
+    "rival": false
+   },
+   {
+    "key": "luo2025real",
+    "data": "BJTU, random split",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "Four-layer CNN, distilled",
+    "small_size": 30771.0,
+    "small_score": 97.92,
+    "large": "ResNet-34",
+    "large_size": 8164803.0,
+    "large_score": 98.31,
+    "ratio": 265.3,
+    "gain": -0.39,
+    "own": true,
+    "rival": false
+   },
+   {
+    "key": "lin2026lightweight",
+    "data": "Three mixed sources",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "TIGER with uniform bands",
+    "small_size": 779000.0,
+    "small_score": 94.74,
+    "large": "TF-GridNet",
+    "large_size": 8197000.0,
+    "large_score": 95.61,
+    "ratio": 10.5,
+    "gain": -0.87,
+    "own": true,
+    "rival": false
+   },
+   {
+    "key": "zhang2026lightweight",
+    "data": "Digging distance",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "LP-ViT, a light Transformer",
+    "small_size": 2880000.0,
+    "small_score": 88.65,
+    "large": "ViT",
+    "large_size": 85650000.0,
+    "large_score": 89.83,
+    "ratio": 29.7,
+    "gain": -1.18,
+    "own": true,
+    "rival": false
+   },
+   {
+    "key": "luo2025real",
+    "data": "Second data set",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "Four-layer CNN, distilled",
+    "small_size": 30771.0,
+    "small_score": 95.39,
+    "large": "ResNet-34",
+    "large_size": 8164803.0,
+    "large_score": 97.67,
+    "ratio": 265.3,
+    "gain": -2.28,
+    "own": true,
+    "rival": false
+   },
+   {
+    "key": "benbrahim2026noise",
+    "data": "BJTU, released split",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "CNN baseline",
+    "small_size": 73000.0,
+    "small_score": 99.38,
+    "large": "CNN-KAN",
+    "large_size": 3360000.0,
+    "large_score": 99.87,
+    "ratio": 46.0,
+    "gain": -0.49,
+    "own": false,
+    "rival": true
+   },
+   {
+    "key": "yang2023phase",
+    "data": "Laboratory events",
+    "metric": "Accuracy",
+    "unit": "MB",
+    "small": "CLSTM6, a CNN with LSTM",
+    "small_size": 1.55,
+    "small_score": 96.71,
+    "large": "CLSTM3, a CNN with LSTM",
+    "large_size": 22.3,
+    "large_score": 99.33,
+    "ratio": 14.4,
+    "gain": -2.62,
+    "own": false,
+    "rival": true
+   },
+   {
+    "key": "zhuo2026robust",
+    "data": "Vehicle tracks, segmentation",
+    "metric": "mIoU",
+    "unit": "parameters",
+    "small": "SegNet",
+    "small_size": 1770000.0,
+    "small_score": 54.08,
+    "large": "Dual-branch wavelet network",
+    "large_size": 20490000.0,
+    "large_score": 60.17,
+    "ratio": 11.6,
+    "gain": -6.09,
+    "own": false,
+    "rival": true
+   },
+   {
+    "key": "zhang2026lightweight",
+    "data": "Digging distance, edge benchmark",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "DVS-CNN-4, a small CNN",
+    "small_size": 24900.0,
+    "small_score": 77.25,
+    "large": "Distilled student",
+    "large_size": 925100.0,
+    "large_score": 89.06,
+    "ratio": 37.2,
+    "gain": -11.81,
+    "own": false,
+    "rival": true
+   },
+   {
+    "key": "khan2026event",
+    "data": "BJTU, session split",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "GCN, a graph network",
+    "small_size": 48000.0,
+    "small_score": 97.95,
+    "large": "DAStatFormer, a Transformer",
+    "large_size": 16000000.0,
+    "large_score": 97.67,
+    "ratio": 333.3,
+    "gain": 0.28,
+    "own": false,
+    "rival": false
+   },
+   {
+    "key": "khan2026event",
+    "data": "Tomasov, blocked split",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "S2-DyGNN, a graph network",
+    "small_size": 56000.0,
+    "small_score": 77.59,
+    "large": "DAStatFormer, a Transformer",
+    "large_size": 16100000.0,
+    "large_score": 78.83,
+    "ratio": 287.5,
+    "gain": -1.24,
+    "own": false,
+    "rival": false
+   },
+   {
+    "key": "colares2025fiber",
+    "data": "Vehicle counting",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "MobileNetV2",
+    "small_size": 2388614.0,
+    "small_score": 85.0,
+    "large": "ViT",
+    "large_size": 86488454.0,
+    "large_score": 87.0,
+    "ratio": 36.2,
+    "gain": -2.0,
+    "own": false,
+    "rival": false
+   },
+   {
+    "key": "rahaman2026deep",
+    "data": "Microseismic windows",
+    "metric": "F1",
+    "unit": "parameters",
+    "small": "DAS-GNN, a graph network",
+    "small_size": 94300.0,
+    "small_score": 95.47,
+    "large": "SE-ResNet",
+    "large_size": 3584600.0,
+    "large_score": 98.5,
+    "ratio": 38.0,
+    "gain": -3.03,
+    "own": false,
+    "rival": false
+   },
+   {
+    "key": "liu2026calstack",
+    "data": "Tomasov, grouped folds",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "DeepResMLP, a residual network",
+    "small_size": 490000.0,
+    "small_score": 89.46,
+    "large": "Transformer",
+    "large_size": 3250000.0,
+    "large_score": 94.91,
+    "ratio": 6.6,
+    "gain": -5.45,
+    "own": false,
+    "rival": false
+   },
+   {
+    "key": "colares2025fiber",
+    "data": "Vehicle speed, validation set",
+    "metric": "Accuracy",
+    "unit": "parameters",
+    "small": "MobileNetV2",
+    "small_size": 2405186.0,
+    "small_score": 36.0,
+    "large": "ViT",
+    "large_size": 86498882.0,
+    "large_score": 50.0,
+    "ratio": 36.0,
+    "gain": -14.0,
+    "own": false,
+    "rival": false
+   }
+  ],
+  "all": {
+   "n": 26,
+   "studies": 19,
+   "better": 11,
+   "same": 2,
+   "worse": 13,
+   "median": -0.2,
+   "low": -14.0,
+   "high": 4.0,
+   "held": 13,
+   "worst": 14.0
+  },
+  "own": {
+   "n": 16,
+   "studies": 12,
+   "better": 10,
+   "same": 2,
+   "worse": 4,
+   "median": 0.21,
+   "low": -2.28,
+   "high": 4.0,
+   "held": 12,
+   "worst": 2.28
+  },
+  "other": {
+   "n": 10,
+   "studies": 8,
+   "better": 1,
+   "same": 0,
+   "worse": 9,
+   "median": -2.83,
+   "low": -14.0,
+   "high": 0.28,
+   "held": 1,
+   "worst": 14.0
+  },
+  "neither": {
+   "n": 6,
+   "studies": 4,
+   "better": 1,
+   "same": 0,
+   "worse": 5,
+   "median": -2.51,
+   "low": -14.0,
+   "high": 0.28,
+   "held": 1,
+   "worst": 14.0
+  }
+ },
+ "latency_reported": 41,
+ "bjtu": 18,
+ "tomasov": 7
 }

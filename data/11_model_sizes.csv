@@ -1,0 +1,181 @@
+﻿Study ID,Citation Key,Data Set,Network,Role,Size,Size Unit,Score,Metric,Location in Paper
+S18,shi2022multi,Eight events,"AlexNet, waveform",Compared,57040000,parameters,81.73,Accuracy (%),Table 3
+S18,shi2022multi,Eight events,"AlexNet, spectrum",Compared,57040000,parameters,84.37,Accuracy (%),Table 3
+S18,shi2022multi,Eight events,"AlexNet, MFCC",Compared,57040000,parameters,94.41,Accuracy (%),Table 3
+S18,shi2022multi,Eight events,"AlexNet, three images as colors",Compared,57040000,parameters,91.98,Accuracy (%),Table 3
+S18,shi2022multi,Eight events,"Fused input, all channels",Compared,132530000,parameters,97.93,Accuracy (%),Table 3
+S18,shi2022multi,Eight events,"Fused input, one third of the channels",Proposed,56670000,parameters,97.56,Accuracy (%),Table 3
+S31,he2023defect,Track defects,"ResNet, first kernel 129",Compared,2860000,parameters,91.57,Accuracy (%),Table of kernel sizes
+S31,he2023defect,Track defects,"ResNet, first kernel 65",Proposed,2330000,parameters,94.82,Accuracy (%),Table of kernel sizes
+S31,he2023defect,Track defects,"ResNet, first kernel 33",Compared,2060000,parameters,94.14,Accuracy (%),Table of kernel sizes
+S31,he2023defect,Track defects,"ResNet, first kernel 17",Compared,1930000,parameters,92.49,Accuracy (%),Table of kernel sizes
+S31,he2023defect,Track defects,"ResNet, first kernel 11",Compared,1880000,parameters,90.68,Accuracy (%),Table of kernel sizes
+S36,ma2023yolox,Broken wires,YOLOXs,Compared,8619648,parameters,100,F1 (%),Table 2
+S36,ma2023yolox,Broken wires,Pruned YOLOXs,Proposed,133629,parameters,100,F1 (%),Table 2
+S40,xie2023label,Railway perimeter,One-layer autoencoder,Proposed,1340,parameters,86.5,F1 (%),Table 2
+S40,xie2023label,Railway perimeter,Two-layer autoencoder,Compared,47200,parameters,83.3,F1 (%),Table 2
+S40,xie2023label,Railway perimeter,Three-layer autoencoder,Compared,314720,parameters,79.1,F1 (%),Table 2
+S41,yang2023phase,Laboratory events,CLSTM1,Compared,21.6,MB,99.18,Accuracy (%),Table 3
+S41,yang2023phase,Laboratory events,CLSTM2,Compared,21.3,MB,98.46,Accuracy (%),Table 3
+S41,yang2023phase,Laboratory events,"CLSTM3, a CNN with LSTM",Proposed,22.3,MB,99.33,Accuracy (%),Table 3
+S41,yang2023phase,Laboratory events,CLSTM4,Compared,21.9,MB,99.18,Accuracy (%),Table 3
+S41,yang2023phase,Laboratory events,CLSTM5,Compared,21.3,MB,97.51,Accuracy (%),Table 3
+S41,yang2023phase,Laboratory events,"CLSTM6, a CNN with LSTM",Compared,1.55,MB,96.71,Accuracy (%),Table 3
+S41,yang2023phase,Laboratory events,CLSTM7,Compared,4.93,MB,96.99,Accuracy (%),Table 3
+S41,yang2023phase,Laboratory events,CLSTM8,Compared,21.9,MB,98.42,Accuracy (%),Table 3
+S41,yang2023phase,Laboratory events,CLSTM9,Compared,21.3,MB,97.28,Accuracy (%),Table 3
+S64,colares2025fiber,Vehicle counting,MobileNetV2,Compared,2388614,parameters,85,Accuracy (%),Table 1 and results
+S64,colares2025fiber,Vehicle counting,ViT,Compared,86488454,parameters,87,Accuracy (%),Table 1 and results
+S64,colares2025fiber,"Vehicle speed, validation set",MobileNetV2,Compared,2405186,parameters,36,Accuracy (%),Table 1 and results
+S64,colares2025fiber,"Vehicle speed, validation set",ViT,Compared,86498882,parameters,50,Accuracy (%),Table 1 and results
+S68,han2025explainable,Metro construction,GRU-XS,Compared,97000,parameters,92.4,Accuracy (%),Table I; all scores but that of RTO read off Fig. 7
+S68,han2025explainable,Metro construction,LSTM-XS,Compared,109000,parameters,85.7,Accuracy (%),Table I; all scores but that of RTO read off Fig. 7
+S68,han2025explainable,Metro construction,SwinV2-S,Compared,107000,parameters,92,Accuracy (%),Table I; all scores but that of RTO read off Fig. 7
+S68,han2025explainable,Metro construction,ResNet-18,Compared,3847000,parameters,94.5,Accuracy (%),Table I; all scores but that of RTO read off Fig. 7
+S68,han2025explainable,Metro construction,DenseNet-121,Compared,7976000,parameters,94.5,Accuracy (%),Table I; all scores but that of RTO read off Fig. 7
+S68,han2025explainable,Metro construction,Transformer,Compared,1032000,parameters,91.5,Accuracy (%),Table I; all scores but that of RTO read off Fig. 7
+S68,han2025explainable,Metro construction,"RTO, a small Transformer",Proposed,648000,parameters,98.43,Accuracy (%),Table I; all scores but that of RTO read off Fig. 7
+S70,jeong2025spatiotemporal,Anomalies,"GraphDiffusion, hidden size 100",Compared,9950000,parameters,89.3,AUC of F1 over K (%),Table 6
+S70,jeong2025spatiotemporal,Anomalies,"GraphDiffusion, hidden size 150",Proposed,9980000,parameters,98.2,AUC of F1 over K (%),Table 6
+S70,jeong2025spatiotemporal,Anomalies,"GraphDiffusion, hidden size 300",Compared,10070000,parameters,98.9,AUC of F1 over K (%),Table 6
+S70,jeong2025spatiotemporal,Anomalies,"GraphDiffusion, hidden size 600",Compared,10250000,parameters,97.3,AUC of F1 over K (%),Table 6
+S71,jiang2025vibration,Buried cable,"1DCNN-BiGRU-AFM, a CNN with GRU",Proposed,760000,parameters,99.64,Accuracy (%),Table 9
+S71,jiang2025vibration,Buried cable,DenseNet-121 + TAM,Compared,4780000,parameters,93.45,Accuracy (%),Table 9
+S71,jiang2025vibration,Buried cable,LSTM + DWT + STFT + CNN,Compared,460000,parameters,91.95,Accuracy (%),Table 9
+S71,jiang2025vibration,Buried cable,FL-SwinT-L,Compared,27520000,parameters,94.47,Accuracy (%),Table 9
+S71,jiang2025vibration,Buried cable,ViT-VSEC,Compared,50660000,parameters,95.64,Accuracy (%),Table 9
+S71,jiang2025vibration,Manhole,"1DCNN-BiGRU-AFM, a CNN with GRU",Proposed,760000,parameters,99.93,Accuracy (%),Table 10
+S71,jiang2025vibration,Manhole,DenseNet-121 + TAM,Compared,4780000,parameters,99.27,Accuracy (%),Table 10
+S71,jiang2025vibration,Manhole,LSTM + DWT + STFT + CNN,Compared,460000,parameters,94.42,Accuracy (%),Table 10
+S71,jiang2025vibration,Manhole,FL-SwinT-L,Compared,27520000,parameters,97.01,Accuracy (%),Table 10
+S71,jiang2025vibration,Manhole,ViT-VSEC,Compared,50660000,parameters,99.6,Accuracy (%),Table 10
+S74,li2025event,Six events,CNN,Compared,450000,parameters,85.56,F1 (%),Comparison table
+S74,li2025event,Six events,TCN,Compared,600000,parameters,88.28,F1 (%),Comparison table
+S74,li2025event,Six events,LSTM with attention,Compared,1400000,parameters,90.46,F1 (%),Comparison table
+S74,li2025event,Six events,CNN-BiLSTM,Compared,1800000,parameters,92.15,F1 (%),Comparison table
+S74,li2025event,Six events,CBA,Proposed,2100000,parameters,95.06,F1 (%),Comparison table
+S79,luo2025real,Second data set,ResNet-18,Compared,2777283,parameters,95.47,Accuracy (%),Tables III and IV
+S79,luo2025real,Second data set,ResNet-34,Compared,8164803,parameters,97.67,Accuracy (%),Tables III and IV
+S79,luo2025real,Second data set,ResNet-101,Compared,27532227,parameters,85.87,Accuracy (%),Tables III and IV
+S79,luo2025real,Second data set,ResNet-152,Compared,43175875,parameters,83.04,Accuracy (%),Tables III and IV
+S79,luo2025real,Second data set,Four-layer CNN,Compared,30771,parameters,83.41,Accuracy (%),Tables III and IV
+S79,luo2025real,Second data set,"Four-layer CNN, distilled",Proposed,30771,parameters,95.39,Accuracy (%),Tables III and IV
+S79,luo2025real,"BJTU, random split",ResNet-34,Compared,8164803,parameters,98.31,Accuracy (%),Table VII and text
+S79,luo2025real,"BJTU, random split",Four-layer CNN,Compared,30771,parameters,93.48,Accuracy (%),Table VII and text
+S79,luo2025real,"BJTU, random split","Four-layer CNN, distilled",Proposed,30771,parameters,97.92,Accuracy (%),Table VII and text
+S82,qin2025identification,Pipeline,1-D CNN,Proposed,1400000,parameters,94.6,Accuracy (%),Table 7
+S82,qin2025identification,Pipeline,TCN,Compared,1600000,parameters,94.5,Accuracy (%),Table 7
+S82,qin2025identification,Pipeline,Bi-LSTM,Compared,2800000,parameters,93.8,Accuracy (%),Table 7
+S82,qin2025identification,Pipeline,GRU,Compared,2500000,parameters,93.6,Accuracy (%),Table 7
+S82,qin2025identification,Pipeline,Transformer (lite),Compared,3200000,parameters,93.9,Accuracy (%),Table 7
+S82,qin2025identification,Pipeline,CNN-BiLSTM,Compared,2100000,parameters,94.1,Accuracy (%),Table 7
+S94,benbrahim2026noise,"BJTU, released split",CNN baseline,Compared,73000,parameters,99.38,Accuracy (%),Table 3
+S94,benbrahim2026noise,"BJTU, released split",Pure KAN,Compared,180000,parameters,98.38,Accuracy (%),Table 3
+S94,benbrahim2026noise,"BJTU, released split",LSTM,Compared,512000,parameters,94.23,Accuracy (%),Table 3
+S94,benbrahim2026noise,"BJTU, released split",CNN-LSTM,Compared,585000,parameters,97.56,Accuracy (%),Table 3
+S94,benbrahim2026noise,"BJTU, released split",Φ-GLMAE,Compared,1020000,parameters,99.74,Accuracy (%),Table 3
+S94,benbrahim2026noise,"BJTU, released split",CNN-KAN,Proposed,3360000,parameters,99.87,Accuracy (%),Table 3
+S94,benbrahim2026noise,"BJTU, released split",ResNet-18,Compared,11180000,parameters,98.12,Accuracy (%),Table 3
+S94,benbrahim2026noise,"BJTU, released split",SE-ResNet,Compared,11210000,parameters,98.47,Accuracy (%),Table 3
+S100,gao2026nanonet,"BJTU, released split","DAS-NanoNet, a searched CNN",Proposed,1391,parameters,99.68,Accuracy (%),Fig. 2
+S100,gao2026nanonet,"BJTU, released split","DAS-MAE, a masked autoencoder",Compared,28000000,parameters,99.68,Accuracy (%),Fig. 2
+S100,gao2026nanonet,"Damage prevention, field","DAS-NanoNet, a searched CNN",Proposed,1224,parameters,98.19,Accuracy (%),Fig. 2
+S100,gao2026nanonet,"Damage prevention, field","DAS-MAE, a masked autoencoder",Compared,28000000,parameters,95,Accuracy (%),Fig. 2
+S102,huang2026direction,"Freighters, submarine cable",ResNet-18 backbone,Compared,19870000,parameters,94.56,mAP50 (%),Table 2
+S102,huang2026direction,"Freighters, submarine cable",CFBlock,Compared,16270000,parameters,88.94,mAP50 (%),Table 2
+S102,huang2026direction,"Freighters, submarine cable",RMBC,Compared,15410000,parameters,92.77,mAP50 (%),Table 2
+S102,huang2026direction,"Freighters, submarine cable",EVA,Compared,14500000,parameters,92.99,mAP50 (%),Table 2
+S102,huang2026direction,"Freighters, submarine cable",CNCM,Compared,19710000,parameters,93.48,mAP50 (%),Table 2
+S102,huang2026direction,"Freighters, submarine cable",CSSC,Compared,19490000,parameters,93.04,mAP50 (%),Table 2
+S102,huang2026direction,"Freighters, submarine cable",LWGABlock,Compared,13320000,parameters,91.84,mAP50 (%),Table 2
+S102,huang2026direction,"Freighters, submarine cable",GCConv,Compared,15410000,parameters,78.03,mAP50 (%),Table 2
+S102,huang2026direction,"Freighters, submarine cable",Converse2D,Compared,12400000,parameters,91.41,mAP50 (%),Table 2
+S102,huang2026direction,"Freighters, submarine cable",LGLB,Compared,15030000,parameters,93.75,mAP50 (%),Table 2
+S102,huang2026direction,"Freighters, submarine cable",ConvAttn,Compared,16380000,parameters,54.97,mAP50 (%),Table 2
+S102,huang2026direction,"Freighters, submarine cable",ESCBlock,Compared,18010000,parameters,92.33,mAP50 (%),Table 2
+S102,huang2026direction,"Freighters, submarine cable",VSSDBlock,Compared,14970000,parameters,93.71,mAP50 (%),Table 2
+S102,huang2026direction,"Freighters, submarine cable",STADBlock,Proposed,14420000,parameters,95.77,mAP50 (%),Table 2
+S105,jiang2026application,Train signals,VGG16,Compared,138350000,parameters,97.25,Accuracy (%),Tables 2 and 4
+S105,jiang2026application,Train signals,ResNet-18,Compared,11680000,parameters,97.15,Accuracy (%),Tables 2 and 4
+S105,jiang2026application,Train signals,RepVGG,Compared,8310000,parameters,97.25,Accuracy (%),Tables 2 and 4
+S105,jiang2026application,Train signals,RepVGG-NAM,Proposed,13300000,parameters,97.45,Accuracy (%),Tables 2 and 4
+S107,khan2026event,"Tomasov, blocked split","DAStatFormer, a Transformer",Compared,16100000,parameters,78.83,Accuracy (%),Tables 13 and 15
+S107,khan2026event,"Tomasov, blocked split","S2-DyGNN, a graph network",Compared,56000,parameters,77.59,Accuracy (%),Tables 13 and 15
+S107,khan2026event,"Tomasov, blocked split",GAT,Compared,52000,parameters,77.33,Accuracy (%),Tables 13 and 15
+S107,khan2026event,"Tomasov, blocked split",GCN,Compared,48000,parameters,69.61,Accuracy (%),Tables 13 and 15
+S107,khan2026event,"Tomasov, blocked split",CNN (dense 1024),Compared,33200000,parameters,68.74,Accuracy (%),Tables 13 and 15
+S107,khan2026event,"Tomasov, blocked split",CNN (dense 256),Compared,8400000,parameters,67.28,Accuracy (%),Tables 13 and 15
+S107,khan2026event,"Tomasov, blocked split",DASViT1D,Compared,1700000,parameters,57.15,Accuracy (%),Tables 13 and 15
+S107,khan2026event,"BJTU, session split","GCN, a graph network",Compared,48000,parameters,97.95,Accuracy (%),Tables 13 and 15
+S107,khan2026event,"BJTU, session split","DAStatFormer, a Transformer",Compared,16000000,parameters,97.67,Accuracy (%),Tables 13 and 15
+S107,khan2026event,"BJTU, session split",GAT,Compared,52000,parameters,96.28,Accuracy (%),Tables 13 and 15
+S107,khan2026event,"BJTU, session split",CNN,Compared,7421,parameters,91.13,Accuracy (%),Tables 13 and 15
+S107,khan2026event,"BJTU, session split",S2-DyGNN,Compared,56000,parameters,84.14,Accuracy (%),Tables 13 and 15
+S107,khan2026event,"BJTU, session split",DASViT1D,Compared,1700000,parameters,83.58,Accuracy (%),Tables 13 and 15
+S108,lin2026lightweight,Two mixed sources,TIGER with uniform bands,Proposed,822000,parameters,97.17,Accuracy (%),Table 1
+S108,lin2026lightweight,Two mixed sources,TIGER with its original bands,Compared,822000,parameters,94.88,Accuracy (%),Table 1
+S108,lin2026lightweight,Two mixed sources,ConvTasNet Base,Compared,5051000,parameters,94.12,Accuracy (%),Table 1
+S108,lin2026lightweight,Two mixed sources,ConvTasNet Tiny,Compared,942000,parameters,90.94,Accuracy (%),Table 1
+S108,lin2026lightweight,Two mixed sources,DPRNN,Compared,2610000,parameters,93.44,Accuracy (%),Table 1
+S108,lin2026lightweight,Two mixed sources,SuDoRM-RF,Compared,2584000,parameters,94.83,Accuracy (%),Table 1
+S108,lin2026lightweight,Two mixed sources,TF-GridNet,Compared,8196000,parameters,96.95,Accuracy (%),Table 1
+S108,lin2026lightweight,Three mixed sources,TIGER with uniform bands,Proposed,779000,parameters,94.74,Accuracy (%),Table 1
+S108,lin2026lightweight,Three mixed sources,TIGER with its original bands,Compared,779000,parameters,92.95,Accuracy (%),Table 1
+S108,lin2026lightweight,Three mixed sources,ConvTasNet Base,Compared,5117000,parameters,92.65,Accuracy (%),Table 1
+S108,lin2026lightweight,Three mixed sources,ConvTasNet Tiny,Compared,975000,parameters,88.2,Accuracy (%),Table 1
+S108,lin2026lightweight,Three mixed sources,DPRNN,Compared,2614000,parameters,91.44,Accuracy (%),Table 1
+S108,lin2026lightweight,Three mixed sources,SuDoRM-RF,Compared,2585000,parameters,90.28,Accuracy (%),Table 1
+S108,lin2026lightweight,Three mixed sources,TF-GridNet,Compared,8197000,parameters,95.61,Accuracy (%),Table 1
+S110,liu2026calstack,"Tomasov, grouped folds",Transformer,Compared,3250000,parameters,94.91,Accuracy (%),Table 16
+S110,liu2026calstack,"Tomasov, grouped folds",LiteTransformer-M,Compared,2050000,parameters,94.46,Accuracy (%),Table 16
+S110,liu2026calstack,"Tomasov, grouped folds","DeepResMLP, a residual network",Compared,490000,parameters,89.46,Accuracy (%),Table 16
+S116,rahaman2026deep,Microseismic windows,SE-ResNet,Compared,3584600,parameters,98.5,F1 (%),Tables 4 and 9
+S116,rahaman2026deep,Microseismic windows,ResNet,Compared,3561800,parameters,98.17,F1 (%),Tables 4 and 9
+S116,rahaman2026deep,Microseismic windows,Conformer,Compared,9875100,parameters,97.52,F1 (%),Tables 4 and 9
+S116,rahaman2026deep,Microseismic windows,MBHCT,Compared,2087000,parameters,96.72,F1 (%),Tables 4 and 9
+S116,rahaman2026deep,Microseismic windows,Mamba-DAS,Compared,858600,parameters,95.76,F1 (%),Tables 4 and 9
+S116,rahaman2026deep,Microseismic windows,CNN-GRU,Compared,2108500,parameters,95.52,F1 (%),Tables 4 and 9
+S116,rahaman2026deep,Microseismic windows,"DAS-GNN, a graph network",Compared,94300,parameters,95.47,F1 (%),Tables 4 and 9
+S116,rahaman2026deep,Microseismic windows,ConvNeXt,Compared,1902700,parameters,95.26,F1 (%),Tables 4 and 9
+S116,rahaman2026deep,Microseismic windows,CNN-BiLSTM,Compared,2355100,parameters,95.08,F1 (%),Tables 4 and 9
+S116,rahaman2026deep,Microseismic windows,S4-SSM,Compared,296100,parameters,94.87,F1 (%),Tables 4 and 9
+S116,rahaman2026deep,Microseismic windows,ViT,Compared,18525100,parameters,94.22,F1 (%),Tables 4 and 9
+S116,rahaman2026deep,Microseismic windows,GRU,Compared,2076000,parameters,92.81,F1 (%),Tables 4 and 9
+S117,ribeiro2026generalizable,Tomasov,CNN,Compared,1200000,parameters,87.39,Accuracy (%),Tables I and II
+S117,ribeiro2026generalizable,Tomasov,MLP,Compared,800000,parameters,87.48,Accuracy (%),Tables I and II
+S117,ribeiro2026generalizable,Tomasov,Siamese network,Proposed,1500000,parameters,75.9,Accuracy (%),Tables I and II
+S119,shi2026gait,Gait,MAE,Compared,111750000,parameters,96.86,Accuracy (%),Table 6 and results
+S119,shi2026gait,Gait,HOG-MAE,Proposed,97250000,parameters,96.86,Accuracy (%),Table 6 and results
+S125,xia2026otdr,Conveyor idlers,Multi-branch CNN,Compared,1711410,parameters,99.55,F1 (%),Table 3
+S125,xia2026otdr,Conveyor idlers,2-D CNN,Proposed,420739,parameters,99.06,F1 (%),Table 3
+S125,xia2026otdr,Conveyor idlers,MobileNetV2,Compared,7266450,parameters,98.89,F1 (%),Table 3
+S125,xia2026otdr,Conveyor idlers,1-D CNN,Compared,290610,parameters,95.8,F1 (%),Table 3
+S125,xia2026otdr,Conveyor idlers,LSTM,Compared,448146,parameters,94.76,F1 (%),Table 3
+S125,xia2026otdr,Conveyor idlers,GRU,Compared,353874,parameters,93.82,F1 (%),Table 3
+S127,zeng2026learning,"BJTU, 90 labels",CNN-Transformer encoder,Proposed,750000,parameters,96.6,Accuracy (%),Tables 2 and 3
+S127,zeng2026learning,"BJTU, 90 labels",ResNet-18,Compared,11700000,parameters,91.05,Accuracy (%),Tables 2 and 3
+S127,zeng2026learning,"BJTU, 90 labels",ViT-B/16,Compared,86570000,parameters,79.41,Accuracy (%),Tables 2 and 3
+S127,zeng2026learning,"BJTU, 90 labels",MobileViT-S,Compared,5580000,parameters,93.42,Accuracy (%),Tables 2 and 3
+S127,zeng2026learning,"BJTU, 90 labels",MobileNetV4,Compared,2250000,parameters,90.24,Accuracy (%),Tables 2 and 3
+S127,zeng2026learning,"BJTU, 90 labels",NextViT-S,Compared,31770000,parameters,94.55,Accuracy (%),Tables 2 and 3
+S127,zeng2026learning,"BJTU, 90 labels",Inception-v4,Compared,42690000,parameters,91.99,Accuracy (%),Tables 2 and 3
+S128,zhang2026lightweight,Digging distance,ViT,Compared,85650000,parameters,89.83,Accuracy (%),Tables 4 and 5
+S128,zhang2026lightweight,Digging distance,"LP-ViT, a light Transformer",Proposed,2880000,parameters,88.65,Accuracy (%),Tables 4 and 5
+S128,zhang2026lightweight,Digging distance,"Student, distilled",Proposed,370000,parameters,87.96,Accuracy (%),Tables 4 and 5
+S128,zhang2026lightweight,Digging distance,"Student, not distilled",Compared,370000,parameters,81.58,Accuracy (%),Tables 4 and 5
+S128,zhang2026lightweight,"Digging distance, edge benchmark",Distilled student,Proposed,925100,parameters,89.06,Accuracy (%),Table 6 and text
+S128,zhang2026lightweight,"Digging distance, edge benchmark","DVS-CNN-4, a small CNN",Compared,24900,parameters,77.25,Accuracy (%),Table 6 and text
+S128,zhang2026lightweight,"Digging distance, edge benchmark",DWConv-3,Compared,1500,parameters,68.96,Accuracy (%),Table 6 and text
+S129,zhang2026mtfnet,Two installations,MTFNet,Proposed,120000,parameters,99.55,Accuracy (%),Comparison table
+S129,zhang2026mtfnet,Two installations,1-D CNN,Compared,1020000,parameters,91.46,Accuracy (%),Comparison table
+S129,zhang2026mtfnet,Two installations,TCN,Compared,480000,parameters,93.92,Accuracy (%),Comparison table
+S129,zhang2026mtfnet,Two installations,Multi-scale 1-D CNN,Compared,1970000,parameters,95.36,Accuracy (%),Comparison table
+S129,zhang2026mtfnet,Two installations,CNN-BiLSTM,Compared,1190000,parameters,95.98,Accuracy (%),Comparison table
+S129,zhang2026mtfnet,Two installations,Network of an earlier study,Compared,1700000,parameters,98.78,Accuracy (%),Comparison table
+S134,zhuo2026robust,"Vehicle tracks, segmentation",U-Net,Compared,7760000,parameters,41.79,mIoU (%),Tables 2 and 3
+S134,zhuo2026robust,"Vehicle tracks, segmentation",U-Net++,Compared,9160000,parameters,55.04,mIoU (%),Tables 2 and 3
+S134,zhuo2026robust,"Vehicle tracks, segmentation",SegNet,Compared,1770000,parameters,54.08,mIoU (%),Tables 2 and 3
+S134,zhuo2026robust,"Vehicle tracks, segmentation",DeepLabv3+,Compared,26710000,parameters,59.13,mIoU (%),Tables 2 and 3
+S134,zhuo2026robust,"Vehicle tracks, segmentation",TransUNetLite,Compared,5495000,parameters,46.11,mIoU (%),Tables 2 and 3
+S134,zhuo2026robust,"Vehicle tracks, segmentation",SegFormer-B0,Compared,1787000,parameters,48.89,mIoU (%),Tables 2 and 3
+S134,zhuo2026robust,"Vehicle tracks, segmentation",Dual-branch wavelet network,Proposed,20490000,parameters,60.17,mIoU (%),Tables 2 and 3

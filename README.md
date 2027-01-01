@@ -6,22 +6,22 @@ Data, code and manuscript of a systematic literature review. Distributed acousti
 > Reeyan Afzal Khan, Shuhaida Mohamed Shuhidan, Mohd Safuwan Shahabudin, Irving Vitra Paputungan<br>
 > Manuscript prepared for *Geodata and AI* (Elsevier), January 2027. It has not been peer reviewed.
 
-From 878 records, 102 open-access studies from 2020 to 2026 were included, 49 of them on questions about the ground or structures in it. The verdicts rest on 103 findings about 17 feature families and on 122 comparisons in which a study changed one element at a time.
+From 878 records, 134 open-access studies from 2020 to 2026 were included, 56 of them on questions about the ground or structures in it. The verdicts rest on 149 findings about 17 feature families and on 212 comparisons in which a study changed one element at a time.
 
 ![Evidence scorecard: findings for and against each feature family](paper/figures/scorecard.png)
 
 | Keep | Test before keeping | Discard first |
 |---|---|---|
-| Energy in the frequency band of the source | Amplitude, spectral descriptors, shape factors, MFCC | Sub-bands outside the source band |
+| Energy in the frequency band of the source | Compact learned codes, amplitude, spectral descriptors, entropy | Sub-bands outside the source band |
 | Spatial context across channels | Time-frequency images, wavelets, mode decomposition | Phase of spectral coefficients |
-| Compact codes trained for the task | Other image encodings | |
+| | Shape factors, MFCC, other image encodings | Marks of the location, such as channel numbers |
 
 ## What to open first
 
 | File | What it is |
 |---|---|
 | [DAS-SLR-Paper.pdf](DAS-SLR-Paper.pdf) | The paper |
-| [DAS-SLR-Workbook.xlsx](DAS-SLR-Workbook.xlsx) | Every stage of the review in 30 sheets, with live counts. Start with the sheet *Readme* |
+| [DAS-SLR-Workbook.xlsx](DAS-SLR-Workbook.xlsx) | Every stage of the review in 31 sheets, with live counts. Start with the sheet *Readme* |
 | [scripts/lean_features.py](scripts/lean_features.py) | The twelve starting features as one function that needs only NumPy |
 | [submission/](submission) | The files for the journal: anonymized manuscript in LaTeX, title page, highlights, figures |
 | [notebooks/DAS-SLR-Charts.ipynb](notebooks/DAS-SLR-Charts.ipynb) | Interactive charts. Open it in VS Code or Jupyter, because GitHub does not display them |
@@ -45,10 +45,10 @@ The structure follows the open workflow of Al-Selwi et al. ([RNN-LSTM-SLR](https
 |---|---|---|
 | Identification | 1 Identification | 878 from Web of Science, Scopus, IEEE Xplore, OpenAlex and Europe PMC |
 | Screening | 2 Screening | 328 titles and abstracts, rated on two questions |
-| Eligibility | 3 Eligibility | 168 reports sought, 112 read, four quality questions |
-| Inclusion | 4 Included | 102 studies with 63 fields each |
+| Eligibility | 3 Eligibility | 168 reports sought, 146 read, four quality questions |
+| Inclusion | 4 Included | 134 studies with 63 fields each |
 
-Added to that workflow: coded findings for and against each feature family (5), comparisons made inside single studies (6, 9), two sensitivity checks (7, *# Evidence*), benchmarks (8), source bands (10), geo-disciplines (*# Geo*), the search strings, a codebook and the PRISMA 2020 checklist.
+Added to that workflow: coded findings for and against each feature family (5), comparisons made inside single studies (6, 9), two sensitivity checks (7, *# Evidence*), benchmarks (8), source bands (10), size and score of 180 networks (11), geo-disciplines (*# Geo*), the search strings, a codebook and the PRISMA 2020 checklist.
 
 The workbook is the master copy. Figures, tables and the counts in the sentences of the paper are read from it, so a changed code reaches the paper without copying numbers by hand.
 
@@ -91,7 +91,7 @@ submission/   generated files for the journal
 | `build_workbook.py` | builds the workbook from `data/` (only needed to start over) |
 | `export_csv.py` | writes the sheets back to `data/` |
 | `review.py` | counts everything that the paper reports |
-| `make_figures.py`, `figstyle.py` | draw the 14 figures |
+| `make_figures.py`, `figstyle.py` | draw the 15 figures |
 | `lean_features.py` | the twelve starting features and their test |
 | `export_submission.py` | writes `submission/` from the Typst files |
 | `search.py` | repeats the searches in OpenAlex and Europe PMC |

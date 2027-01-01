@@ -260,7 +260,7 @@ def highlights():
     strict = f["heldout"]
     lines = [
         f"{f['evidence_n']} findings sort {len(f['scorecard'])} DAS feature families into keep, conditional and discard.",
-        "Keep source-band energy, spatial context and compact codes trained for the task.",
+        "Keep energy in the source band and spatial context across neighboring channels.",
         "Sub-bands outside the source band and spectral phase can be discarded first.",
         "A network with 1,391 parameters matched a Transformer 20,000 times its size.",
         f"Only {strict} of {f['included']} studies test on recordings, days or sites that were held out."]
@@ -292,7 +292,8 @@ SCRIPTS = ("build_workbook.py", "recalc.ps1", "review.py", "year_letters.py", "f
 
 
 # remarks in the data that tell a reader which included study is by the authors
-HINTS = {"Written by the authors of this review; scored with that conflict in mind": "Scored by the same rules as the other studies"}
+HINTS = {"Written by the authors of this review; scored with that conflict in mind": "Scored by the same rules as the other studies",
+         "One author of this review is among the authors; scored with that conflict in mind. ": ""}
 
 
 def anonymous(text):

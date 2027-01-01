@@ -17,11 +17,11 @@ Methods,13b,Preparation of the data,Yes,Section 3.2.5,Signs are set so that a po
 Methods,13c,Tables and graphs of results,Yes,Section 3.3,
 Methods,13d,Synthesis methods and why they were chosen,Yes,Section 3.2.5,"Vote count by direction of effect and within-study pairs, reported after SWiM."
 Methods,13e,Exploring differences among results,Partly,"Sections 6.7, 7.3 and 8.5","By application, feature family and geo-discipline, in words. No formal test."
-Methods,13f,Sensitivity analyses,Yes,"Sections 3.2.5, 7.1, 7.5 and 8.9",Direct evidence only; another bar for keeping a family; one value per study; without the study that supplies most comparisons; number of recoded findings that would change a verdict; closed-access papers.
+Methods,13f,Sensitivity analyses,Yes,"Sections 3.2.5, 7.1, 7.5 and 8.9",Direct evidence only; another bar for keeping a family; one value per study; without the two studies that supply most comparisons; number of recoded findings that would change a verdict; closed-access papers.
 Methods,14,Reporting bias assessment,Partly,Section 8.9,"Discussed as a limit. No statistical assessment, because effects are not on one scale."
 Methods,15,Certainty of the evidence,Yes,"Table 15, note","High, moderate or low, with the rule given."
 Results,16a,Results of the selection,Yes,Fig. 2; sheet # PRISMA,
-Results,16b,Excluded reports with reasons,Yes,Table 4; sheet 3 Eligibility,"The nine reports excluded after reading are listed with their reason in the workbook, not cited in the paper."
+Results,16b,Excluded reports with reasons,Yes,Table 4; sheet 3 Eligibility,"The twelve reports excluded after reading are listed with their reason in the workbook, not cited in the paper."
 Results,17,Characteristics of the studies,Yes,Section 4; Table B.1; sheet 4 Included,
 Results,18,Risk of bias results,Yes,"Table B.1, column Risk; sheet # Setup",
 Results,19,Results of each study,Yes,"Table B.1; sheets 4 Included, 5 Feature Evidence and 6 Comparisons","Without confidence intervals, which few studies report."
