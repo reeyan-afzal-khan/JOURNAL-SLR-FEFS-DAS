@@ -1,14 +1,16 @@
 ﻿Target,Study ID,Citation Key,Application Domain,Low (Hz),High (Hz),Basis,How the Study Arrived at It
-Magnitude of large earthquakes,S89,sawi2026rapid,Seismology,0.2,0.5,Tested,Ranked highest among three bands by SHAP
-Vehicle position,S94,wang2026topology,Road traffic,,1,Chosen,Quasi-static strain was enough for tracking
+Magnitude of large earthquakes,S92,sawi2026rapid,Seismology,0.2,0.5,Tested,Ranked highest among three bands by SHAP
+Vehicle position,S97,wang2026topology,Road traffic,,1,Chosen,Quasi-static strain was enough for tracking
 Downhole pressure,S08,ekechukwu2021well,Wells,,2,Tested,Seven bands compared; error 4.7 against 14.2 psi
-Free spans of power cables,S85,mishima2026monitoring,Marine and submarine,,4,Chosen,Chosen for structural vibration
+Free spans of power cables,S88,mishima2026monitoring,Marine and submarine,,4,Chosen,Chosen for structural vibration
 Excavators,S07,bublin2021event,Pipelines and cables,1,10,Spectra,"Largest difference between classes, within 1-100 Hz"
-Fin whale calls,S86,morellmonzo2026multispectral,Marine and submarine,16,28,Chosen,Known call frequency; 30-60 Hz used as background
+Fin whale calls,S89,morellmonzo2026multispectral,Marine and submarine,16,28,Chosen,Known call frequency; 30-60 Hz used as background
 Surface waves in ambient noise,S02,dumont2020deep,Seismology,,40,Spectra,Incoherent sections lay mostly above 60 Hz
 Vehicle class,S24,corera2023long,Road traffic,,50,Spectra,Preliminary spectra; sampling set to 200 Hz
 Contact between cables in manholes,S35,zhirnov2023fiber,Pipelines and cables,15,70,Spectra,"Main energy, with traces up to 500 Hz"
-Rockfall beside traffic,S84,lyu2026rockfall,Road traffic,40,70,Spectra,Traffic stayed below 20 Hz
+Rockfall beside traffic,S87,lyu2026rockfall,Road traffic,40,70,Spectra,Traffic stayed below 20 Hz
 Drilling and excavation in a tunnel,S11,zhang2021tunnel,Structures and tunnels,,80,Spectra,Spectrograms; rockfall reached 500 Hz
-Microseismic events at a storage site,S70,almukhametov2026argus,Seismology,20,100,Chosen,"Pass band of the filter, with tapers from 10 and to 240 Hz"
-Conveyor idler faults,S83,liu2026full,Industrial machinery,,100,Spectra,Response tests; local peak near 20 Hz
+Microseismic events at a storage site,S72,almukhametov2026argus,Seismology,20,100,Chosen,"Pass band of the filter, with tapers from 10 and to 240 Hz"
+Conveyor idler faults,S86,liu2026full,Industrial machinery,,100,Spectra,Response tests; local peak near 20 Hz
+"Microearthquakes, geothermal well",S41,yu2024daseventnet,Seismology,25,150,Spectra,Filter set after a look at spectrograms
+Bird calls on a power line,S78,fan2026deep,Pipelines and cables,500,4000,Chosen,Range of the mel filter bank

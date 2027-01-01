@@ -6,7 +6,7 @@ Data, code and manuscript of a systematic literature review. Distributed acousti
 > Reeyan Afzal Khan, Shuhaida Mohamed Shuhidan, Mohd Safuwan Shahabudin, Irving Vitra Paputungan<br>
 > Manuscript prepared for *Geodata and AI* (Elsevier), January 2027. It has not been peer reviewed.
 
-From 878 records, 99 open-access studies from 2020 to 2026 were included, 48 of them on questions about the ground or structures in it. The verdicts rest on 98 findings about 17 feature families and on 116 comparisons in which a study changed one element at a time.
+From 878 records, 102 open-access studies from 2020 to 2026 were included, 49 of them on questions about the ground or structures in it. The verdicts rest on 103 findings about 17 feature families and on 122 comparisons in which a study changed one element at a time.
 
 ![Evidence scorecard: findings for and against each feature family](paper/figures/scorecard.png)
 
@@ -45,8 +45,8 @@ The structure follows the open workflow of Al-Selwi et al. ([RNN-LSTM-SLR](https
 |---|---|---|
 | Identification | 1 Identification | 878 from Web of Science, Scopus, IEEE Xplore, OpenAlex and Europe PMC |
 | Screening | 2 Screening | 328 titles and abstracts, rated on two questions |
-| Eligibility | 3 Eligibility | 174 reports sought, 108 read, four quality questions |
-| Inclusion | 4 Included | 99 studies with 63 fields each |
+| Eligibility | 3 Eligibility | 168 reports sought, 112 read, four quality questions |
+| Inclusion | 4 Included | 102 studies with 63 fields each |
 
 Added to that workflow: coded findings for and against each feature family (5), comparisons made inside single studies (6, 9), two sensitivity checks (7, *# Evidence*), benchmarks (8), source bands (10), geo-disciplines (*# Geo*), the search strings, a codebook and the PRISMA 2020 checklist.
 
@@ -73,6 +73,8 @@ python -m pip install -r requirements.txt
 | The files for the journal | nothing in `submission/`, it is overwritten | `.\build.ps1 -Submission` |
 
 `.\build.ps1 -All` takes about half a minute. At the end it checks about 70 points: the CSV files against the sheets, every formula, the counted sentences of the paper, citations, page layout, and that the anonymized files name nobody.
+
+A red bar in the margin of a page means that a figure or table has no room in its column. Move its `#fig` or `#tbl` a few paragraphs up or down in the text, or print it across both columns with `wide: true`.
 
 ## Folders
 

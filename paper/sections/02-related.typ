@@ -26,5 +26,5 @@ Three questions stay open after these works, and they set the scope of this one.
   [#by("markom2025systematic")], [General], [Systematic], [Advances, applications and challenges], [Synthesis at the level of features],
   [#by("rashid2025research")], [Seismology], [Narrative], [Fiber design, deployment and seismic applications], [Features and models beyond seismology],
   [#by("shao2025artificial")], [General], [Narrative], [Artificial intelligence from augmentation and preprocessing to recognition], [Evidence on which inputs can be dropped],
-  [*This review*], [*Ten applications*], [*Systematic, 99 studies*], [*Feature extraction and feature selection for DAS models, 2020 to 2026*], [*Scorecard of 17 feature families; 116 within-study comparisons*],
+  [*This review*], [*Ten applications*], [*Systematic, #n("included") studies*], [*Feature extraction and feature selection for DAS models, 2020 to 2026*], [*Scorecard of 17 feature families; #n("pairs_n") within-study comparisons*],
 )

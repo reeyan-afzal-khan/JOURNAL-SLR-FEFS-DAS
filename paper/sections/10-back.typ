@@ -114,7 +114,9 @@ During the preparation of this work, the authors used Claude Opus 5.6 (Anthropic
   @tab:studies lists the #n("included") studies with the codes behind the figures. The workbook holds all #n("fields") fields for each of them, together with the records that were left out and the reasons.
 
   // The long table is anchored here so that it follows the running text.
-  #study-table("studies", json("../data/studies.json"), notes: [Type: H handcrafted, L learned, Hy hybrid. Test: 1 random or unspecified split, 2 separate recordings, events or periods, 3 new day, site, array or data set. Risk of bias: L low, U unclear, H high. Four studies (S25, S49, S73 and S92) appeared online one year before the year given here; @fig:landscape counts them in the earlier year.])[The included studies.]
+  #let studies = json("../data/studies.json")
+  #let code(key) = studies.find(s => s.key == key).id
+  #study-table("studies", studies, notes: [Type: H handcrafted, L learned, Hy hybrid. Test: 1 random or unspecified split, 2 separate recordings, events or periods, 3 new day, site, array or data set. Risk of bias: L low, U unclear, H high. Four studies (#code("gemeinhardt2023machine"), #code("duan2025self"), #code("corsaro2026transformer") and #code("tian2026monitoring")) appeared online one year before the year given here; @fig:landscape counts them in the earlier year.])[The included studies.]
 ]
 
 #named[

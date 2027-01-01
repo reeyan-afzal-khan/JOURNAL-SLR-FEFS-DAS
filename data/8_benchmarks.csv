@@ -1,31 +1,31 @@
 ﻿Study ID,Citation Key,Data Set,Protocol,Model,Model Class,Parameters,Accuracy (%),Published Accuracy (%),Location in Paper
-S71,benbrahim2026noise,BJTU six-event,Released split,SVM,Classical,1000,87.42,,Table 3
-S71,benbrahim2026noise,BJTU six-event,Released split,Random forest,Classical,5000,89.15,,Table 3
-S71,benbrahim2026noise,BJTU six-event,Released split,CNN baseline,CNN,73000,99.38,,Table 3
-S71,benbrahim2026noise,BJTU six-event,Released split,Pure KAN,Other network,180000,98.38,,Table 3
-S71,benbrahim2026noise,BJTU six-event,Released split,LSTM,Other network,512000,94.23,,Table 3
-S71,benbrahim2026noise,BJTU six-event,Released split,CNN-LSTM,Other network,585000,97.56,,Table 3
-S71,benbrahim2026noise,BJTU six-event,Released split,Φ-GLMAE,Transformer,1020000,99.74,,Table 3
-S71,benbrahim2026noise,BJTU six-event,Released split,CNN-KAN,CNN,3360000,99.87,,Table 3
-S71,benbrahim2026noise,BJTU six-event,Released split,ResNet-18,CNN,11180000,98.12,,Table 3
-S71,benbrahim2026noise,BJTU six-event,Released split,SE-ResNet,CNN,11210000,98.47,,Table 3
-S76,gao2026nanonet,BJTU six-event,Released split,DAS-NanoNet,CNN,1391,99.68,,Fig. 2
-S49,duan2025self,BJTU six-event,Released split,DAS-MAE,Transformer,28000000,99.68,,Results
-S74,dione2026dastatformer,BJTU six-event,Released split,DAStatFormer,Transformer,16000000,99.48,,"Table 7; size from S81, Table 15"
-S81,khan2026event,Tomasov nine-event,Blocked split,"1,002 features, LightGBM",Classical,,90.71,,Table 13
-S81,khan2026event,Tomasov nine-event,Blocked split,"52 features, LightGBM",Classical,,77.29,,Table 13
-S81,khan2026event,Tomasov nine-event,Blocked split,DAStatFormer,Transformer,16100000,78.83,99.93,Table 15
-S81,khan2026event,Tomasov nine-event,Blocked split,S2-DyGNN,Graph network,56000,77.59,94.0,Table 15
-S81,khan2026event,Tomasov nine-event,Blocked split,GAT,Graph network,52000,77.33,81.2,Table 15
-S81,khan2026event,Tomasov nine-event,Blocked split,GCN,Graph network,48000,69.61,85.3,Table 15
-S81,khan2026event,Tomasov nine-event,Blocked split,CNN (dense 1024),CNN,33200000,68.74,85.47,Table 13
-S81,khan2026event,Tomasov nine-event,Blocked split,CNN (dense 256),CNN,8400000,67.28,,Table 13
-S81,khan2026event,Tomasov nine-event,Blocked split,DASViT1D,Transformer,1700000,57.15,93.5,Table 15
-S81,khan2026event,BJTU six-event,Session split,"1,002 features, LightGBM",Classical,,99.06,,Table 13
-S81,khan2026event,BJTU six-event,Session split,"53 features, LightGBM",Classical,,94.40,,Table 13
-S81,khan2026event,BJTU six-event,Session split,GCN,Graph network,48000,97.95,,Table 15
-S81,khan2026event,BJTU six-event,Session split,DAStatFormer,Transformer,16000000,97.67,99.48,Table 15
-S81,khan2026event,BJTU six-event,Session split,GAT,Graph network,52000,96.28,,Table 15
-S81,khan2026event,BJTU six-event,Session split,CNN,CNN,7421,91.13,,Table 13
-S81,khan2026event,BJTU six-event,Session split,S2-DyGNN,Graph network,56000,84.14,,Table 15
-S81,khan2026event,BJTU six-event,Session split,DASViT1D,Transformer,1700000,83.58,,Table 15
+S73,benbrahim2026noise,BJTU six-event,Released split,SVM,Classical,1000,87.42,,Table 3
+S73,benbrahim2026noise,BJTU six-event,Released split,Random forest,Classical,5000,89.15,,Table 3
+S73,benbrahim2026noise,BJTU six-event,Released split,CNN baseline,CNN,73000,99.38,,Table 3
+S73,benbrahim2026noise,BJTU six-event,Released split,Pure KAN,Other network,180000,98.38,,Table 3
+S73,benbrahim2026noise,BJTU six-event,Released split,LSTM,Other network,512000,94.23,,Table 3
+S73,benbrahim2026noise,BJTU six-event,Released split,CNN-LSTM,Other network,585000,97.56,,Table 3
+S73,benbrahim2026noise,BJTU six-event,Released split,Φ-GLMAE,Transformer,1020000,99.74,,Table 3
+S73,benbrahim2026noise,BJTU six-event,Released split,CNN-KAN,CNN,3360000,99.87,,Table 3
+S73,benbrahim2026noise,BJTU six-event,Released split,ResNet-18,CNN,11180000,98.12,,Table 3
+S73,benbrahim2026noise,BJTU six-event,Released split,SE-ResNet,CNN,11210000,98.47,,Table 3
+S79,gao2026nanonet,BJTU six-event,Released split,DAS-NanoNet,CNN,1391,99.68,,Fig. 2
+S50,duan2025self,BJTU six-event,Released split,DAS-MAE,Transformer,28000000,99.68,,Results
+S76,dione2026dastatformer,BJTU six-event,Released split,DAStatFormer,Transformer,16000000,99.48,,"Table 7; size from S84, Table 15"
+S84,khan2026event,Tomasov nine-event,Blocked split,"1,002 features, LightGBM",Classical,,90.71,,Table 13
+S84,khan2026event,Tomasov nine-event,Blocked split,"52 features, LightGBM",Classical,,77.29,,Table 13
+S84,khan2026event,Tomasov nine-event,Blocked split,DAStatFormer,Transformer,16100000,78.83,99.93,Table 15
+S84,khan2026event,Tomasov nine-event,Blocked split,S2-DyGNN,Graph network,56000,77.59,94.0,Table 15
+S84,khan2026event,Tomasov nine-event,Blocked split,GAT,Graph network,52000,77.33,81.2,Table 15
+S84,khan2026event,Tomasov nine-event,Blocked split,GCN,Graph network,48000,69.61,85.3,Table 15
+S84,khan2026event,Tomasov nine-event,Blocked split,CNN (dense 1024),CNN,33200000,68.74,85.47,Table 13
+S84,khan2026event,Tomasov nine-event,Blocked split,CNN (dense 256),CNN,8400000,67.28,,Table 13
+S84,khan2026event,Tomasov nine-event,Blocked split,DASViT1D,Transformer,1700000,57.15,93.5,Table 15
+S84,khan2026event,BJTU six-event,Session split,"1,002 features, LightGBM",Classical,,99.06,,Table 13
+S84,khan2026event,BJTU six-event,Session split,"53 features, LightGBM",Classical,,94.40,,Table 13
+S84,khan2026event,BJTU six-event,Session split,GCN,Graph network,48000,97.95,,Table 15
+S84,khan2026event,BJTU six-event,Session split,DAStatFormer,Transformer,16000000,97.67,99.48,Table 15
+S84,khan2026event,BJTU six-event,Session split,GAT,Graph network,52000,96.28,,Table 15
+S84,khan2026event,BJTU six-event,Session split,CNN,CNN,7421,91.13,,Table 13
+S84,khan2026event,BJTU six-event,Session split,S2-DyGNN,Graph network,56000,84.14,,Table 15
+S84,khan2026event,BJTU six-event,Session split,DASViT1D,Transformer,1700000,83.58,,Table 15

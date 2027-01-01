@@ -227,7 +227,7 @@ def claims(f, bands, inc):
         ("Among the {} studies that use them, the gain sits in a few sub-bands", [dom["Wavelet"]]),
         ("{} studies compute such descriptors, and {} pass the whole time–distance window", [dom["Spatial"], dom["Spatiotemporal image"]]),
         ("{} studies use a convolutional neural network (CNN) as the main model", [mod["CNN"]]),
-        ("{} studies place long short-term memory", [mod["CNN + recurrent"] + mod["Recurrent network"]]),
+        ("{} studies rest on long short-term memory", [mod["CNN + recurrent"] + mod["Recurrent network"]]),
         ("{} studies build on a Transformer", [mod["Transformer"]]),
         ("Self-supervised models ({} studies)", [mod["Self-supervised"]]),
         ("{} studies give a model designed and learned features together", [f["ftype"]["Hybrid"]]),
@@ -241,7 +241,7 @@ def claims(f, bands, inc):
         ("of {} comparisons, {} improved, {} got worse", [p["Projection or compression"][k] for k in ("n", "better", "worse")]),
         ("{} studies compress the model itself", [sel["Model compression"]]),
         ("{} of the {} studies that compress a network work on pipelines and cables", [f["selection_app"]["Model compression"]["Pipelines and cables"], sel["Model compression"]]),
-        ("{} studies hide parts of the input", [sel["Masking or token study"]]),
+        ("{} studies ask the network what it used", [sel["Masking or token study"]]),
         ("{} studies appear in more than one row", [f["selection_twice"]]),
         ("In all {} comparisons of a feature subset with the full set, the subset lost, by a median of {} points", [p[sub]["worse"], med(sub)]),
         ("{} of the {} come from our own study", [p[sub]["n"] - big["n"][sub], p[sub]["n"]]),
@@ -249,14 +249,16 @@ def claims(f, bands, inc):
         ("against each of the {} feature families. {} families pass the bar for keeping, {} should be discarded first, {} depend on the case, and {} have too few studies",
          [len(verdict), count("Keep"), count("Discard first"), count("Conditional"), count("Too few studies")]),
         ("That left {} findings", [f["direct_n"]]),
-        ("{} verdicts moved", [len(f["verdict_changes"])]),
+        ("{} verdict moved", [len(f["verdict_changes"])]),
         ("would just miss it, with {} of {} findings in support", [space["supports"], space["n"]]),
         ("{} of {} findings support it. The reason is physical", [band["supports"], band["n"]]),
-        ("All of them end at {} Hz or below, and {} at {} Hz or below", [max(bands), sum(b <= 10 for b in bands), 10]),
+        ("{} of the {} end at {} Hz or below, and {} at {} Hz or below", [sum(b <= 100 for b in bands), len(bands), 100, sum(b <= 10 for b in bands), 10]),
         ("{} of {} findings support it, and they come from {} application areas", [space["supports"], space["n"], space["areas_for"]]),
         ("All {} findings speak against them", [same(out_band["against"], out_band["n"])]),
-        ("(a median of {} points), followed by learned instead of handcrafted features ({}), spatial context ({}) and feature fusion ({})",
-         [med(k) for k in ("Band or mode choice", "Handcrafted vs learned", "Spatial context", "Feature fusion")]),
+        ("Median change −{} points", [med("Projection or compression")]),
+        ("PRISMA flow diagram from {} records to {} included studies", [f["identified"], f["included"]]),
+        ("(a median of {} points), followed by spatial context ({}), learned instead of handcrafted features ({}) and feature fusion ({})",
+         [med(k) for k in ("Band or mode choice", "Spatial context", "Handcrafted vs learned", "Feature fusion")]),
         ("Selecting a subset cost {} points, and testing on data from elsewhere cost {}", [med(sub), med(new)]),
         ("for {} of them the interval leaves out zero", [sum(one[k]["low"] is not None and (one[k]["low"] > 0 or one[k]["high"] < 0) for k in nine)]),
         ("they scored lower in {} of the {} studies", [one["Handcrafted vs learned"]["worse"], one["Handcrafted vs learned"]["studies"]]),
@@ -298,7 +300,7 @@ def statements(f):
         ("Nothing changes when it is set at 75%. At 65% or less, time–frequency images would join the keep list, and at 80% spatial context would just miss it",
          moved == {"60": {"Time-frequency images": "Keep"}, "65": {"Time-frequency images": "Keep"}, "75": {}, "80": {"Spatial and cross-channel context": "Conditional"}}),
         ("Without it no verdict changes", not f["influential"]["changed"]),
-        ("mode decomposition rose to keep and MFCC fell to discard first", sorted(f["verdict_changes"].items()) == [("Cepstral coefficients (MFCC)", ["Conditional", "Discard first"]), ("Mode decomposition (EMD, VMD)", ["Conditional", "Keep"])]),
+        ("MFCC fell to discard first", f["verdict_changes"] == {"Cepstral coefficients (MFCC)": ["Conditional", "Discard first"]}),
         ("Three of four studies test their model on data drawn from the same recordings", .7 < 1 - f["heldout"] / f["included"] < .8),
     ]
 
@@ -446,12 +448,13 @@ def build():
         n = len(re.findall(r"(?mi)^\s*(?:warning|error)\b", log))
         out.append((what, run.returncode == 0 and size and not n, log.strip()[:600] if n or run.returncode else f"{size / 1e6:.1f} MB"))
     parts = [*PAPER.glob("*.typ"), *(PAPER / "sections").glob("*.typ"), *(PAPER / "data").glob("*.json"), *(PAPER / "figures").glob("*.pdf"), PAPER / "references.bib"]
-    return out + [("nothing leaves the text area", png.returncode == 0 and pages and not spill, f"pages {', '.join(spill)}" if spill else f"{len(pages)} pages"),
+    return out + [("nothing leaves the text area, every figure and table has room", png.returncode == 0 and pages and not spill, f"pages {', '.join(spill)}" if spill else f"{len(pages)} pages"),
                   ("DAS-SLR-Paper.pdf is the current text", not older(ROOT / "DAS-SLR-Paper.pdf", *parts), "newer than all of its parts" if not older(ROOT / "DAS-SLR-Paper.pdf", *parts) else "run .\\build.ps1")]
 
 
 def spills(file):
-    """True when something is printed in the side margins or between the text area and the page number (1 pixel = 1 pt)."""
+    """True when something is printed in the side margins or between the text area and the page number (1 pixel = 1 pt).
+    The template prints a red bar in the margin beside a figure or table that has no room in its column."""
     import numpy as np
     from PIL import Image
     ink = np.asarray(Image.open(file).convert("L")) < 140

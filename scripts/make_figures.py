@@ -219,7 +219,7 @@ def fig_landscape():
         base += v
     for x, k in zip(yrs, base):
         ax.text(x, k + .6, int(k), ha="center", va="bottom", fontsize=7.2, fontweight="bold")
-    ax.set_xticks(yrs), ax.set_ylim(0, 34), ax.grid(axis="y"), ax.set_yticks(range(0, 31, 10)), ax.spines["left"].set_visible(False)
+    ax.set_xticks(yrs), ax.set_ylim(0, max(34, 1.1 * base.max())), ax.grid(axis="y"), ax.set_yticks(range(0, 31, 10)), ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", labelsize=7, colors=TEXT2)
     panel(ax, "a", "Studies per year")
     ax = fig.add_axes([.500, .10, .220, .70])
@@ -234,7 +234,7 @@ def fig_landscape():
         base += v
     for y, k in enumerate(base):
         ax.text(k + .5, y, int(k), va="center", fontsize=7.2, fontweight="bold")
-    ax.set_yticks(range(len(apps)), apps), ax.set_xlim(0, 28), ax.set_xticks([0, 10, 20]), ax.grid(axis="x"), ax.spines["left"].set_visible(False)
+    ax.set_yticks(range(len(apps)), apps), ax.set_xlim(0, max(28, 1.12 * base.max())), ax.set_xticks(range(0, int(base.max()) + 1, 10)), ax.grid(axis="x"), ax.spines["left"].set_visible(False)
     panel(ax, "b", "Applications")
     ax = fig.add_axes([.835, .10, .15, .70])
     top = Counter(C["Country"]).most_common(6)
@@ -245,7 +245,7 @@ def fig_landscape():
     ax.barh(y, v, .66, color=[ACCESS] * 6 + ["#aebac4"], **WHITE)
     for a, b in zip(y, v):
         ax.text(b + 1, a, b, va="center", fontsize=7.2, fontweight="bold")
-    ax.set_yticks(y, lab), ax.set_xlim(0, 70), ax.set_xticks([0, 25, 50]), ax.grid(axis="x"), ax.spines["left"].set_visible(False)
+    ax.set_yticks(y, lab), ax.set_xlim(0, 1.25 * max(v)), ax.set_xticks([0, 25, 50]), ax.grid(axis="x"), ax.spines["left"].set_visible(False)
     panel(ax, "c", "Countries")
     fig.legend(handles=[Patch(fc=c, label=f"{t} features") for t, c in FTYPE.items()], loc="upper left", bbox_to_anchor=(.025, 1.005), ncol=3)
     return save(fig, "landscape")
@@ -300,7 +300,7 @@ def fig_taxonomy():
     right = [("Filter", "Filter", "correlation, mutual information, kurtosis"), ("Wrapper", "Wrapper", "recursive elimination, Boruta, subset search"),
              ("Embedded", "Embedded", "tree gain, SHAP ranking"), ("Band, channel or mode choice", "Band, channel or mode", "source band, active channels, one mode"),
              ("Projection", "Projection", "PCA, partial least squares"), ("Learned bottleneck", "Learned bottleneck", "autoencoder code"),
-             ("Model compression", "Model compression", "pruning, quantization, distillation, search"), ("Masking or token study", "Masking or tokens", "hide input, measure the loss"),
+             ("Model compression", "Model compression", "pruning, quantization, distillation, search"), ("Masking or token study", "Masking or tokens", "hidden patches, attention, activation maps"),
              ("None", "No such step", "all inputs kept")]
     W, H = 181.9, 84.6
     fig, ax = canvas(W, H)
@@ -382,8 +382,8 @@ ACTION = {
 
 def fig_scorecard():
     R = scorecard()
-    fig = plt.figure(figsize=(DOUBLE, 112 * MM))
-    ax = fig.add_axes([.262, .068, .272, .862])
+    fig = plt.figure(figsize=(DOUBLE, 104 * MM))
+    ax = fig.add_axes([.262, .073, .272, .852])
     y = np.arange(len(R))[::-1].astype(float)
     order = ["Keep", "Conditional", "Discard first", "Too few studies"]
     gap = {v: -k * .55 for k, v in enumerate(order)}
@@ -398,7 +398,8 @@ def fig_scorecard():
             if v:
                 ax.text(x, a - .02, v, ha="center", va="center", color=INK if v == r["neutral"] and x == 0 else "white", fontsize=7)
     ax.set_yticks(y, [r["family"].replace("Time-f", "Time–f") for r in R]), ax.set_ylim(y.min() - .7, y.max() + .65)
-    ax.set_xlim(-6.8, 12.6), ax.set_xticks([-5, 0, 5, 10], ["5", "0", "5", "10"]), ax.grid(axis="x"), ax.spines["left"].set_visible(False)
+    left, right = (max(r["neutral"] / 2 + r[k] for r in R) for k in ("against", "supports"))
+    ax.set_xlim(-max(6.8, left + .5), max(12.6, right + .6)), ax.set_xticks([-5, 0, 5, 10], ["5", "0", "5", "10"]), ax.grid(axis="x"), ax.spines["left"].set_visible(False)
     ax.text(-.6, -.062, "Against", transform=ax.get_xaxis_transform(), ha="right", va="center", fontsize=7, color=TEXT2), ax.text(.6, -.062, "In support", transform=ax.get_xaxis_transform(), ha="left", va="center", fontsize=7, color=TEXT2)
     top = y.max() + 1.15
     tr = ax.get_yaxis_transform()
@@ -427,9 +428,10 @@ def fig_bands():
     d = book()
     B, I = d["bands"], d["inc"].set_index("Study ID")["Label"]
     tone = {"Tested": (DARK, "Compared with other bands"), "Spectra": ("#4f93c4", "Read from spectra"), "Chosen": ("#aebac4", "Set in advance")}
-    fig, ax = plt.subplots(figsize=(SINGLE, 97 * MM))
-    fig.subplots_adjust(left=.475, right=.97, top=.92, bottom=.095)
     left, n = .06, len(B)
+    high = 17 + 6 * n                              # millimeters: the legend, the axis and two lines of text per row
+    fig, ax = plt.subplots(figsize=(SINGLE, high * MM))
+    fig.subplots_adjust(left=.475, right=.97, top=1 - 7.8 / high, bottom=9.2 / high)
     for i, (_, r) in enumerate(B.iloc[::-1].iterrows()):
         lo, hi, c = r["Low (Hz)"], float(r["High (Hz)"]), tone[r["Basis"]][0]
         if lo == lo:
@@ -438,9 +440,10 @@ def fig_bands():
             e = np.geomspace(left, hi, 60)
             for k in range(59):
                 ax.barh(i, e[k + 1] - e[k], .5, left=e[k], color=c, alpha=min(1, .06 + 1.25 * (k / 58) ** 1.5), zorder=3, lw=0)
-        ax.text(-.03, i + .20, r["Target"], transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=7)
-        ax.text(-.03, i - .22, I[r["Study ID"]], transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=7, color=TEXT2)
-        ax.text(hi * 1.25, i, f"{'< ' if lo != lo else f'{lo:g}–'}{hi:g} Hz", va="center", fontsize=7, color=INK, zorder=4)
+        ax.text(-.03, i + .22, r["Target"], transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=7)
+        ax.text(-.03, i - .23, I[r["Study ID"]], transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=7, color=TEXT2)
+        before = lo == lo and hi > 100             # the shaded range takes the room on the right
+        ax.text(lo / 1.25 if before else hi * 1.25, i, f"{'< ' if lo != lo else f'{lo:g}–'}{hi:,g} Hz", ha="right" if before else "left", va="center", fontsize=7, color=INK, zorder=4)
     ax.axvspan(4e3, 1e4, color="#f6ddd0", zorder=.5, lw=0)
     ax.text(6.3e3, n / 2 - .5, "highest frequency in the two common benchmarks", rotation=90, ha="center", va="center", fontsize=7, color="#8a4516")
     ax.set_xscale("log"), ax.set_xlim(left, 1.3e4), ax.set_ylim(-.6, n - .4), ax.minorticks_off(), ax.set_yticks([])
@@ -499,12 +502,16 @@ def fig_comparisons():
 
 
 # ---------------------------------------------------------------- 8 reduction
-HOW = {"S08": "best single band", "S15": "forest importance", "S22": "PCA", "S41": "PCA", "S50": "ANOVA, correlation", "S55": "wavelet channel rank", "S56": "joint autoencoder", "S60": "VMD spectral scalars", "S64": "RFE with XGBoost", "S70": "effect size, overlap", "S77": "PCA", "S81": "consensus of eight", "S89": "correlation, SHAP", "S99": "t-SNE screening"}
+HOW = {"ekechukwu2021well": "best single band", "pan2022cable": "forest importance", "chen2023pattern": "PCA",
+       "yuan2024intrusion": "PCA", "han2025abnormal": "ANOVA, correlation", "kozmin2025intelligent": "wavelet channel rank",
+       "kozmin2025semi": "joint autoencoder", "liu2025rapidb": "VMD spectral scalars", "rodriguez2025automatic": "RFE with XGBoost",
+       "almukhametov2026argus": "effect size, overlap", "gkontzis2026hybrid": "PCA", "khan2026event": "consensus of eight",
+       "sawi2026rapid": "correlation, SHAP", "zhang2026pipeline": "t-SNE screening"}
 
 
 def fig_reduction():
     C = book()["inc"].dropna(subset=["Features Before", "Features After"])
-    rows = [(r["Label"], HOW.get(r["Study ID"], ""), r["Features Before"], r["Features After"]) for _, r in C.iterrows()]
+    rows = [(r["Label"], HOW[r["Citation Key"]], r["Features Before"], r["Features After"]) for _, r in C.iterrows()]
     rows.sort(key=lambda r: r[3] / r[2], reverse=True)
     fig, ax = plt.subplots(figsize=(SINGLE, 106 * MM))
     fig.subplots_adjust(left=.43, right=.895, top=.93, bottom=.085)
@@ -606,7 +613,7 @@ def fig_validation():
                 if n >= 3:
                     ax.text(x, b + n / 2, n, ha="center", va="center", fontsize=7, color=INK if c == "#c5ced6" else "white")
             base += v
-        ax.set_xticks(yrs), ax.set_ylim(0, 31), ax.set_yticks([0, 10, 20, 30]), ax.grid(axis="y"), ax.spines["left"].set_visible(False)
+        ax.set_xticks(yrs), ax.set_ylim(0, max(31.5, 1.03 * base.max())), ax.set_yticks([0, 10, 20, 30]), ax.grid(axis="y"), ax.spines["left"].set_visible(False)
         ax.tick_params(axis="y", labelsize=7, colors=TEXT2), ax.tick_params(axis="x", labelbottom=True)
         ax.set_title(f"({l}) {title}", pad=20)
         ax.legend(loc="lower left", bbox_to_anchor=(-.03, 1.0), ncol=4, columnspacing=.9, borderpad=0.2, fontsize=7)

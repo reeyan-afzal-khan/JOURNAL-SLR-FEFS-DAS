@@ -5,10 +5,11 @@ __pycache__/
 Thumbs.db
 desktop.ini
 
-# kept on the authors' computer: source material with licensed database exports, earlier editions, exports
+# kept on the authors' computer: source material with licensed database exports, earlier editions, exports, downloaded papers
 /REVIEW PAPER - Feature Extraction & Feature Selection/
 /archive/
 /output/
+/missing-papers/
 
 # notes for the authors, and copies that build.ps1 -Submission writes again
 /submission/*.md

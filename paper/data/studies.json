@@ -841,6 +841,27 @@
 },
 {
 "id": "S41",
+"key": "yu2024daseventnet",
+"label": "Yu et al. (2024)",
+"year": 2024,
+"app": "Seismology",
+"task": "Detect microearthquakes during stimulation",
+"domain": "Spatiotemporal image, Learned",
+"features": "Learned",
+"ftype": "Learned",
+"selection": "Class activation maps",
+"count": "Not applicable",
+"model": "ResNet-50",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "Unclear",
+"best": "100%; 45 of 5,794 detections false",
+"avail": "Public",
+"sclass": "Masking or token study",
+"country": "United States"
+},
+{
+"id": "S42",
 "key": "yuan2024intrusion",
 "label": "Yuan et al. (2024)",
 "year": 2024,
@@ -861,7 +882,7 @@
 "country": "China"
 },
 {
-"id": "S42",
+"id": "S43",
 "key": "zeng2024stnet",
 "label": "Zeng et al. (2024)",
 "year": 2024,
@@ -882,7 +903,7 @@
 "country": "China"
 },
 {
-"id": "S43",
+"id": "S44",
 "key": "zhan2024with",
 "label": "Zhan et al. (2024)",
 "year": 2024,
@@ -903,7 +924,7 @@
 "country": "China"
 },
 {
-"id": "S44",
+"id": "S45",
 "key": "zhang2024water",
 "label": "Zhang et al. (2024b)",
 "year": 2024,
@@ -924,7 +945,7 @@
 "country": "China"
 },
 {
-"id": "S45",
+"id": "S46",
 "key": "zhang2024distributed",
 "label": "Zhang et al. (2024a)",
 "year": 2024,
@@ -945,7 +966,7 @@
 "country": "China"
 },
 {
-"id": "S46",
+"id": "S47",
 "key": "zhang2024fiber",
 "label": "Zhang (2024)",
 "year": 2024,
@@ -966,7 +987,7 @@
 "country": "China"
 },
 {
-"id": "S47",
+"id": "S48",
 "key": "colares2025fiber",
 "label": "Colares et al. (2025)",
 "year": 2025,
@@ -987,7 +1008,7 @@
 "country": "Brazil"
 },
 {
-"id": "S48",
+"id": "S49",
 "key": "dione2025intrusion",
 "label": "Dione et al. (2025)",
 "year": 2025,
@@ -1008,7 +1029,7 @@
 "country": "France"
 },
 {
-"id": "S49",
+"id": "S50",
 "key": "duan2025self",
 "label": "Duan et al. (2026b)",
 "year": 2025,
@@ -1029,7 +1050,7 @@
 "country": "China"
 },
 {
-"id": "S50",
+"id": "S51",
 "key": "han2025abnormal",
 "label": "Han et al. (2025a)",
 "year": 2025,
@@ -1050,7 +1071,7 @@
 "country": "China"
 },
 {
-"id": "S51",
+"id": "S52",
 "key": "han2025explainable",
 "label": "Han et al. (2025b)",
 "year": 2025,
@@ -1071,7 +1092,7 @@
 "country": "China"
 },
 {
-"id": "S52",
+"id": "S53",
 "key": "huang2025power",
 "label": "Huang et al. (2025)",
 "year": 2025,
@@ -1092,7 +1113,7 @@
 "country": "China"
 },
 {
-"id": "S53",
+"id": "S54",
 "key": "jeong2025spatiotemporal",
 "label": "Jeong et al. (2025)",
 "year": 2025,
@@ -1113,7 +1134,7 @@
 "country": "South Korea"
 },
 {
-"id": "S54",
+"id": "S55",
 "key": "jiang2025vibration",
 "label": "Jiang et al. (2025)",
 "year": 2025,
@@ -1134,7 +1155,7 @@
 "country": "China"
 },
 {
-"id": "S55",
+"id": "S56",
 "key": "kozmin2025intelligent",
 "label": "Kozmin et al. (2025a)",
 "year": 2025,
@@ -1155,7 +1176,7 @@
 "country": "Russia"
 },
 {
-"id": "S56",
+"id": "S57",
 "key": "kozmin2025semi",
 "label": "Kozmin et al. (2025b)",
 "year": 2025,
@@ -1176,7 +1197,7 @@
 "country": "Russia"
 },
 {
-"id": "S57",
+"id": "S58",
 "key": "li2025event",
 "label": "Li et al. (2025a)",
 "year": 2025,
@@ -1197,7 +1218,7 @@
 "country": "China"
 },
 {
-"id": "S58",
+"id": "S59",
 "key": "li2025optical",
 "label": "Li et al. (2025b)",
 "year": 2025,
@@ -1218,7 +1239,7 @@
 "country": "China"
 },
 {
-"id": "S59",
+"id": "S60",
 "key": "liu2025rapid",
 "label": "Liu et al. (2025b)",
 "year": 2025,
@@ -1239,7 +1260,7 @@
 "country": "China"
 },
 {
-"id": "S60",
+"id": "S61",
 "key": "liu2025rapidb",
 "label": "Liu et al. (2025a)",
 "year": 2025,
@@ -1260,7 +1281,7 @@
 "country": "China"
 },
 {
-"id": "S61",
+"id": "S62",
 "key": "luo2025real",
 "label": "Luo et al. (2025)",
 "year": 2025,
@@ -1281,7 +1302,7 @@
 "country": "China"
 },
 {
-"id": "S62",
+"id": "S63",
 "key": "pedersen2025feasibility",
 "label": "Pedersen et al. (2025)",
 "year": 2025,
@@ -1302,7 +1323,7 @@
 "country": "Denmark"
 },
 {
-"id": "S63",
+"id": "S64",
 "key": "qin2025identification",
 "label": "Qin et al. (2025)",
 "year": 2025,
@@ -1323,7 +1344,7 @@
 "country": "China"
 },
 {
-"id": "S64",
+"id": "S65",
 "key": "rodriguez2025automatic",
 "label": "Rodriguez et al. (2025)",
 "year": 2025,
@@ -1344,7 +1365,7 @@
 "country": "Spain"
 },
 {
-"id": "S65",
+"id": "S66",
 "key": "tee2025fiber",
 "label": "Tee et al. (2025)",
 "year": 2025,
@@ -1365,7 +1386,7 @@
 "country": "Malaysia"
 },
 {
-"id": "S66",
+"id": "S67",
 "key": "tomasov2025advancing",
 "label": "Tomasov et al. (2025a)",
 "year": 2025,
@@ -1386,7 +1407,28 @@
 "country": "Czechia"
 },
 {
-"id": "S67",
+"id": "S68",
+"key": "yu2025time",
+"label": "Yu et al. (2025)",
+"year": 2025,
+"app": "General event benchmarks",
+"task": "Four-event classification on an optical processor",
+"domain": "Spatiotemporal image, Learned",
+"features": "Learned",
+"ftype": "Learned",
+"selection": "Pruning of the last layer; smaller images",
+"count": "60% of the last layer kept",
+"model": "One-layer CNN on a photonic accelerator",
+"cat": "Deep learning",
+"level": "Level 1: random or unspecified split",
+"rob": "Unclear",
+"best": "98.3% in electronics, 95% with optical convolution",
+"avail": "On request",
+"sclass": "Model compression",
+"country": "China"
+},
+{
+"id": "S69",
 "key": "yurekli2025real",
 "label": "Yürekli et al. (2025)",
 "year": 2025,
@@ -1407,7 +1449,7 @@
 "country": "Türkiye"
 },
 {
-"id": "S68",
+"id": "S70",
 "key": "zhang2025contrastive",
 "label": "Zhang et al. (2025)",
 "year": 2025,
@@ -1428,7 +1470,7 @@
 "country": "China"
 },
 {
-"id": "S69",
+"id": "S71",
 "key": "zhu2025controllable",
 "label": "Zhu et al. (2025)",
 "year": 2025,
@@ -1449,7 +1491,7 @@
 "country": "China"
 },
 {
-"id": "S70",
+"id": "S72",
 "key": "almukhametov2026argus",
 "label": "Almukhametov et al. (2026)",
 "year": 2026,
@@ -1470,7 +1512,7 @@
 "country": "Australia"
 },
 {
-"id": "S71",
+"id": "S73",
 "key": "benbrahim2026noise",
 "label": "Benbrahim et al. (2026)",
 "year": 2026,
@@ -1491,7 +1533,7 @@
 "country": "China"
 },
 {
-"id": "S72",
+"id": "S74",
 "key": "chen2026distributed",
 "label": "Chen and Zhang (2026)",
 "year": 2026,
@@ -1512,7 +1554,7 @@
 "country": "Hong Kong"
 },
 {
-"id": "S73",
+"id": "S75",
 "key": "corsaro2026transformer",
 "label": "Corsaro et al. (2027)",
 "year": 2026,
@@ -1533,7 +1575,7 @@
 "country": "Italy"
 },
 {
-"id": "S74",
+"id": "S76",
 "key": "dione2026dastatformer",
 "label": "Dione et al. (2026)",
 "year": 2026,
@@ -1554,7 +1596,7 @@
 "country": "France"
 },
 {
-"id": "S75",
+"id": "S77",
 "key": "duan2026cross",
 "label": "Duan et al. (2026a)",
 "year": 2026,
@@ -1575,7 +1617,28 @@
 "country": "China"
 },
 {
-"id": "S76",
+"id": "S78",
+"key": "fan2026deep",
+"label": "Fan et al. (2026)",
+"year": 2026,
+"app": "Pipelines and cables",
+"task": "Detect bird calls and name the species",
+"domain": "Cepstral, Time-frequency, Learned",
+"features": "Log-mel bands; MFCC and delta MFCC",
+"ftype": "Hybrid",
+"selection": "None",
+"count": "Not applicable",
+"model": "Multi-scale CNN with denoising autoencoder; attention and BiLSTM for detection",
+"cat": "Hybrid",
+"level": "Level 2: separate recordings, events or times",
+"rob": "Low",
+"best": "97.48% detection; 95.67% for 11 species",
+"avail": "On request",
+"sclass": "None",
+"country": "China"
+},
+{
+"id": "S79",
 "key": "gao2026nanonet",
 "label": "Gao et al. (2026)",
 "year": 2026,
@@ -1596,7 +1659,7 @@
 "country": "China"
 },
 {
-"id": "S77",
+"id": "S80",
 "key": "gkontzis2026hybrid",
 "label": "Gkontzis and Tomkos (2026)",
 "year": 2026,
@@ -1617,7 +1680,7 @@
 "country": "Greece"
 },
 {
-"id": "S78",
+"id": "S81",
 "key": "iribas2026physically",
 "label": "Iribas et al. (2026)",
 "year": 2026,
@@ -1638,7 +1701,7 @@
 "country": "Spain"
 },
 {
-"id": "S79",
+"id": "S82",
 "key": "jeong2026dygnn",
 "label": "Jeong et al. (2026)",
 "year": 2026,
@@ -1659,7 +1722,7 @@
 "country": "South Korea"
 },
 {
-"id": "S80",
+"id": "S83",
 "key": "jiang2026application",
 "label": "Jiang et al. (2026)",
 "year": 2026,
@@ -1680,7 +1743,7 @@
 "country": "China"
 },
 {
-"id": "S81",
+"id": "S84",
 "key": "khan2026event",
 "label": "Khan et al. (2026)",
 "year": 2026,
@@ -1701,7 +1764,7 @@
 "country": "Malaysia"
 },
 {
-"id": "S82",
+"id": "S85",
 "key": "lin2026lightweight",
 "label": "Lin et al. (2026)",
 "year": 2026,
@@ -1722,7 +1785,7 @@
 "country": "China"
 },
 {
-"id": "S83",
+"id": "S86",
 "key": "liu2026full",
 "label": "Liu et al. (2026)",
 "year": 2026,
@@ -1743,7 +1806,7 @@
 "country": "China"
 },
 {
-"id": "S84",
+"id": "S87",
 "key": "lyu2026rockfall",
 "label": "Lyu et al. (2026)",
 "year": 2026,
@@ -1764,7 +1827,7 @@
 "country": "Hong Kong"
 },
 {
-"id": "S85",
+"id": "S88",
 "key": "mishima2026monitoring",
 "label": "Mishima et al. (2026)",
 "year": 2026,
@@ -1785,7 +1848,7 @@
 "country": "Japan"
 },
 {
-"id": "S86",
+"id": "S89",
 "key": "morellmonzo2026multispectral",
 "label": "Morell-Monzó et al. (2026)",
 "year": 2026,
@@ -1806,7 +1869,7 @@
 "country": "Spain"
 },
 {
-"id": "S87",
+"id": "S90",
 "key": "qiao2026disturbance",
 "label": "Qiao et al. (2026)",
 "year": 2026,
@@ -1827,7 +1890,7 @@
 "country": "China"
 },
 {
-"id": "S88",
+"id": "S91",
 "key": "ribeiro2026generalizable",
 "label": "Ribeiro et al. (2026)",
 "year": 2026,
@@ -1848,7 +1911,7 @@
 "country": "Brazil"
 },
 {
-"id": "S89",
+"id": "S92",
 "key": "sawi2026rapid",
 "label": "Sawi et al. (2026)",
 "year": 2026,
@@ -1869,7 +1932,7 @@
 "country": "United States"
 },
 {
-"id": "S90",
+"id": "S93",
 "key": "shi2026gait",
 "label": "Shi et al. (2026)",
 "year": 2026,
@@ -1890,7 +1953,7 @@
 "country": "China"
 },
 {
-"id": "S91",
+"id": "S94",
 "key": "sun2026physics",
 "label": "Sun et al. (2026)",
 "year": 2026,
@@ -1911,7 +1974,7 @@
 "country": "China"
 },
 {
-"id": "S92",
+"id": "S95",
 "key": "tian2026monitoring",
 "label": "Tian et al. (2027)",
 "year": 2026,
@@ -1932,7 +1995,7 @@
 "country": "United States"
 },
 {
-"id": "S93",
+"id": "S96",
 "key": "wan2026physics",
 "label": "Wan et al. (2026)",
 "year": 2026,
@@ -1953,7 +2016,7 @@
 "country": "China"
 },
 {
-"id": "S94",
+"id": "S97",
 "key": "wang2026topology",
 "label": "Wang and Wang (2026)",
 "year": 2026,
@@ -1974,7 +2037,7 @@
 "country": "China"
 },
 {
-"id": "S95",
+"id": "S98",
 "key": "yeke2026otdr",
 "label": "Yeke et al. (2026)",
 "year": 2026,
@@ -1995,7 +2058,7 @@
 "country": "Türkiye"
 },
 {
-"id": "S96",
+"id": "S99",
 "key": "zhang2026lightweight",
 "label": "Zhang et al. (2026c)",
 "year": 2026,
@@ -2016,7 +2079,7 @@
 "country": "China"
 },
 {
-"id": "S97",
+"id": "S100",
 "key": "zhang2026mtfnet",
 "label": "Zhang et al. (2026b)",
 "year": 2026,
@@ -2037,7 +2100,7 @@
 "country": "China"
 },
 {
-"id": "S98",
+"id": "S101",
 "key": "zhang2026support",
 "label": "Zhang et al. (2026d)",
 "year": 2026,
@@ -2058,7 +2121,7 @@
 "country": "China"
 },
 {
-"id": "S99",
+"id": "S102",
 "key": "zhang2026pipeline",
 "label": "Zhang et al. (2026a)",
 "year": 2026,

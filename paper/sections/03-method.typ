@@ -15,7 +15,7 @@ The review follows PRISMA 2020 @page2021prisma and its extension for searches, P
 === Identification
 Searches ran in two rounds (@tab:sources). On April 10, 2026, the authors queried Web of Science, Scopus and IEEE Xplore for open-access papers in English from 2020 to 2025. The search string joins four groups of terms with AND: the sensor, the representation, the learning method and the application (@tab:terms). The second round, on December 27, 2026, covered OpenAlex @priem2022openalex and Europe PMC and extended the window to the day of the search. It also added queries aimed at feature selection, Transformers and lightweight models, which the first string had reached only in part. The two rounds returned #n("identified") records, #n("duplicates") of them duplicates. Google Scholar was left out because its result lists cannot be filtered or reproduced reliably.
 
-#fig("prisma", wide: true, alt: "PRISMA flow diagram from 878 records to 99 included studies")[PRISMA 2020 flow of records. Open access was a condition for screening, so records without a free full text leave the flow early. #drawn]
+#fig("prisma", wide: true, alt: "PRISMA flow diagram from 878 records to 102 included studies")[PRISMA 2020 flow of records. Open access was a condition for screening, so records without a free full text leave the flow early. #drawn]
 
 #tbl("sources", [Sources searched.],
   notes: [The full search strings are in the workbook.],
@@ -76,7 +76,7 @@ For each included study we filled #n("fields") fields on the data, preprocessing
 
 - _Feature type_ is handcrafted when every model input is a designed descriptor, learned when the network derives its features from the signal or an image of it, and hybrid when both are combined.
 - _Feature domain_ names what the features describe: time, frequency, time–frequency, wavelet, cepstral, mode decomposition, spatial, spatiotemporal image, entropy, or a learned representation. A study can have several.
-- _Selection class_ names any step that removes inputs or shrinks the model.
+- _Selection class_ names any step that removes inputs, shrinks the model or shows which inputs it relies on.
 - _Validation level_ records how far the test data lie from the training data. Level 1 is a random or unspecified split. Level 2 holds out whole recordings, events or periods. Level 3 tests on another day, site, array or data set.
 - _Geo-discipline_ names what a study asks of the ground or of a structure in it, from earthquakes to voids under a track. Studies on people, fences or public event sets get no such code, and a study can have two.
 

@@ -48,7 +48,7 @@ _Sensors_ alone published #n("venue/Sensors") of the #n("included") studies, and
 
 == Public data sets
 
-#tbl("datasets", [Public data sets used by the included studies.],
+#tbl("datasets", [Main public data sets used by the included studies.],
   notes: [Studies is the number of included papers that use the set.],
   (1.75fr, 2.3fr, 1.6fr, auto), align: (left, left, left, right),
   [Data set], [Content], [Size], [Studies],
@@ -60,6 +60,7 @@ _Sensors_ alone published #n("venue/Sensors") of the #n("included") studies, and
   [DAS1K, used by #by("sun2026physics")], [Ten third-party events near a pipeline], [4,008 samples], [1],
   [#by("rodriguez2025automatic")], [Channel quality on four offshore arrays], [About 50,000 channels], [1],
   [#by("corsaro2026transformer")], [Earthquakes at two volcanic sites], [200 training and 100 test events], [1],
+  [Utah FORGE, used by #by("yu2024daseventnet")], [Microseismic events while a geothermal well was stimulated], [Seven days, 1,021 channels, 4 kHz], [1],
 )
 
 Data can be downloaded for #n("avail/Public") studies. Another #n("avail/On request") offer it on request, #w("avail/Not available") state that it cannot be shared, and #n("avail/Not stated") say nothing. Two public sets have become the common yardstick (@tab:datasets). The BJTU set is used by #n("bjtu") studies and the campus set of #by("tomasov2025comprehensive") by #n("tomasov"). They make results comparable, but both were recorded at one place, and @sec:discussion shows how much the score depends on the way they are split. For earth science, PubDAS collects larger open recordings @spica2023pubdas.

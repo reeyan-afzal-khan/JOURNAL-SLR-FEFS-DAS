@@ -32,8 +32,8 @@
 
 % room for floats, small type for the references
 \setcounter{topnumber}{4}\setcounter{dbltopnumber}{3}\setcounter{totalnumber}{6}
-\renewcommand{\topfraction}{.95}\renewcommand{\dbltopfraction}{.82}\renewcommand{\textfraction}{.05}
-\renewcommand{\floatpagefraction}{.85}\renewcommand{\dblfloatpagefraction}{.85}
+\renewcommand{\topfraction}{.95}\renewcommand{\dbltopfraction}{.95}\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.85}\renewcommand{\dblfloatpagefraction}{.92}
 \emergencystretch=1.5em
 \clubpenalty=1000\widowpenalty=3000
 \def\bibfont{\footnotesize}
@@ -43,7 +43,7 @@
 \begin{frontmatter}
 \title{A systematic review on feature extraction and selection in distributed acoustic sensing data: Enabling lightweight and efficient learning across applications}
 \begin{abstract}
-Distributed acoustic sensing (DAS) turns an optical fiber in the ground into thousands of vibration sensors. The models that read its data are growing from small classifiers into Transformers, which are costly to run and hard to explain. This review asks which features such models need and which can be discarded. Following PRISMA 2020, we identified 878 records and included 99 open-access studies from 2020 to 2026, 48 of them on questions about the ground or structures in it. We coded 98 findings on 17 feature families and 116 comparisons in which a study changed one element at a time. Three families are worth keeping: energy in the frequency band of the source (10 of 11 findings in support), spatial context across channels (11 of 14), and compact codes trained for the task (4 of 5). Sub-bands outside the source band and the phase of spectral coefficients can be discarded first. Choosing the band before computing features raised the score in every comparison, while selecting a feature subset cost a median of 3.2 points. On the most used benchmark, a network with 1,391 parameters matched a Transformer 20,000 times its size. The evidence has a weak spot: only 25 studies test on separate recordings, days or sites, and scores fell by a median of 12.3 points on new data. We turn these findings into twelve starting features in physical units, a five-step workflow for lightweight models, a reporting checklist and the outline of a benchmark for geo-disciplines.
+Distributed acoustic sensing (DAS) turns an optical fiber in the ground into thousands of vibration sensors. The models that read its data are growing from small classifiers into Transformers, which are costly to run and hard to explain. This review asks which features such models need and which can be discarded. Following PRISMA 2020, we identified 878 records and included 102 open-access studies from 2020 to 2026, 49 of them on questions about the ground or structures in it. We coded 103 findings on 17 feature families and 122 comparisons in which a study changed one element at a time. Three families are worth keeping: energy in the frequency band of the source (10 of 11 findings in support), spatial context across channels (11 of 14), and compact codes trained for the task (4 of 5). Sub-bands outside the source band and the phase of spectral coefficients can be discarded first. Choosing the band before computing features raised the score in every comparison, while selecting a feature subset cost a median of 3.2 points. On the most used benchmark, a network with 1,391 parameters matched a Transformer 20,000 times its size. The evidence has a weak spot: only 26 studies test on separate recordings, days or sites, and scores fell by a median of 12.3 points on new data. We turn these findings into twelve starting features in physical units, a five-step workflow for lightweight models, a reporting checklist and the outline of a benchmark for geo-disciplines.
 \end{abstract}
 \begin{keyword}
 Distributed acoustic sensing \sep Feature extraction \sep Feature selection \sep Dimensionality reduction \sep Lightweight models \sep Machine learning \sep Systematic literature review
@@ -80,10 +80,10 @@ Large models are worth their cost only if they find something that simpler featu
 The paper makes six contributions:
 
 \begin{enumerate}
-\item a review of 99 open-access studies from 2020 to 2026 in ten application areas, 48 of them on questions about the ground or structures in it. It is reported under the 2020 edition of the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA), with every screening decision, code and quality score in an open Excel workbook;
+\item a review of 102 open-access studies from 2020 to 2026 in ten application areas, 49 of them on questions about the ground or structures in it. It is reported under the 2020 edition of the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA), with every screening decision, code and quality score in an open Excel workbook;
 \item a synthesis of extraction methods by signal domain and of selection methods by mechanism;
-\item an evidence scorecard, built from 98 coded findings, that sorts 17 feature families into keep, conditional, discard first and too few studies;
-\item a set of 116 before-and-after comparisons taken inside single studies, which shows what spatial context, fusion, selection, compression, larger models and new test data each do to the score;
+\item an evidence scorecard, built from 103 coded findings, that sorts 17 feature families into keep, conditional, discard first and too few studies;
+\item a set of 122 before-and-after comparisons taken inside single studies, which shows what spatial context, fusion, selection, compression, larger models and new test data each do to the score;
 \item a set of twelve starting features in hertz and meters, released as code, and a five-step workflow for lightweight DAS models;
 \item a reporting checklist and the outline of a DAS benchmark for geo-disciplines.
 \end{enumerate}
@@ -119,7 +119,7 @@ Review & Field & Type & Main subject & Added here \\
 \citet*{markom2025systematic} & General & Systematic & Advances, applications and challenges & Synthesis at the level of features \\
 \citet*{rashid2025research} & Seismology & Narrative & Fiber design, deployment and seismic applications & Features and models beyond seismology \\
 \citet*{shao2025artificial} & General & Narrative & Artificial intelligence from augmentation and preprocessing to recognition & Evidence on which inputs can be dropped \\
-\textbf{This review} & \textbf{Ten applications} & \textbf{Systematic, 99 studies} & \textbf{Feature extraction and feature selection for DAS models, 2020 to 2026} & \textbf{Scorecard of 17 feature families; 116 within-study comparisons} \\
+\textbf{This review} & \textbf{Ten applications} & \textbf{Systematic, 102 studies} & \textbf{Feature extraction and feature selection for DAS models, 2020 to 2026} & \textbf{Scorecard of 17 feature families; 122 within-study comparisons} \\
 \bottomrule
 \end{tabularx}
 \par\vspace{3pt}{\notefont Entries for earlier reviews are based on their titles and abstracts.\par}
@@ -182,7 +182,7 @@ Round 2 only & separate queries for feature selection and importance; Transforme
 \end{table}
 
 \subsubsection{Screening}
-Every extraction had to be checkable against the full text, so only open-access papers were eligible. That rule removed 352 of the 680 unique records. It is the largest filter in this review, and Section~\ref{sec:limits} returns to it. The remaining 328 titles and abstracts were rated on two questions. Does the work use optical DAS data and a model learned from data? Does it report a feature set, a signal representation, a selection step or the efficiency of the model? Each answer scored 0, 0.5 or 1. A record passed with a total of at least 1.5 and no exclusion code (Table~\ref{tab:criteria}). This step excluded 159 records, 88 of them because they were preprints, reviews, theses or other items that are not peer-reviewed primary papers.
+Every extraction had to be checkable against the full text, so only open-access papers were eligible. That rule removed 352 of the 680 unique records. It is the largest filter in this review, and Section~\ref{sec:limits} returns to it. The remaining 328 titles and abstracts were rated on two questions. Does the work use optical DAS data and a model learned from data? Does it report a feature set, a signal representation, a selection step or the efficiency of the model? Each answer scored 0, 0.5 or 1. A record passed with a total of at least 1.5 and no exclusion code (Table~\ref{tab:criteria}). This step excluded 165 records, 89 of them because they were preprints, reviews, theses or other items that are not peer-reviewed primary papers.
 
 \begin{table}[!t]
 \caption{Exclusion criteria and their effect.}\label{tab:criteria}
@@ -191,22 +191,22 @@ Every extraction had to be checkable against the full text, so only open-access 
 \toprule
 Code & Excluded when the paper & Abstract & Full text \\
 \midrule
-EC1 & does not use optical DAS data & 22 & 2 \\
-EC2 & is not a peer-reviewed primary journal or conference paper & 88 & 0 \\
-EC3 & is not in English & 3 & 2 \\
+EC1 & does not use optical DAS data & 22 & 3 \\
+EC2 & is not a peer-reviewed primary journal or conference paper & 89 & 0 \\
+EC3 & is not in English & 8 & 2 \\
 EC4 & only restores or denoises the signal & 27 & 0 \\
 EC5 & has no model learned from data & 18 & 1 \\
 EC6 & does not describe a representation that can be coded & 1 & 0 \\
 EC7 & is an earlier report of an included study & 0 & 1 \\
 EC8 & scores below 2.5 of 4 for quality & -- & 3 \\
-\textbf{Total} &  & \textbf{159} & \textbf{9} \\
+\textbf{Total} &  & \textbf{165} & \textbf{10} \\
 \bottomrule
 \end{tabularx}
 \par\vspace{3pt}{\notefont The last code applies only after full-text reading.\par}
 \end{table}
 
 \subsubsection{Eligibility}
-Screening left 169 reports, and reference lists and hand searching added 5. We obtained the full text of 108 of these 174. The other 66 could not be retrieved, 51 of them because the site that hosts them refused automated access. Each full text was scored on the four questions in Table~\ref{tab:quality}, and papers below 2.5 of 4 were dropped. The workflow we followed used a bar of 3.5. We set a lower one and kept the score as a variable, because weak reporting is itself a finding. After 9 exclusions, 99 studies remained; 33 of them scored 4.0 and 46 scored 3.5.
+Screening left 163 reports, and reference lists and hand searching added 5. We obtained the full text of 112 of these 168. The other 56 could not be retrieved, 48 of them because the site that hosts them refused automated access. Each full text was scored on the four questions in Table~\ref{tab:quality}, and papers below 2.5 of 4 were dropped. The workflow we followed used a bar of 3.5. We set a lower one and kept the score as a variable, because weak reporting is itself a finding. After 10 exclusions, 102 studies remained; 35 of them scored 4.0 and 47 scored 3.5.
 
 \begin{table}[!t]
 \caption{Quality questions and scores of the included studies.}\label{tab:quality}
@@ -215,10 +215,10 @@ Screening left 169 reports, and reference lists and hand searching added 5. We o
 \toprule
 Item & Full mark when & 1 & 0.5 & 0 \\
 \midrule
-Objectives & the task and the research aim are explicit & 99 & 0 & 0 \\
-Methodology & data, features, model and split can be followed & 91 & 8 & 0 \\
-Limitations & the limits of the work are discussed & 34 & 61 & 4 \\
-Findings & claims are backed by reported results & 82 & 17 & 0 \\
+Objectives & the task and the research aim are explicit & 102 & 0 & 0 \\
+Methodology & data, features, model and split can be followed & 94 & 8 & 0 \\
+Limitations & the limits of the work are discussed & 36 & 62 & 4 \\
+Findings & claims are backed by reported results & 85 & 17 & 0 \\
 \bottomrule
 \end{tabularx}
 \par\vspace{3pt}{\notefont The three columns on the right count studies.\par}
@@ -230,7 +230,7 @@ For each included study we filled 63 fields on the data, preprocessing, segmenta
 \begin{itemize}
 \item \emph{Feature type} is handcrafted when every model input is a designed descriptor, learned when the network derives its features from the signal or an image of it, and hybrid when both are combined.
 \item \emph{Feature domain} names what the features describe: time, frequency, time--frequency, wavelet, cepstral, mode decomposition, spatial, spatiotemporal image, entropy, or a learned representation. A study can have several.
-\item \emph{Selection class} names any step that removes inputs or shrinks the model.
+\item \emph{Selection class} names any step that removes inputs, shrinks the model or shows which inputs it relies on.
 \item \emph{Validation level} records how far the test data lie from the training data. Level 1 is a random or unspecified split. Level 2 holds out whole recordings, events or periods. Level 3 tests on another day, site, array or data set.
 \item \emph{Geo-discipline} names what a study asks of the ground or of a structure in it, from earthquakes to voids under a track. Studies on people, fences or public event sets get no such code, and a study can have two.
 \end{itemize}
@@ -240,13 +240,13 @@ Risk of bias was rated high when we found a specific leakage route or a very sma
 \subsubsection{Synthesis}
 The studies use different events, classes and metrics, so a meta-analysis would average numbers that do not measure the same thing. We used two methods that avoid this and report them under the SWiM guideline for synthesis without meta-analysis~\citep{campbell2020synthesis}.
 
-The first counts the direction of effect~\citep{mckenzie2019synthesizing}. Each finding about a feature family was coded as supporting, neutral or against, with the kind of evidence behind it. This gave 98 findings from 57 studies. For a family $f$ with $S$ supporting, $N$ neutral and $A$ opposing findings, the support share is
+The first counts the direction of effect~\citep{mckenzie2019synthesizing}. Each finding about a feature family was coded as supporting, neutral or against, with the kind of evidence behind it. This gave 103 findings from 60 studies. For a family $f$ with $S$ supporting, $N$ neutral and $A$ opposing findings, the support share is
 \begin{equation}
 s_{f} = \frac{S_{f}}{S_{f} + N_{f} + A_{f}}.\label{eq:share}
 \end{equation}
 A family covered by at least three studies is rated \emph{keep} when $s_{f} \ge  0.7$, \emph{discard first} when opposing findings make up at least half and outnumber the supporting ones, and \emph{conditional} otherwise. Families with fewer than three studies get no verdict. Wilson intervals at the 95\% level~\citep{wilson1927probable} show how little evidence some families have. Since the bar of 0.7 is a choice, we repeated the verdicts with bars from 0.6 to 0.8.
 
-The second method compares values inside one study. We extracted 116 pairs from 49 studies in which the authors changed one element and kept the rest fixed as far as the paper shows, for example the same network with and without spatial features. Changes are signed so that a positive value always means better. Several pairs can come from one paper and are not independent, so we report medians twice: over all pairs, and with one value per study, which is the median of its pairs. For kinds of comparison covered by at least six studies, the ranks of these values also give a 95\% interval for the median that assumes nothing about their distribution. We ran no significance tests.
+The second method compares values inside one study. We extracted 122 pairs from 52 studies in which the authors changed one element and kept the rest fixed as far as the paper shows, for example the same network with and without spatial features. Changes are signed so that a positive value always means better. Several pairs can come from one paper and are not independent, so we report medians twice: over all pairs, and with one value per study, which is the median of its pairs. For kinds of comparison covered by at least six studies, the ranks of these values also give a 95\% interval for the median that assumes nothing about their distribution. We ran no significance tests.
 
 \subsubsection{Automation}
 The second round of searching, the ratings and the data extraction were carried out with a large language model, Claude Opus 5.6 (Anthropic), that worked from the written codebook and the full texts. Each decision is stored with its score and code, and each compared value with the table or figure it came from, so a reader can check or overturn it. The workbook has blank columns for a second reviewer. An independent second screening has not been done, and we therefore report no agreement statistic such as Cohen's kappa~\citep{cohen1960coefficient}.
@@ -257,7 +257,7 @@ All charts are drawn from the workbook by Python scripts that use Matplotlib and
 
 \section{Research landscape}\label{sec:landscape}
 
-This section describes the 99 included studies as a body of work: when they appeared, what they are about, who wrote them and which data they share.
+This section describes the 102 included studies as a body of work: when they appeared, what they are about, who wrote them and which data they share.
 
 \begin{figure*}[t]
 \centering
@@ -267,17 +267,17 @@ This section describes the 99 included studies as a body of work: when they appe
 
 \subsection{Publication trends and focus areas}
 
-Output grew from 6 studies in 2020 to 30 in 2026, and more than half of the sample appeared in the last two years (Fig.~\ref{fig:landscape}). The dip in 2024 should not be read as fading interest. Only open-access papers were eligible, so the yearly counts also reflect where authors chose to publish.
+Output grew from 6 studies in 2020 to 31 in 2026, and more than half of the sample appeared in the last two years (Fig.~\ref{fig:landscape}). The dip in 2024 should not be read as fading interest. Only open-access papers were eligible, so the yearly counts also reflect where authors chose to publish.
 
-Two applications make up almost half of the work: pipelines and cables (24 studies) and perimeter security with human activity (22). Both ask the same question, whether somebody is digging, walking or driving where they should not. Another 14 studies use public or laboratory event sets without a single application in mind. Seismology follows with nine, road traffic with eight and railways with seven. Wells, marine cables and industrial machinery have two to four studies each, so conclusions for those fields rest on thin ground.
+Two applications make up almost half of the work: pipelines and cables (25 studies) and perimeter security with human activity (22). Both ask the same question, whether somebody is digging, walking or driving where they should not. Another 15 studies use public or laboratory event sets without a single application in mind. Seismology follows with 10, road traffic with eight and railways with seven. Wells, marine cables and industrial machinery have two to four studies each, so conclusions for those fields rest on thin ground.
 
-Sorted by question and not by industry, 48 of the 99 studies ask something of the ground or of a structure in it. Buried pipelines and cables come first (24), then earthquakes and other geophysical signals (nine), wells and storage sites (four) and rockfall (four). Tunnels, marine cables and belt conveyors have three each, and defects in the track bed two. Section~\ref{sec:geo} returns to these groups.
+Sorted by question and not by industry, 49 of the 102 studies ask something of the ground or of a structure in it. Buried pipelines and cables come first (24), then earthquakes and other geophysical signals (10), wells and storage sites (five) and rockfall (four). Tunnels, marine cables and belt conveyors have three each, and defects in the track bed two. Section~\ref{sec:geo} returns to these groups.
 
-The choice of features differs between fields. Learned features lead for pipelines, perimeters and benchmarks. All five studies on structures and tunnels and three of the four on industrial machinery use handcrafted ones. Data are scarce there, with as few as 205 samples in one study~\citep{brusamarello2024multilayer}, and small samples favor designed descriptors. Supervised learning is the norm throughout (85 studies); nine use semi- or self-supervised training and five work without labels.
+The choice of features differs between fields. Learned features lead for pipelines, perimeters and benchmarks. All five studies on structures and tunnels and three of the four on industrial machinery use handcrafted ones. Data are scarce there, with as few as 205 samples in one study~\citep{brusamarello2024multilayer}, and small samples favor designed descriptors. Supervised learning is the norm throughout (88 studies); nine use semi- or self-supervised training and five work without labels.
 
 \subsection{Global distribution}
 
-First authors come from 20 countries and territories. China leads with 54 studies, ahead of the United States (8), Spain (6), Türkiye (5), Russia (4) and Brazil (3). When every affiliation is counted, 56 studies involve an institution in mainland China. Collaboration across borders is less common than these figures suggest: 17 papers list affiliations from more than one country.
+First authors come from 20 countries and territories. China leads with 56 studies, ahead of the United States (9), Spain (6), Türkiye (5), Russia (4) and Brazil (3). When every affiliation is counted, 58 studies involve an institution in mainland China. Collaboration across borders is less common than these figures suggest: 18 papers list affiliations from more than one country.
 
 The concentration matters for transfer. Soil, cable type, traffic and construction machines differ between regions, and only 12 studies test their model on another day, site, array or data set (Section~\ref{sec:discussion}).
 
@@ -292,7 +292,7 @@ Name & Publisher or country & Studies \\
 \midrule
 \emph{Sensors} & MDPI & 29 \\
 \emph{IEEE Access} & IEEE & 8 \\
-\emph{Scientific Reports} & Springer Nature & 5 \\
+\emph{Scientific Reports} & Springer Nature & 6 \\
 \emph{Applied Sciences} & MDPI & 4 \\
 \emph{Electronics} & MDPI & 4 \\
 \emph{Journal of Physics: Conference Series} & IOP & 4 \\
@@ -309,12 +309,12 @@ Jiageng Chen, Zhao Ge, Yi Shi, Ming Tang, Hao Wu & China & 3 each \\
 
 Table~\ref{tab:leaders} lists the names that occur most often. Three groups stand out for sustained work. Shanghai Jiao Tong University moved from self-supervised pre-training~\citep{duan2026cross, duan2025self} to networks with fewer than 2,000 parameters~\citep{gao2026nanonet}. The Wuhan National Laboratory for Optoelectronics followed one line from a time--space network~\citep{ge2022high} through quantization~\citep{luo2023real} to a distilled model on a field-programmable gate array (FPGA)~\citep{luo2025real}. Beijing Jiaotong University (BJTU) studied intrusion, track defects and tunnel vibration~\citep{han2025abnormal, he2023defect, wang2020multi} and released the data set that others use most~\citep{cao2023open}.
 
-\emph{Sensors} alone published 29 of the 99 studies, and MDPI journals together 47. IEEE venues hold 18. The open-access rule shapes this ranking, because subscription papers in optics and IEEE journals never entered the screening.
+\emph{Sensors} alone published 29 of the 102 studies, and MDPI journals together 47. IEEE venues hold 18. The open-access rule shapes this ranking, because subscription papers in optics and IEEE journals never entered the screening.
 
 \subsection{Public data sets}
 
 \begin{table}[!t]
-\caption{Public data sets used by the included studies.}\label{tab:datasets}
+\caption{Main public data sets used by the included studies.}\label{tab:datasets}
 \tablefont
 \begin{tabularx}{\linewidth}{@{}>{\hsize=0.9292\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.2212\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.8496\hsize\linewidth=\hsize\raggedright\arraybackslash}Xr@{}}
 \toprule
@@ -328,16 +328,17 @@ BJTU $\varphi$-OTDR, \citet*{cao2023open} & Six staged events on 5 and 10 km lab
 DAS1K, used by \citet*{sun2026physics} & Ten third-party events near a pipeline & 4,008 samples & 1 \\
 \citet*{rodriguez2025automatic} & Channel quality on four offshore arrays & About 50,000 channels & 1 \\
 \citet*{corsaro2026transformer} & Earthquakes at two volcanic sites & 200 training and 100 test events & 1 \\
+Utah FORGE, used by \citet*{yu2024daseventnet} & Microseismic events while a geothermal well was stimulated & Seven days, 1,021 channels, 4 kHz & 1 \\
 \bottomrule
 \end{tabularx}
 \par\vspace{3pt}{\notefont Studies is the number of included papers that use the set.\par}
 \end{table}
 
-Data can be downloaded for 28 studies. Another 33 offer it on request, six state that it cannot be shared, and 32 say nothing. Two public sets have become the common yardstick (Table~\ref{tab:datasets}). The BJTU set is used by 12 studies and the campus set of \citet*{tomasov2025comprehensive} by 6. They make results comparable, but both were recorded at one place, and Section~\ref{sec:discussion} shows how much the score depends on the way they are split. For earth science, PubDAS collects larger open recordings~\citep{spica2023pubdas}.
+Data can be downloaded for 29 studies. Another 35 offer it on request, six state that it cannot be shared, and 32 say nothing. Two public sets have become the common yardstick (Table~\ref{tab:datasets}). The BJTU set is used by 12 studies and the campus set of \citet*{tomasov2025comprehensive} by 6. They make results comparable, but both were recorded at one place, and Section~\ref{sec:discussion} shows how much the score depends on the way they are split. For earth science, PubDAS collects larger open recordings~\citep{spica2023pubdas}.
 
 \section{Feature extraction (RQ1)}\label{sec:extraction}
 
-Most studies let a network find its features. Of the 99, 59 rely on learned features, 29 on handcrafted ones, and 11 combine the two (Fig.~\ref{fig:sunburst}). The history is not a simple march toward deep learning, though: handcrafted pipelines still make up 8 of the 30 studies from 2026. Fig.~\ref{fig:taxonomy} lists the families by what they describe, and Fig.~\ref{fig:evidence-map} shows where each one is used. A study can count in several families.
+Most studies let a network find its features. Of the 102, 61 rely on learned features, 29 on handcrafted ones, and 12 combine the two (Fig.~\ref{fig:sunburst}). The history is not a simple march toward deep learning, though: handcrafted pipelines still make up 8 of the 31 studies from 2026. Fig.~\ref{fig:taxonomy} lists the families by what they describe, and Fig.~\ref{fig:evidence-map} shows where each one is used. A study can count in several families.
 
 \begin{figure}[!t]
 \centering
@@ -366,7 +367,7 @@ Time-domain descriptors summarize the waveform of one channel: energy, root mean
 
 They can carry a classifier a long way. \citet*{zhang2026pipeline} separated leaks, hammering, pipe strikes and noise with short-time energy, zero-crossing rate and kurtosis compressed to six values, and reported 98.71\% accuracy. \citet*{corera2023long} sorted vehicles into seven classes with four quantities chosen on physical grounds: amplitude follows weight, and the sign of the velocity gives the direction. In DAStatFormer, time statistics alone reached 99.1\% on the BJTU benchmark, and all 24 attributes together 99.48\%~\citep{dione2026dastatformer}.
 
-Two weaknesses recur. Many descriptors are copies of each other. \citet*{han2025abnormal} dropped variance, standard deviation, shape factor, kurtosis and clearance factor as redundant and kept 15 of 20 features. And amplitude depends on the distance to the source, the coupling of the cable and the gauge length~\citep{dean2017effect}, so absolute energy describes the site as much as the event. None of the four features that \citet*{almukhametov2026argus} kept for their first microseismic filter was an amplitude. Higher moments are weak on their own: variance, skewness and kurtosis of decomposed modes stayed below 80\% for three digging tools in strong noise~\citep{abufana2020variational}.
+Two weaknesses recur. Many descriptors are copies of each other. \citet*{han2025abnormal} dropped variance, standard deviation, shape factor, kurtosis and clearance factor as redundant and kept 15 of 20 features. And amplitude depends on the distance to the source, the coupling of the cable and the gauge length~\citep{dean2017effect}, so absolute energy describes the site as much as the event. None of the four features that \citet*{almukhametov2026argus} kept for their first microseismic filter was an amplitude. In a geothermal well, a trigger on the ratio of short-term to long-term signal level found 1,309 events in a week, and a network that read the whole window found 7,058~\citep{yu2024daseventnet}. Higher moments are weak on their own: variance, skewness and kurtosis of decomposed modes stayed below 80\% for three digging tools in strong noise~\citep{abufana2020variational}.
 
 \subsubsection{Frequency domain and cepstrum}
 Spectral features describe how energy is spread over frequency, as the power spectral density (PSD), as summary values such as the centroid, or as the energy in a band. With $X(f)$ the discrete spectrum of one window, the energy in band $b$ and its share of the total are
@@ -377,17 +378,17 @@ The share $r_{b}$ removes the overall amplitude, which makes it less sensitive t
 
 Thirty-three studies use spectral features, and in these the choice of band matters more than the choice of transform. \citet*{shi2021recognition} mapped three bands, split at 118 and 177 Hz by simulated annealing, to the color channels of an image and raised accuracy from 33.57 to 86.82\%. \citet*{ekechukwu2021well} cut the error of a downhole pressure estimate from 14.2 to 4.7 psi by using only the band below 2 Hz. \citet*{li2024detection} replaced a general feature set by band-power ratios tied to the defect and gained 8.4 points. Little is lost by coarse bands: in few-shot recognition of machines, four band energies reached 98.80\% and the full spectrum 98.85\%~\citep{luong2023shot}. One study disagrees. For events at telecom manholes, spectral density beat filter-bank energy by 1.9 to 11.3 points, depending on the classifier~\citep{zhirnov2023fiber}.
 
-Mel-frequency cepstral coefficients (MFCCs) come from speech recognition~\citep{davis1980comparison}. They bend the frequency axis to match human hearing, which has no physical meaning for a digging bucket or a train. The nine studies with cepstral inputs give a mixed picture. \citet*{liu2025rapid} fed 20 MFCCs to a liquid network with 56 neurons and classified conveyor vibrations without error, on a random split of one site. \citet*{tomasov2025advancing} found them 0.14 points better than a redundant discrete Fourier transform, at the highest computing cost of the three inputs they tried. In railway intrusion detection MFCC was the worst of four transforms~\citep{zeng2024stnet}, and when overlapping events had to be separated, speech-derived bands fell 2.3 points behind uniform ones~\citep{lin2026lightweight}.
+Mel-frequency cepstral coefficients (MFCCs) come from speech recognition~\citep{davis1980comparison}. They bend the frequency axis to match human hearing, which has no physical meaning for a digging bucket or a train. The 10 studies with cepstral inputs give a mixed picture. \citet*{liu2025rapid} fed 20 MFCCs to a liquid network with 56 neurons and classified conveyor vibrations without error, on a random split of one site. \citet*{tomasov2025advancing} found them 0.14 points better than a redundant discrete Fourier transform, at the highest computing cost of the three inputs they tried. In railway intrusion detection MFCC was the worst of four transforms~\citep{zeng2024stnet}, and when overlapping events had to be separated, speech-derived bands fell 2.3 points behind uniform ones~\citep{lin2026lightweight}. Their natural place is a source with a voice. On a scale model of a power line, images of MFCCs and their changes told the calls of eleven bird species apart at 95.7\%, with the test recordings held out~\citep{fan2026deep}.
 
 \subsubsection{Time--frequency, wavelets and mode decomposition}
-Digging, footsteps and passing vehicles change within a second, and a single spectrum blurs that change. The short-time Fourier transform (STFT) keeps it, the S-transform and synchrosqueezing sharpen it, and 22 studies use one of them, nearly always as an image for a network. Sharper maps can help: replacing the STFT by a synchrosqueezed map gained 1.8 to 5.9 points in three networks~\citep{yao2023vibration}. The image is not always needed, however. A plain picture of the waveform beat the time--frequency image by five points in fence monitoring and ran faster~\citep{zhang2022optical}, and a time--space patch beat it by 2.4 points for construction machines~\citep{ge2022high}.
+Digging, footsteps and passing vehicles change within a second, and a single spectrum blurs that change. The short-time Fourier transform (STFT) keeps it, the S-transform and synchrosqueezing sharpen it, and 23 studies use one of them, nearly always as an image for a network. Sharper maps can help: replacing the STFT by a synchrosqueezed map gained 1.8 to 5.9 points in three networks~\citep{yao2023vibration}. The image is not always needed, however. A plain picture of the waveform beat the time--frequency image by five points in fence monitoring and ran faster~\citep{zhang2022optical}, and a time--space patch beat it by 2.4 points for construction machines~\citep{ge2022high}.
 
 Wavelets trade resolution in time against resolution in frequency~\citep{mallat1989theory}. Among the 12 studies that use them, the gain sits in a few sub-bands. \citet*{kozmin2025intelligent} ranked 64 wavelet-packet channels and found that two low-frequency ones supported 98.03\% accuracy. Where whole wavelet sets were compared with plain spectra they lost, by 7.0 points against a redundant discrete Fourier transform~\citep{tomasov2025advancing} and by 0.3 to 13.4 points against spectral density~\citep{zhirnov2023fiber}.
 
 Empirical mode decomposition (EMD)~\citep{huang1998empirical} and variational mode decomposition (VMD)~\citep{dragomiretskiy2014variational} let the data define the components. Seven studies follow this route. Energy ratios of EMD modes gave 95.90\% on five disturbance events~\citep{wang2020multi}. The energy of one VMD mode beat broadband RMS by 10 points in idler diagnosis~\citep{liu2026full}. Peak, center and width of each mode gave 24 numbers that replaced 12,800 samples, with changes between $-$1.8 and +4.4 points across six classifiers~\citep{liu2025rapidb}. The weak side is transfer and cost. The EMD features that scored 95.9\% on intrusion data fell to 26\% when five vehicles had to be told apart, close to the 20\% of a blind guess~\citep{chiang2023distributed}, and the decomposition is the slowest step of an otherwise light pipeline~\citep{liu2025rapidb}.
 
 \subsubsection{Spatial and spatiotemporal features}
-A fiber samples the wavefield every few meters, so an event leaves a footprint on several channels at once. Spatial descriptors measure that footprint: how energy decays along the fiber, how coherent neighboring channels are, how the arrival moves. Twenty-one studies compute such descriptors, and 34 pass the whole time--distance window to the model as an image.
+A fiber samples the wavefield every few meters, so an event leaves a footprint on several channels at once. Spatial descriptors measure that footprint: how energy decays along the fiber, how coherent neighboring channels are, how the arrival moves. Twenty-one studies compute such descriptors, and 36 pass the whole time--distance window to the model as an image.
 
 No other domain shows gains this consistent. Removing 61 spatial descriptors from a set of 1,002 cost 5.1 points of macro-F1 on one public data set and 19.7 on another, and the 61 alone were stronger than 739 time--frequency descriptors~\citep{khan2026event}. Weighting each point by its neighbors added 8.4 to 14.6 points near a metro tunnel~\citep{han2025abnormal}. Seven spatial descriptors were worth 7.0 points of balanced accuracy for earthquakes~\citep{gkontzis2026hybrid}. \citet*{wu2020vertical} turned the spread of band energy along the fiber into an estimate of how far away someone is digging. The footprint also travels: with the covariance between channels a model kept 94.21\% accuracy on another site, and without it 68.19\%~\citep{han2025explainable}.
 
@@ -398,22 +399,22 @@ More channels are not always better. Accuracy on a plate rose from 83.60\% with 
 Learned features come out of training. They need no formula, but they need data, and their meaning has to be inferred afterwards.
 
 \subsubsection{Convolutional encoders}
-Thirty-four studies use a convolutional neural network (CNN) as the main model, reading the signal as a trace, as a time--distance window or as a time--frequency image. Inputs that keep the fiber axis hold up best. The time--space patch of \citet*{ge2022high} reached 99.90\% and lost only 0.7 points a week later, while their other inputs lost 2.0 to 2.6. On raw traces, a residual network with long kernels beat gradient boosting on 33 designed features by 5.5 points in track inspection~\citep{he2023defect}. Detection networks from computer vision find and name events in one pass at 23 to 85 frames per second~\citep{xu2022real, zhang2022optical, zhang2024distributed}.
+Thirty-seven studies use a convolutional neural network (CNN) as the main model, reading the signal as a trace, as a time--distance window or as a time--frequency image. Inputs that keep the fiber axis hold up best. The time--space patch of \citet*{ge2022high} reached 99.90\% and lost only 0.7 points a week later, while their other inputs lost 2.0 to 2.6. On raw traces, a residual network with long kernels beat gradient boosting on 33 designed features by 5.5 points in track inspection~\citep{he2023defect}. Detection networks from computer vision find and name events in one pass at 23 to 85 frames per second~\citep{xu2022real, zhang2022optical, zhang2024distributed}.
 
-Depth is rarely the limit. A shallow network behind a few simple filters beat deep pretrained networks by seven points when footsteps had to be told from false alarms~\citep{barantsov2023multichannel}. A plain CNN with 73,000 parameters reached 99.38\% on the BJTU benchmark, half a point behind a network of 3.36 million~\citep{benbrahim2026noise}, and architecture search went down to 1,391 parameters without loss~\citep{gao2026nanonet}. Transfer from natural images works if the network is fine-tuned, which gained about three points over frozen features~\citep{yeke2026otdr}.
+Depth is rarely the limit. A shallow network behind a few simple filters beat deep pretrained networks by seven points when footsteps had to be told from false alarms~\citep{barantsov2023multichannel}. A plain CNN with 73,000 parameters reached 99.38\% on the BJTU benchmark, half a point behind a network of 3.36 million~\citep{benbrahim2026noise}, and architecture search went down to 1,391 parameters without loss~\citep{gao2026nanonet}. A single convolution layer with ten 2 $\times$ 2 kernels separated four kinds of events at 98.3\%, and at 95\% when the convolution was computed with light~\citep{yu2025time}. Transfer from natural images works if the network is fine-tuned, which gained about three points over frozen features~\citep{yeke2026otdr}.
 
 \subsubsection{Recurrent networks}
-Eight studies place long short-term memory (LSTM), gated recurrent units (GRU) or a related cell after or instead of the convolution, to follow how an event unfolds~\citep{li2025event, li2025optical, zheng2022deep}. Recurrence helps when several targets overlap. A sequence decoder reached 99.33\% recall where simpler heads raised false alarms from fewer than 10 to more than 17~\citep{yang2023phase}. The length of the window matters as much as the cell. In earthquake recognition, going from 5 to 10 s gained 4.9 points, and nothing was gained beyond 15 s~\citep{zhan2024with}.
+Eight studies rest on long short-term memory (LSTM), gated recurrent units (GRU) or a related cell, placed after or instead of the convolution, to follow how an event unfolds~\citep{li2025event, li2025optical, zheng2022deep}. Recurrence helps when several targets overlap. A sequence decoder reached 99.33\% recall where simpler heads raised false alarms from fewer than 10 to more than 17~\citep{yang2023phase}. The length of the window matters as much as the cell. In earthquake recognition, going from 5 to 10 s gained 4.9 points, and nothing was gained beyond 15 s~\citep{zhan2024with}.
 
 \subsubsection{Attention and Transformers}
-Attention relates distant samples or channels directly. Thirteen studies build on a Transformer, and its gains over smaller models are uneven. It won 9.8 points when MFCC, Fourier and wavelet features were stacked, an input on which the CNN got worse~\citep{dione2025intrusion}. It won two points in vehicle counting for 36 times the parameters~\citep{colares2025fiber}. On buried-cable events it lost four points to a network 67 times smaller~\citep{jiang2025vibration}, and in phase picking a full Transformer backbone fell nine points behind a U-Net, while one small Transformer block inside the same U-Net gained three~\citep{corsaro2026transformer}. Attention seems to pay as a component more often than as a backbone.
+Attention relates distant samples or channels directly. Thirteen studies build on a Transformer, and its gains over smaller models are uneven. It won 9.8 points when MFCC, Fourier and wavelet features were stacked, an input on which the CNN got worse~\citep{dione2025intrusion}. It won two points in vehicle counting for 36 times the parameters~\citep{colares2025fiber}. On buried-cable events it lost four points to a network 67 times smaller~\citep{jiang2025vibration}, and in phase picking a full Transformer backbone fell nine points behind a U-Net, while one small Transformer block inside the same U-Net gained three~\citep{corsaro2026transformer}. In a detector of bird calls, attention added 0.8 points and separate kernels for time and frequency 3.8~\citep{fan2026deep}. Attention seems to pay as a component more often than as a backbone.
 
 \subsubsection{Self-supervised, generative and graph models}
 Fields that lack labels do not lack recordings. Self-supervised models (six studies) hide or alter part of the input and learn to restore or match it. With 90 labeled samples, the masked autoencoder of \citet*{duan2025self} cut the error from 16.5 to 10.0\%. Contrastive training reached 92.2\% without labels against 82.0\% for manual features~\citep{zhang2025contrastive}. Autoencoders and generative models (5) suit sites where only normal data exist. \citet*{almudevar2022unsupervised} detected roadworks with an area under the curve of 99.99 near the interrogator, but 74.9 at the far end of the fiber, where the signal is weak. A code is only as good as the goal it was trained for. When \citet*{kozmin2025semi} trained a 288-value code for reconstruction alone it gave 86.95\%, and 97.01\% when the classifier was trained with it. Graph networks (2) treat channels as nodes, and removing the graph cost 16.6 points in anomaly detection~\citep{jeong2025spatiotemporal}.
 
 \subsection{Hybrid features}
 
-Eleven studies give a model designed and learned features together, usually with a gain. Forty-three descriptors added 8.1 points to a raw-signal network~\citep{qin2025identification}. Statistics added 2.7 points to learned features, because statistics separated the quiet background best and learned features the impacts~\citep{qiao2026disturbance}. Joining domains helped in 10 of 11 comparisons, with a median gain of 3.0 points. The exception is instructive: stacking three feature sets lowered a CNN from 85.61 to 83.74\%~\citep{dione2025intrusion}. More input is not more information when the model is small and the sets overlap.
+Twelve studies give a model designed and learned features together, usually with a gain. Forty-three descriptors added 8.1 points to a raw-signal network~\citep{qin2025identification}. Statistics added 2.7 points to learned features, because statistics separated the quiet background best and learned features the impacts~\citep{qiao2026disturbance}. Joining domains helped in 10 of 11 comparisons, with a median gain of 3.0 points. The exception is instructive: stacking three feature sets lowered a CNN from 85.61 to 83.74\%~\citep{dione2025intrusion}. More input is not more information when the model is small and the sets overlap.
 
 \subsection{Synthesis}
 
@@ -426,13 +427,13 @@ Family & Representative methods & Describes & Main applications & Weak point for
 \midrule
 Time statistics & Energy, RMS, peak and impulse factor, kurtosis, zero-crossing rate & Temporal & Pipelines, perimeters, structures & Many are redundant; amplitude depends on distance and coupling & \citet*{zhang2026pipeline}, \citet*{corera2023long}, \citet*{han2025abnormal} & 40 \\
 Spectrum & PSD, band energy and ratios, centroid & Spectral & Pipelines, perimeters, structures & The band has to fit the source & \citet*{shi2021recognition}, \citet*{ekechukwu2021well}, \citet*{li2024detection} & 33 \\
-Cepstrum & MFCC, log-mel bands & Spectral & Pipelines, perimeters & Frequency axis made for hearing & \citet*{liu2025rapid}, \citet*{tomasov2025advancing}, \citet*{sun2026physics} & 9 \\
-Time--frequency map & STFT, S-transform, synchrosqueezing & Spectral over time & Pipelines, benchmarks & Large input; window length to tune & \citet*{yao2023vibration}, \citet*{zeng2024stnet}, \citet*{jeong2026dygnn} & 22 \\
+Cepstrum & MFCC, log-mel bands & Spectral & Pipelines, perimeters & Frequency axis made for hearing & \citet*{liu2025rapid}, \citet*{tomasov2025advancing}, \citet*{fan2026deep} & 10 \\
+Time--frequency map & STFT, S-transform, synchrosqueezing & Spectral over time & Pipelines, benchmarks & Large input; window length to tune & \citet*{yao2023vibration}, \citet*{zeng2024stnet}, \citet*{jeong2026dygnn} & 23 \\
 Wavelets & Packet energy, discrete and continuous transform & Spectral over time & Pipelines, perimeters, benchmarks & Only a few sub-bands carry the gain & \citet*{kozmin2025intelligent}, \citet*{sawi2026rapid}, \citet*{zhang2025contrastive} & 12 \\
 Mode decomposition & EMD, VMD, feature mode decomposition & Spectral over time & Perimeters, machinery & Slow; does not carry over to other tasks & \citet*{wang2020multi}, \citet*{liu2025rapidb}, \citet*{liu2026full} & 7 \\
 Spatial descriptors & Neighbor weighting, coherence, covariance, moveout & Spatial & Benchmarks, seismology, traffic & Can learn the place instead of the event & \citet*{khan2026event}, \citet*{han2025explainable}, \citet*{wu2020vertical} & 21 \\
-Spatiotemporal image & Time--distance window & Spatiotemporal & Pipelines, perimeters, seismology & Changes with gauge length and channel spacing & \citet*{ge2022high}, \citet*{dumont2020deep}, \citet*{xu2022real} & 34 \\
-CNN & 1-D and 2-D networks, residual networks, YOLO & Local patterns & All & Needs labels; often larger than necessary & \citet*{he2023defect}, \citet*{zhu2023seismic}, \citet*{gao2026nanonet} & 34 \\
+Spatiotemporal image & Time--distance window & Spatiotemporal & Pipelines, perimeters, seismology & Changes with gauge length and channel spacing & \citet*{ge2022high}, \citet*{dumont2020deep}, \citet*{xu2022real} & 36 \\
+CNN & 1-D and 2-D networks, residual networks, YOLO & Local patterns & All & Needs labels; often larger than necessary & \citet*{he2023defect}, \citet*{zhu2023seismic}, \citet*{gao2026nanonet} & 37 \\
 Transformer & Vision and signal Transformers & Long-range links & Pipelines, perimeters, traffic & Size and latency; uneven gain & \citet*{colares2025fiber}, \citet*{corsaro2026transformer}, \citet*{huang2025power} & 13 \\
 Recurrent & LSTM, GRU, liquid network, often behind a CNN & Order in time & Varied & Sequential, so harder to parallelize & \citet*{zheng2022deep}, \citet*{li2025event}, \citet*{wang2026topology} & 8 \\
 Self-supervised & Masked autoencoder, contrastive learning & What the pretext task needs & Benchmarks, perimeters, marine & Heavy pre-training & \citet*{duan2025self}, \citet*{duthe2024unsupervised}, \citet*{shi2026gait} & 6 \\
@@ -443,11 +444,11 @@ Graph network & Graph convolution and attention & Links between channels & Perim
 \par\vspace{3pt}{\notefont \emph{n} is the number of studies; a study can appear in several of the first eight rows and once in the last six, which count the main model.\par}
 \end{table*}
 
-Table~\ref{tab:extraction} sums up the families. The answer to RQ1 has three parts. Learned features are used most (59 studies, or 60\%), and convolution remains the workhorse behind them. The domains that studies draw on most are temporal (40), spatiotemporal (34) and spectral (33). And each domain answers a different question about the event. Energy tells that something happened, the spectrum tells what kind of source it was, and the pattern across channels tells where it is and whether it moves. The three views complement each other, which is why joining them helped in most comparisons.
+Table~\ref{tab:extraction} sums up the families. The answer to RQ1 has three parts. Learned features are used most (61 studies, or 60\%), and convolution remains the workhorse behind them. The domains that studies draw on most are temporal (40), spatiotemporal (36) and spectral (33). And each domain answers a different question about the event. Energy tells that something happened, the spectrum tells what kind of source it was, and the pattern across channels tells where it is and whether it moves. The three views complement each other, which is why joining them helped in most comparisons.
 
 \section{Feature selection and dimensionality reduction (RQ2)}\label{sec:selection}
 
-Fewer than half of the studies (44 of 99) report any step that removes inputs or shrinks the model. The habit follows the type of feature: 20 of the 29 handcrafted studies include such a step, but only 18 of the 59 learned ones. Even fewer measure what it does. Fourteen give the number of inputs before and after (Fig.~\ref{fig:reduction}), and six compare the same model on both (Table~\ref{tab:reduced}).
+Fewer than half of the studies (46 of 102) report any step that removes inputs, shrinks the model or shows what it relies on. The habit follows the type of feature: 20 of the 29 handcrafted studies include such a step, but only 20 of the 61 learned ones. Even fewer measure what it does. Fourteen give the number of inputs before and after (Fig.~\ref{fig:reduction}), and seven compare the same model on both (Table~\ref{tab:reduced}).
 
 \begin{figure}[!t]
 \centering
@@ -479,14 +480,14 @@ Choosing positions along the fiber is harder. \citet*{tejedor2021multi} trained 
 
 \subsection{Projection and learned bottlenecks}
 
-Projection replaces the inputs by a few combinations of them. Eight studies do this, mostly by principal component analysis (PCA). Its effect on accuracy is neutral overall: of 11 comparisons, five improved, five got worse and one stayed the same. PCA took 31 rockfall parameters to 14 and gained two points~\citep{yuan2024intrusion}, took 384 statistics to 59 for a small network that reached 98.6\%~\citep{chen2023pattern}, and cost one point on spectrograms while saving almost no test time~\citep{tee2025fiber}. A projection still needs every original feature to be computed and mixes physical quantities, so it lightens the classifier but not the extraction, and it weakens interpretation. Partial least squares keeps the directions that relate to the target, which let \citet*{mishima2026monitoring} track the exposed length of submarine cables.
+Projection replaces the inputs by a few combinations of them. Eight studies do this, mostly by principal component analysis (PCA). Its effect on accuracy is neutral overall: of 13 comparisons, five improved, seven got worse and one stayed the same. PCA took 31 rockfall parameters to 14 and gained two points~\citep{yuan2024intrusion}, took 384 statistics to 59 for a small network that reached 98.6\%~\citep{chen2023pattern}, and cost one point on spectrograms while saving almost no test time~\citep{tee2025fiber}. Shrinking an image follows the same logic until detail is lost: 32 $\times$ 32 pixels did as well as 128 $\times$ 128 for four kinds of events, and 16 $\times$ 16 cost seven points~\citep{yu2025time}. A projection still needs every original feature to be computed and mixes physical quantities, so it lightens the classifier but not the extraction, and it weakens interpretation. Partial least squares keeps the directions that relate to the target, which let \citet*{mishima2026monitoring} track the exposed length of submarine cables.
 
 An autoencoder bottleneck is the learned counterpart (four studies). \citet*{kozmin2025semi} compressed 18,432 values to 288, and \citet*{hu2024markov} found the code of an image more useful than either the raw series or the image itself. Small encoders suffice. In railway monitoring, one with 1,340 parameters beat a version 235 times larger~\citep{xie2023label}.
 
 \begin{table}[!t]
 \caption{The same model before and after its input was reduced.}\label{tab:reduced}
 \tablefont
-\begin{tabularx}{\linewidth}{@{}>{\hsize=1.1589\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.7103\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.972\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.1589\hsize\linewidth=\hsize\raggedright\arraybackslash}Xr@{}}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.1111\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.7037\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.0741\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.1111\hsize\linewidth=\hsize\raggedright\arraybackslash}Xr@{}}
 \toprule
 Study and model & Method & Inputs & Score (\%) & Change \\
 \midrule
@@ -496,19 +497,21 @@ Study and model & Method & Inputs & Score (\%) & Change \\
 \citet*{liu2025rapidb}, SVM & VMD fit & 12,800 $\rightarrow$ 24 & 89.89 $\rightarrow$ 94.32 & +4.4 \\
 \citet*{tee2025fiber}, SVM & PCA & not reported & 99.6 $\rightarrow$ 98.6 & $-$1.0 \\
 \citet*{tee2025fiber}, nearest neighbor & PCA & not reported & 100 $\rightarrow$ 100 & 0.0 \\
+\citet*{yu2025time}, one-layer CNN & Smaller image & 16,384 $\rightarrow$ 1,024 & 98.65 $\rightarrow$ 98.50 & $-$0.2 \\
+\citet*{yu2025time}, one-layer CNN & Smaller image & 1,024 $\rightarrow$ 256 & 98.50 $\rightarrow$ 91.25 & $-$7.3 \\
 \citet*{iribas2026physically}, SVM & Worst single removal & 7 $\rightarrow$ 6 & 98.3 $\rightarrow$ 95.1 BA & $-$3.2 \\
 \citet*{khan2026event}, LightGBM & Consensus of eight & 1,002 $\rightarrow$ 53 & 98.90 $\rightarrow$ 93.08 F1 & $-$5.8 \\
 \citet*{khan2026event}, LightGBM & Consensus of eight & 1,002 $\rightarrow$ 52 & 81.98 $\rightarrow$ 73.59 F1 & $-$8.4 \\
 \bottomrule
 \end{tabularx}
-\par\vspace{3pt}{\notefont Scores are accuracy, or macro-F1 where marked F1 and balanced accuracy where marked BA.\par}
+\par\vspace{3pt}{\notefont Scores are accuracy, or macro-F1 where marked F1 and balanced accuracy where marked BA. Values from \citet*{yu2025time} were read off a figure.\par}
 \end{table}
 
 \subsection{Selection inside deep networks}
 
-A network can be reduced after training. Five studies compress the model itself, by pruning weights, storing them with fewer bits, training a small network to imitate a large one~\citep{hinton2015distilling}, or searching for a smaller design. The results are striking. Pruning 98.4\% of the weights changed no detection of broken wires, though on video from only ten breaks~\citep{ma2023yolox}. Weights rounded to powers of two ran on an FPGA without loss, as long as the first layer was spared~\citep{luo2023real}. A student with 30,771 parameters came within 2.3 points of its teacher of 8.2 million on a second data set, where the same student trained without the teacher fell 12 points further~\citep{luo2025real}. \citet*{zhang2026lightweight} distilled a vision Transformer to an eighth of its size for 0.7 points.
+A network can be reduced after training. Six studies compress the model itself, by pruning weights, storing them with fewer bits, training a small network to imitate a large one~\citep{hinton2015distilling}, or searching for a smaller design. The results are striking. Pruning 98.4\% of the weights changed no detection of broken wires, though on video from only ten breaks~\citep{ma2023yolox}. Weights rounded to powers of two ran on an FPGA without loss, as long as the first layer was spared~\citep{luo2023real}. A student with 30,771 parameters came within 2.3 points of its teacher of 8.2 million on a second data set, where the same student trained without the teacher fell 12 points further~\citep{luo2025real}. \citet*{zhang2026lightweight} distilled a vision Transformer to an eighth of its size for 0.7 points. A network that is small already has less to give. The single layer of \citet*{yu2025time} lost 3.4 points when 40\% of the weights in the layer behind it were removed, and 13 when half of them were.
 
-Five studies hide parts of the input and watch the error, which is feature selection in all but name. With half of all patches hidden, a masked autoencoder kept its error at 0.32\%. Hiding whole channels raised it to 1.50\% and hiding whole time periods to 3.18\%~\citep{duan2025self}. Its successor tolerated 90\% of patches hidden and did best on the magnitude of the STFT, without its phase~\citep{duan2026cross}. The redundancy of DAS data is large, and it is not evenly spread: single patches can go at no cost, whole channels and periods cannot. Attention weights can rank inputs too, yet in one railway study a weighting layer added 0.2 points for 60\% more parameters~\citep{jiang2026application}.
+Six studies ask the network what it used, by hiding parts of the input and watching the error or by reading its inner weights. This is feature selection in all but name. With half of all patches hidden, a masked autoencoder kept its error at 0.32\%. Hiding whole channels raised it to 1.50\% and hiding whole time periods to 3.18\%~\citep{duan2025self}. Its successor tolerated 90\% of patches hidden and did best on the magnitude of the STFT, without its phase~\citep{duan2026cross}. The redundancy of DAS data is large, and it is not evenly spread: single patches can go at no cost, whole channels and periods cannot. Attention weights can rank inputs too, yet in one railway study a weighting layer added 0.2 points for 60\% more parameters~\citep{jiang2026application}. Activation maps show where a network looks. Those of a microseismic detector lay on the event even where tube waves crossed the same window~\citep{yu2024daseventnet}, a sign that it had learned the event and not its surroundings.
 
 \subsection{Trends across applications}
 
@@ -519,10 +522,10 @@ Five studies hide parts of the input and watch the error, which is feature selec
 \toprule
 Application & Studies & With a step & Most frequent step \\
 \midrule
-Pipelines and cables & 24 & 12 (50\%) & model compression (4) \\
+Pipelines and cables & 25 & 12 (48\%) & model compression (4) \\
 Perimeter and human activity & 22 & 8 (36\%) & band, channel or mode, learned bottleneck, filter (2 each) \\
-General event benchmarks & 14 & 7 (50\%) & masking study, filter (2 each) \\
-Seismology & 9 & 4 (44\%) & wrapper, embedded, filter (2 each) \\
+General event benchmarks & 15 & 8 (53\%) & masking study, model compression, filter (2 each) \\
+Seismology & 10 & 5 (50\%) & wrapper, embedded, filter (2 each) \\
 Road traffic & 8 & 1 (13\%) & wrapper (1) \\
 Railway & 7 & 3 (43\%) & four kinds, one study each \\
 Structures and tunnels & 5 & 3 (60\%) & band, channel or mode, projection, filter (1 each) \\
@@ -534,7 +537,7 @@ Wells & 2 & 1 (50\%) & band, channel or mode (1) \\
 \par\vspace{3pt}{\notefont Steps that share the first place are all listed.\par}
 \end{table}
 
-The kind of reduction depends on where the model has to run (Table~\ref{tab:selectionapp}). Four of the five studies that compress a network work on pipelines and cables, where alarms have to be raised in real time. Seismology ranks designed descriptors with filters, wrappers and embedded scores. Road traffic hardly selects at all (one study in eight), and perimeter security, the second largest field, is below average too.
+The kind of reduction depends on where the model has to run (Table~\ref{tab:selectionapp}). Four of the six studies that compress a network work on pipelines and cables, where alarms have to be raised in real time. Seismology ranks designed descriptors with filters, wrappers and embedded scores. Road traffic hardly selects at all (one study in eight), and perimeter security, the second largest field, is below average too.
 
 \subsection{Synthesis}
 
@@ -549,10 +552,10 @@ Filter & ANOVA, correlation, mutual information, effect size & Original features
 Wrapper & Recursive elimination, Boruta, removal of one feature or block & Original features & Best subset for one classifier & 105 $\rightarrow$ 17 with better scores on unseen arrays & \citet*{rodriguez2025automatic}, \citet*{iribas2026physically}, \citet*{gkontzis2026hybrid} & 4 \\
 Embedded & Split gain, sparse weights, SHAP & Original features & Rank features and explain the model & 7 $\rightarrow$ 4 for 0.7 to 1.0 points & \citet*{pan2022cable}, \citet*{qin2025identification}, \citet*{sawi2026rapid} & 7 \\
 Band, channel, mode & Source band, active channels, one mode & Part of the signal & Cut the input before features are computed & Gains in all comparisons, 8.4 to 53.3 points & \citet*{shi2021recognition}, \citet*{ekechukwu2021well}, \citet*{liu2026full} & 8 \\
-Projection & PCA, partial least squares & Mixtures of all features & Decorrelate and shrink the classifier & Median change 0.0 points & \citet*{chen2023pattern}, \citet*{yuan2024intrusion}, \citet*{mishima2026monitoring} & 8 \\
+Projection & PCA, partial least squares & Mixtures of all features & Decorrelate and shrink the classifier & Median change $-$0.2 points & \citet*{chen2023pattern}, \citet*{yuan2024intrusion}, \citet*{mishima2026monitoring} & 8 \\
 Learned bottleneck & Autoencoder code & Learned code & Compress with few or no labels & 18,432 $\rightarrow$ 288 values & \citet*{kozmin2025semi}, \citet*{xie2023label}, \citet*{hu2024markov} & 4 \\
-Model compression & Pruning, quantization, distillation, architecture search & Fewer or shorter weights & Run in real time beside the fiber & $-$2.3 to 0 points for 87 to 99.6\% fewer weights & \citet*{ma2023yolox}, \citet*{luo2025real}, \citet*{zhang2026lightweight} & 5 \\
-Masking study & Hidden patches, SHAP over segments, attention weights & Evidence on what is used & Explain the network & Half of the patches hidden at 0.32\% error & \citet*{duan2025self}, \citet*{duan2026cross}, \citet*{han2025explainable} & 5 \\
+Model compression & Pruning, quantization, distillation, architecture search & Fewer or shorter weights & Run in real time beside the fiber & $-$3.4 to 0 points for 40 to 99.6\% fewer weights & \citet*{ma2023yolox}, \citet*{luo2025real}, \citet*{zhang2026lightweight} & 6 \\
+Masking study & Hidden patches, SHAP over segments, attention weights, activation maps & Evidence on what is used & Explain the network & Half of the patches hidden at 0.32\% error & \citet*{duan2025self}, \citet*{duan2026cross}, \citet*{han2025explainable} & 6 \\
 \bottomrule
 \end{tabularx}
 \par\vspace{3pt}{\notefont \emph{n} is the number of studies; five studies appear in more than one row.\par}
@@ -564,7 +567,7 @@ Two rules of good practice follow. Features should be ranked inside the training
 
 \section{What to keep, test and discard (RQ3)}\label{sec:keep}
 
-The two previous sections described what studies do. This one weighs what they found. It draws on the 98 coded findings and 116 comparisons described in Section~\ref{sec:method}.
+The two previous sections described what studies do. This one weighs what they found. It draws on the 103 coded findings and 122 comparisons described in Section~\ref{sec:method}.
 
 \subsection{The evidence scorecard}
 
@@ -576,7 +579,7 @@ Fig.~\ref{fig:scorecard} shows the findings for and against each of the 17 featu
 \caption{Evidence scorecard. Each bar counts findings on one feature family. Keep: at least 70\% in support. Discard first: at least half against, and more than in support. Families with fewer than three studies get no verdict.}\label{fig:scorecard}
 \end{figure*}
 
-Counting findings has limits. It ignores effect size, it treats a careful ablation and a passing remark alike, and authors tend to report the features that worked. We therefore repeated the count without indirect evidence, that is, without results of a full pipeline, physical arguments, design choices, costs, component loadings and visual exploration. That left 80 findings. The same three families stayed on the keep list and the same two on the discard list. Two verdicts moved: mode decomposition rose to keep and MFCC fell to discard first. We treat those two as unstable. The intervals are wide everywhere (Table~\ref{tab:intervals}), and for the learned compact code five findings are not much to go on.
+Counting findings has limits. It ignores effect size, it treats a careful ablation and a passing remark alike, and authors tend to report the features that worked. We therefore repeated the count without indirect evidence, that is, without results of a full pipeline, physical arguments, design choices, costs, component loadings and visual exploration. That left 83 findings. The same three families stayed on the keep list and the same two on the discard list. One verdict moved: MFCC fell to discard first, so we treat it as unstable. The intervals are wide everywhere (Table~\ref{tab:intervals}), and for the learned compact code five findings are not much to go on.
 
 The bar for keeping a family is a choice too. Nothing changes when it is set at 75\%. At 65\% or less, time--frequency images would join the keep list, and at 80\% spatial context would just miss it, with 11 of 14 findings in support. Band energy and the compact code stay on the list, and the two discarded families stay off it, wherever the bar is put between 60 and 80\%.
 
@@ -590,10 +593,9 @@ Family & Findings & Share in support & Direct only \\
 Band energy in the source band & 10 / 0 / 1 & 91\% (62--98) & 88\% \\
 Learned compact code & 4 / 1 / 0 & 80\% (38--96) & 100\% \\
 Spatial and cross-channel context & 11 / 2 / 1 & 79\% (52--92) & 79\% \\
-Mode decomposition & 4 / 0 / 3 & 57\% (25--84) & 75\% \\
-Cepstral coefficients (MFCC) & 2 / 2 / 3 & 29\% (8--64) & 17\% \\
+Cepstral coefficients (MFCC) & 3 / 2 / 3 & 38\% (14--69) & 17\% \\
 Phase components & 0 / 1 / 2 & 0\% (0--56) & 0\% \\
-Sub-bands outside the source band & 0 / 0 / 6 & 0\% (0--39) & 0\% \\
+Sub-bands outside the source band & 0 / 0 / 7 & 0\% (0--35) & 0\% \\
 \bottomrule
 \end{tabularx}
 \par\vspace{3pt}{\notefont Findings are given as supporting / neutral / against, the share with its 95\% Wilson interval. The last column leaves out indirect evidence.\par}
@@ -601,7 +603,7 @@ Sub-bands outside the source band & 0 / 0 / 6 & 0\% (0--39) & 0\% \\
 
 \subsection{Keep}
 
-\emph{Band energy in the source band.} Ten of eleven findings support it. The reason is physical: a source shakes the ground in a band set by its mechanism, and the fiber responds there. Fig.~\ref{fig:bands} collects the bands that studies found or chose for their target. All of them end at 100 Hz or below, and five at 10 Hz or below. The two common benchmarks, in contrast, are recorded at 8 to 20 kHz. For many targets a few hundred samples per second would do, which cuts storage and computing before any model is chosen.
+\emph{Band energy in the source band.} Ten of eleven findings support it. The reason is physical: a source shakes the ground in a band set by its mechanism, and the fiber responds there. Fig.~\ref{fig:bands} collects the bands that studies found or chose for their target. Thirteen of the fifteen end at 100 Hz or below, and five at 10 Hz or below. The other two follow from their source as well: microseismic events in a geothermal well reached 150 Hz, and birds on a power line call between 500 and 4,000 Hz. The two common benchmarks are recorded at 8 to 20 kHz. For most targets a few hundred samples per second would do, which cuts storage and computing before any model is chosen.
 
 \begin{figure}[!t]
 \centering
@@ -622,7 +624,7 @@ Eight families helped in some studies and not in others. What decides is visible
 \item \emph{Time--frequency images} pay when the spectrum changes during the event. For impacts and steady machines, a waveform image or a few band energies did as well.
 \item \emph{Mode decomposition} is useful when one mode isolates the fault, and only if the added latency is acceptable.
 \item \emph{Wavelets} earn their place through two or three sub-bands. The full set adds little.
-\item \emph{MFCCs} should be compared with plain band energies first, which cost less and usually match them.
+\item \emph{MFCCs} should be compared with plain band energies first, which cost less and usually match them. The clearest case for them is a source with a voice, such as birds on a power line~\citep{fan2026deep}.
 \item \emph{Shape factors and higher moments} overlap heavily. One of kurtosis, crest factor or impulse factor is enough.
 \item \emph{Spectral descriptors} such as centroid and bandwidth can stand in for one another.
 \item \emph{Other image encodings} (Gramian fields, recurrence plots, Markov fields) reached high scores with large pretrained networks, but a network of 1,391 parameters on raw data did better on the same benchmark~\citep{gao2026nanonet, yeke2026otdr}.
@@ -630,9 +632,11 @@ Eight families helped in some studies and not in others. What decides is visible
 
 \subsection{Discard first}
 
-\emph{Sub-bands outside the source band.} All six findings speak against them. \citet*{kozmin2025intelligent} excluded the upper half of 64 wavelet channels at once and found the best among the lowest six. \citet*{huot2022detection} thinned their data fourfold in time and still detected 98.6\% of the test samples correctly, and \citet*{peng2020identifications} kept one sample in fifteen for gait recognition. This is also the cheapest saving, because it comes before any feature is computed.
+\emph{Sub-bands outside the source band.} All seven findings speak against them. \citet*{kozmin2025intelligent} excluded the upper half of 64 wavelet channels at once and found the best among the lowest six. Two microseismic detectors worked on data thinned fourfold in time. One was right on 98.6\% of its test samples~\citep{huot2022detection}, the other on all 260~\citep{yu2024daseventnet}. \citet*{peng2020identifications} kept one sample in fifteen for gait recognition. This is also the cheapest saving, because it comes before any feature is computed.
 
 \emph{Phase components.} This verdict concerns the phase of a Fourier coefficient or of a cross-correlation, not the optical phase, which is the DAS measurement itself. With the magnitude of the STFT alone the error of a pre-trained model was 0.23\%, with magnitude and phase 0.81\%~\citep{duan2026cross}. Phase cross-correlation took hours and changed nothing~\citep{rodriguez2025automatic}, and dropping phase statistics cost less than 0.8 points~\citep{liu2025rapidb}. Timing between channels still matters, but it is better captured by spatial features.
+
+Fine resolution may be the next candidate, though only one study tested it. Images of 32 $\times$ 32 pixels with one bit per pixel separated four kinds of events as well as 128 $\times$ 128 pixels in gray (98.5 against 98.4\%)~\citep{yu2025time}. Whether that holds for events that look more alike is open.
 
 One more input deserves a warning although only two studies speak to it. Channel number, location and other marks of the acquisition should not be model inputs. They invite the model to memorize where events happened, as the authors of a railway study that used them point out themselves~\citep{yurekli2025real}. Even ordinary features carry such marks: every feature domain identified the recording date better than chance~\citep{khan2026event}.
 
@@ -644,7 +648,7 @@ One more input deserves a warning although only two studies speak to it. Channel
 \caption{Gain or loss from one design choice. Each dot is one comparison inside one study, signed so that right is better. Diamonds mark the median with one value per study, and bars its 95\% interval where at least six studies exist. The column on the right counts gains. Pairs without a score in points are left out.}\label{fig:comparisons}
 \end{figure}
 
-Fig.~\ref{fig:comparisons} ranks design choices by what they changed inside single studies. Choosing the band or mode brought the most (a median of 10.0 points), followed by learned instead of handcrafted features (9.2), spatial context (7.6) and feature fusion (3.0). Projection, model compression and the move to a Transformer sit at about zero. Selecting a subset cost 3.2 points, and testing on data from elsewhere cost 12.3.
+Fig.~\ref{fig:comparisons} ranks design choices by what they changed inside single studies. Choosing the band or mode brought the most (a median of 10.0 points), followed by spatial context (7.6), learned instead of handcrafted features (5.7) and feature fusion (3.0). Projection, model compression and the move to a Transformer sit at about zero. Selecting a subset cost 3.2 points, and testing on data from elsewhere cost 12.3.
 
 \begin{table}[!t]
 \caption{Median change in points for each design choice.}\label{tab:choices}
@@ -654,11 +658,11 @@ Fig.~\ref{fig:comparisons} ranks design choices by what they changed inside sing
 Design choice & Pairs & Median & Studies & Median & 95\% interval \\
 \midrule
 Band or mode chosen & 3 & +10.0 & 3 & +10.0 & -- \\
-Learned features & 15 & +9.2 & 13 & +9.2 & $-$0.1 to +14.3 \\
 Spatial context & 11 & +7.6 & 9 & +7.6 & +1.6 to +16.6 \\
+Learned features & 17 & +5.7 & 14 & +7.4 & $-$0.1 to +14.3 \\
 Fusion of features & 11 & +3.0 & 9 & +2.7 & +0.4 to +5.2 \\
-Projection of inputs & 11 & 0.0 & 4 & +0.8 & -- \\
-Smaller model & 6 & 0.0 & 6 & 0.0 & $-$2.3 to +7.4 \\
+Smaller model & 7 & 0.0 & 7 & 0.0 & $-$3.4 to +7.4 \\
+Projection of inputs & 13 & $-$0.2 & 5 & $-$0.4 & -- \\
 Transformer & 10 & $-$0.2 & 7 & $-$0.7 & $-$3.0 to +9.8 \\
 Feature subset & 5 & $-$3.2 & 3 & $-$3.2 & -- \\
 New data & 11 & $-$12.3 & 7 & $-$11.0 & $-$69.9 to $-$4.2 \\
@@ -667,9 +671,9 @@ New data & 11 & $-$12.3 & 7 & $-$11.0 & $-$69.9 to $-$4.2 \\
 \par\vspace{3pt}{\notefont Positive values mean a better score. The first median is over all pairs with a score in points, the second over one value per study. The interval is a 95\% interval for the second median, taken from the ranks of the study values; it needs at least six studies.\par}
 \end{table}
 
-Giving every study the same weight changes little (Table~\ref{tab:choices}). The order of the design choices stays as it was, and for three of them the interval leaves out zero: spatial context and fusion on the side of gain, new data on the side of loss. The interval for learned features just reaches zero, because they scored lower in three of the thirteen studies. Band choice and subset selection rest on three studies each and projection on four, too few for an interval.
+Giving every study the same weight changes little (Table~\ref{tab:choices}). The order of the design choices stays as it was, and for three of them the interval leaves out zero: spatial context and fusion on the side of gain, new data on the side of loss. The interval for learned features just reaches zero, because they scored lower in three of the fourteen studies. Band choice and subset selection rest on three studies each and projection on five, too few for an interval.
 
-Two remarks keep the learned features in proportion. Many of the handcrafted baselines were weak: an SVM on a few statistics is easy to beat. And the ranking reversed when leakage was controlled. With whole sessions or time blocks held out, gradient boosting on 1,002 descriptors beat a CNN on the raw signal by 8.0 and 16.4 points~\citep{khan2026event}. Learned features win on familiar data. Whether they win on new data is open.
+Two remarks keep the learned features in proportion. Many of the handcrafted baselines were weak: an SVM on a few statistics is easy to beat. And the ranking reversed when leakage was controlled. With whole sessions or time blocks held out, gradient boosting on 1,002 descriptors beat a CNN on the raw signal by 8.0 and 16.4 points~\citep{khan2026event}. A study of bird calls, also with whole recordings held out, saw both outcomes: against a threshold on decomposed modes, an attention network gained 4.3 points and a recurrent one lost 0.7~\citep{fan2026deep}. Learned features win on familiar data. Whether they win on new data is open.
 
 \subsection{Do larger models pay?}
 
@@ -711,6 +715,12 @@ The answer to RQ3 in one sentence: keep the energy in the source band, the patte
 
 The scorecard says what to compute. This section asks how far the numbers behind it can be trusted, whether the models would work elsewhere, and what a small DAS system should look like. Table~\ref{tab:findings} puts the main findings beside our confidence in each.
 
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{Figure_12.pdf}
+\caption{Tests and data by year. (a) Distance between training and test data. (b) Availability of the data.}\label{fig:validation}
+\end{figure}
+
 \begin{table*}[t]
 \caption{Main findings and confidence.}\label{tab:findings}
 \tablefont
@@ -722,9 +732,9 @@ Energy in the source band is worth keeping & 10 of 11 findings, eight areas; bet
 Spatial context helps, up to the width of the event & 11 of 14 findings, five areas; better in 10 of 11 comparisons & High & Part of the gain can identify the recording \\
 Scores fall on new data & All 11 comparisons, seven studies & High & The size of the loss varies from 0.7 to 81.5 points \\
 Small networks come close to large ones & Ten pairs; largest deficit 2.3 points & Moderate & Mostly random splits, and one benchmark is close to saturated \\
-Learned features beat handcrafted ones on familiar data & 11 of 15 comparisons, 13 studies & Moderate & Weak baselines; the order reversed on held-out recordings \\
+Learned features beat handcrafted ones on familiar data & 13 of 18 comparisons, 15 studies & Moderate & Weak baselines; the order reversed on held-out recordings \\
 A compact code trained for the task pays when labels are few & 4 of 5 findings, two areas & Moderate & Five studies only \\
-Sub-bands outside the source band can go & All 6 findings, four areas & Moderate & Half of the findings are indirect and come from full pipelines \\
+Sub-bands outside the source band can go & All 7 findings, four areas & Moderate & Four of the seven findings are indirect and come from full pipelines \\
 A selected subset costs a few points & Worse in all 5 comparisons & Low & Three studies, and the opposite on unseen arrays in another \\
 Spectral phase can go & 2 of 3 findings & Low & Three studies \\
 Random splits inflate scores & 8 of 11 comparisons & Low & One study, though work in other fields agrees \\
@@ -735,15 +745,9 @@ Random splits inflate scores & 8 of 11 comparisons & Low & One study, though wor
 
 \subsection{Robustness}
 
-Reported scores are too high to tell methods apart. Of the 72 studies that state an accuracy, 48 reach at least 95\%, and the median is 97.2\%. With so little room left, a better idea can no longer show that it is better.
+Reported scores are too high to tell methods apart. Of the 75 studies that state an accuracy, 51 reach at least 95\%, and the median is 97.3\%. With so little room left, a better idea can no longer show that it is better.
 
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\linewidth]{Figure_12.pdf}
-\caption{Tests and data by year. (a) Distance between training and test data. (b) Availability of the data.}\label{fig:validation}
-\end{figure}
-
-Most tests are also easy ones. In 74 studies the test data were drawn at random from the same recordings as the training data, or the paper does not say how they were chosen (Fig.~\ref{fig:validation}). Thirteen studies held out whole recordings, events or periods, and 12 tested on another day, site, array or data set. The habit is changing: 13 of the 30 studies from 2026 used one of these stricter tests, against 3 of 23 in 2025.
+Most tests are also easy ones. In 76 studies the test data were drawn at random from the same recordings as the training data, or the paper does not say how they were chosen (Fig.~\ref{fig:validation}). Fourteen studies held out whole recordings, events or periods, and 12 tested on another day, site, array or data set. The habit is changing: 14 of the 31 studies from 2026 used one of these stricter tests, against 3 of 24 in 2025.
 
 Random splits are a particular problem for DAS because its samples are not independent. Windows overlap, neighboring channels record the same event, and one session yields hundreds of samples. \citet*{khan2026event} traced the raw data behind each window of the campus set of \citet*{tomasov2025comprehensive}. Under a random split all 43,976 test windows shared raw samples with the training set. With blocks of time held out none of 31,028 did, and six networks lost between 6 and 26 points (Fig.~\ref{fig:generalization}, a)~\citep{khan2026event}. The BJTU benchmark has a milder form of the problem, since 423 of its 441 recording sessions appear in both the training and the test folder. Leakage of this kind has been documented across the sciences~\citep{kapoor2023leakage}, and splitting by block or group is the known remedy~\citep{roberts2017cross}.
 
@@ -765,11 +769,11 @@ Units matter as well. Gauge length, channel spacing and pulse rate differ betwee
 
 \subsection{Real-time deployment}
 
-Claims of real-time operation are frequent and hard to compare. Of the 99 studies, 27 report a latency, 25 a parameter count and 13 both. The latencies run from 0.027 ms on a desktop graphics card~\citep{kozmin2025semi} to 140 ms~\citep{ge2022high}, and some include feature extraction while others start after it. We found four studies that ran a model on hardware meant for the field, two on FPGAs~\citep{luo2023real, luo2025real} and two on Jetson boards~\citep{khan2026event, zhang2026lightweight}.
+Claims of real-time operation are frequent and hard to compare. Of the 102 studies, 29 report a latency, 25 a parameter count and 13 both. The latencies run from 0.027 ms on a desktop graphics card~\citep{kozmin2025semi} to 200 ms on 40 processor cores~\citep{yu2024daseventnet}. The windows behind them differ in size, and some include feature extraction while others start after it. We found four studies that ran a model on hardware meant for the field, two on FPGAs~\citep{luo2023real, luo2025real} and two on Jetson boards~\citep{khan2026event, zhang2026lightweight}. An optical processor on a laboratory bench looks further ahead. It computed the convolution with light and lost 3.3 points against electronics~\citep{yu2025time}.
 
 One result corrects a common belief. Designed features are not light by nature. Computing 1,002 descriptors took 122.5 to 144.6 ms per window on a Jetson board and classifying them less than 0.2 ms, while networks that read the raw window needed 0.16 to 5.67 ms~\citep{khan2026event}. In excavator detection a CNN took 34 \textmu{}s per sample, and features with a small network 555 \textmu{}s~\citep{bublin2021event}. The cost sits in the extraction. Dropping a whole feature family therefore saves more than shrinking the classifier, and a few band energies, which share one Fourier transform, are the cheapest designed input there is.
 
-False alarms decide whether a system stays switched on, yet only 12 studies report them. Small rates become large numbers in continuous monitoring. On a highway that yields about 135,000 samples per kilometer and day, a false positive rate of 1\% means 1,350 alarms to check. \citet*{lyu2026rockfall} asked a spatial and a spectral model to agree, which cut the rate from 2.3\% for either model alone to 0.058\%, fewer than 80 alarms. \citet*{bublin2021event} brought a CNN below one false alarm a month with a few rules, for example that an excavator does not move along the fiber while it digs. Neither step needed a larger network.
+False alarms decide whether a system stays switched on, yet only 13 studies report them. Small rates become large numbers in continuous monitoring. On a highway that yields about 135,000 samples per kilometer and day, a false positive rate of 1\% means 1,350 alarms to check. Accuracy does not show the problem. When background windows outnumbered bird calls by a hundred to one, a detector stayed as accurate as before, at almost 98\%, but its precision fell from 97.8 to 30.5\%: seven of ten alarms were false~\citep{fan2026deep}. \citet*{lyu2026rockfall} asked a spatial and a spectral model to agree, which cut the rate from 2.3\% for either model alone to 0.058\%, fewer than 80 alarms. \citet*{bublin2021event} brought a CNN below one false alarm a month with a few rules, for example that an excavator does not move along the fiber while it digs. Neither step needed a larger network.
 
 \subsection{Interpretability}
 
@@ -787,8 +791,8 @@ A small set of physical features changes the question. An operator can see wheth
 Geo-discipline & Studies & Held out & Inputs that carried the result & What is still open \\
 \midrule
 Buried pipelines and cables & 24 & 8 & The 1--10 Hz band separated excavators from other sources~\citep{bublin2021event}. The covariance between channels kept 94.2\% accuracy at another site, against 68.2\% without it~\citep{han2025explainable} & False alarms on continuous recordings, in other soils \\
-Geophysics & 9 & 5 & Power at 0.2--0.5 Hz ranked first for large earthquakes~\citep{sawi2026rapid}. Seven spatial descriptors were worth 7.0 points~\citep{gkontzis2026hybrid}, and windows of 10 s instead of 5 s gained 4.9~\citep{zhan2024with} & A phase picker lost 11 points of F1 on another array~\citep{corsaro2026transformer} \\
-Wells and storage & 4 & 0 & The band below 2 Hz cut the error in downhole pressure from 14.2 to 4.7 psi~\citep{ekechukwu2021well}. The number and timing of responding channels, without any amplitude, sorted microseismic triggers~\citep{almukhametov2026argus} & A test on a well that was left out \\
+Geophysics & 10 & 5 & Power at 0.2--0.5 Hz ranked first for large earthquakes~\citep{sawi2026rapid}. Seven spatial descriptors were worth 7.0 points~\citep{gkontzis2026hybrid}, and windows of 10 s instead of 5 s gained 4.9~\citep{zhan2024with} & A phase picker lost 11 points of F1 on another array~\citep{corsaro2026transformer} \\
+Wells and storage & 5 & 0 & The band below 2 Hz cut the error in downhole pressure from 14.2 to 4.7 psi~\citep{ekechukwu2021well}. The number and timing of responding channels, without any amplitude, sorted microseismic triggers~\citep{almukhametov2026argus}. A network on time--depth windows found five times as many events as a trigger on signal level~\citep{yu2024daseventnet} & A test on a well that was left out \\
 Rockfall & 4 & 1 & Rockfall at 40--70 Hz stood apart from traffic below 20 Hz, and two models that had to agree cut false alarms from 2.3\% to 0.058\%~\citep{lyu2026rockfall} & Natural events; the falls in this study were staged \\
 Tunnels & 3 & 0 & Weighting neighboring channels added 8.4 to 14.6 points~\citep{han2025abnormal}. Fourteen components of 31 parameters gained 2.0~\citep{yuan2024intrusion} & More than one tunnel per study \\
 Marine cables & 3 & 2 & In a wave tank, a projection of the band below 4 Hz gave the length of a free span with an error of 1.20 m~\citep{mishima2026monitoring}. Embeddings learned without labels flagged 83\% of synthetic faults on three channels~\citep{duthe2024unsupervised} & Real faults at sea \\
@@ -796,10 +800,10 @@ Mining and bulk handling & 3 & 1 & The energy of one mode beat broadband RMS by 
 Track bed & 2 & 0 & Band powers chosen for the defect gained 8.4 points over a general set~\citep{li2024detection}. In another study the raw signal beat 33 features by 5.5~\citep{he2023defect} & Which of the two holds on a line that was left out \\
 \bottomrule
 \end{tabularx}
-\par\vspace{3pt}{\notefont Held out counts the studies whose test data come from other recordings, events, days or sites. Four studies appear in two rows. MFCC: mel-frequency cepstral coefficients; RMS: root mean square.\par}
+\par\vspace{3pt}{\notefont Held out counts the studies whose test data come from other recordings, events, days or sites. Five studies appear in two rows. MFCC: mel-frequency cepstral coefficients; RMS: root mean square.\par}
 \end{table*}
 
-The ground, or a structure in it, is the subject of 48 of the 99 studies (Table~\ref{tab:geo}). They are tested more strictly than the others: 17 of the 48 hold out recordings, events or sites, against eight of the remaining 51. The stricter tests cluster in geophysics and on buried lines, though. None of the nine studies on tunnels, wells and track beds has one.
+The ground, or a structure in it, is the subject of 49 of the 102 studies (Table~\ref{tab:geo}). They are tested more strictly than the others: 17 of the 49 hold out recordings, events or sites, against nine of the remaining 53. The stricter tests cluster in geophysics and on buried lines, though. None of the ten studies on tunnels, wells and track beds has one.
 
 The band of the source is where knowledge of the ground can replace model size. It lies below 2 Hz for pressure in a well, between 0.2 and 0.5 Hz for the magnitude of a large earthquake, and at 40 to 70 Hz for rock that lands beside a highway. An engineer who knows the mechanism can name the band before the first recording is made, and can explain afterwards why the feature worked. Spatial context is knowledge of the same kind, because the length of cable that responds depends on the distance of the source and on how fast the ground damps the wave.
 
@@ -854,20 +858,20 @@ We tested the units, not the accuracy. On 200 simulated signals of digging, vehi
 \toprule
 Gap & What the review shows & Next step \\
 \midrule
-Easy tests & 74 of 99 studies use a random or unspecified split & Publish split files grouped by recording, and add a score for a site that was left out \\
+Easy tests & 76 of 102 studies use a random or unspecified split & Publish split files grouped by recording, and add a score for a site that was left out \\
 Few places & 15 studies share two public sets, each recorded at one place & An open collection from several sites, with gauge length, sessions and event times \\
 Selection judged on familiar data & One study compares subsets on unseen arrays~\citep{rodriguez2025automatic} & Repeat selection with days and sites held out, and report how stable the subset is \\
 Partial cost figures & 13 studies report both parameters and latency; four use field hardware & Time the whole chain from raw data to alarm, extraction included \\
-Missing alarm rates & 12 studies report false or nuisance alarms & State alarms per kilometer and day on continuous recordings \\
+Missing alarm rates & 13 studies report false or nuisance alarms & State alarms per kilometer and day on continuous recordings \\
 Large pre-trained models & The two largest encoders have 28 and 97 million parameters~\citep{duan2025self, shi2026gait} & Distill them into networks that run beside the interrogator \\
 Unchecked explanations & Four studies use SHAP, and none reports feedback from operators & Measure stability, and test explanations with the people who answer the alarms \\
 Thinly covered fields & Wells, marine cables and industrial machinery have two to four studies each & Few-shot learning, simulation and shared recordings \\
-Closed code & Eight studies link to their code & Release code and splits with the paper \\
+Closed code & Nine studies link to their code & Release code and splits with the paper \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-The answer to RQ4 is that the largest gap is not in the models (Table~\ref{tab:gaps}). It is the test. Until recordings, days and sites are held out as a matter of routine, neither a new feature nor a new network can show what it is worth. The other gaps, in open data, cost, alarm rates and explanation, follow from it. Table~\ref{tab:checklist} lists what a paper should report so that the next review can compare numbers instead of counting directions. Its last column shows the distance still to go: none of the items that we counted is met by more than 35 of the 99 studies.
+The answer to RQ4 is that the largest gap is not in the models (Table~\ref{tab:gaps}). It is the test. Until recordings, days and sites are held out as a matter of routine, neither a new feature nor a new network can show what it is worth. The other gaps, in open data, cost, alarm rates and explanation, follow from it. Table~\ref{tab:checklist} lists what a paper should report so that the next review can compare numbers instead of counting directions. Its last column shows the distance still to go: none of the items that we counted is met by more than 36 of the 102 studies.
 
 \begin{table*}[t]
 \caption{Reporting checklist for feature-based and learned DAS models.}\label{tab:checklist}
@@ -880,17 +884,17 @@ Sensor & Gauge length, channel spacing and pulse rate & -- \\
 Ground & Soil or rock, burial depth, cable type and coupling & -- \\
 Data & Recordings, days and sites; events and samples per class & -- \\
 Windows & Length, overlap, and the recording each window comes from & -- \\
-Split & The unit held out (recording, day or site) and the lists of files & Unit held out: 25 \\
-Features & Formula, band in hertz, and number before and after selection & Both numbers: 14 of 44 \\
-Selection & Method, the data it was fitted on, and agreement across folds or methods & Agreement: 2 of 44 \\
+Split & The unit held out (recording, day or site) and the lists of files & Unit held out: 26 \\
+Features & Formula, band in hertz, and number before and after selection & Both numbers: 14 of 46 \\
+Selection & Method, the data it was fitted on, and agreement across folds or methods & Agreement: 2 of 46 \\
 Model & Input size, parameters and training data & Parameters: 25 \\
-Score & Balanced accuracy or macro-F1 with its spread, and the confusion matrix & F1: 35 \\
-Alarms & False alarms per kilometer and day on continuous data & False or nuisance alarms: 12 \\
-Cost & Time for extraction and for inference, and the hardware used & Latency: 27 \\
-Access & Links to data, code and split & Data: 28 code: 8 \\
+Score & Balanced accuracy or macro-F1 with its spread, and the confusion matrix & F1: 36 \\
+Alarms & False alarms per kilometer and day on continuous data, and precision at the share of events expected there & False or nuisance alarms: 13 \\
+Cost & Time for extraction and for inference, and the hardware used & Latency: 29 \\
+Access & Links to data, code and split & Data: 29, code: 9 \\
 \bottomrule
 \end{tabularx}
-\par\vspace{3pt}{\notefont The last column counts the 99 studies that meet the item; for features and selection it counts among the 44 that reduce their input. A dash marks items that we did not code.\par}
+\par\vspace{3pt}{\notefont The last column counts the 102 studies that meet the item; for features and selection it counts among the 46 that reduce their input. A dash marks items that we did not code.\par}
 \end{table*}
 
 \subsection{A benchmark for DAS in geo-disciplines}\label{sec:benchmark}
@@ -906,7 +910,7 @@ Sites in three dimensions & At least three sites with the cable route, burial de
 Ground and cable & Soil or rock profile, stiffness and water level; cable type, installation and coupling & The useful band and the amplitude change with the site \\
 Recordings & Raw continuous days with gauge length, channel spacing and pulse rate, and repeated events with time and position & Windows cut from one recording are not independent \\
 Fixed splits & File lists for another recording, another day and another site, with 10, 30 and 100 labeled events per class & All 11 comparisons with new data show a loss \\
-Scores & Macro-F1 for each split, false alarms per kilometer and day, and time from raw data to alarm on named hardware & 12 studies report false alarms, 13 both size and latency \\
+Scores & Macro-F1 for each split, false alarms per kilometer and day, and time from raw data to alarm on named hardware & 13 studies report false alarms, 13 both size and latency \\
 Baselines & The twelve features of Table~\ref{tab:lean} with gradient boosting, and a CNN below 100,000 parameters & Small models stayed within 2.3 points of large ones \\
 \bottomrule
 \end{tabularx}
@@ -918,17 +922,17 @@ Research test sites are a natural place to begin. The same editorial proposes th
 
 \subsection{Limitations of this review}\label{sec:limits}
 
-\emph{Selection of papers.} Only open-access papers were eligible, which removed 352 records before screening, and 66 reports could not be retrieved. Both losses favor publishers with open journals, and the 47 studies from MDPI reflect this. As a check we read what the index shows of 15 closed-access papers that select or reduce features, in most cases the abstract. Three give the number of features before and after, with cuts of 48, 65 and 84\%, which lies within the range of the open papers. Abstracts cannot show how the models were tested. Web of Science, Scopus and IEEE Xplore were searched only in April 2026, the exact query used in IEEE Xplore was not kept, and work in other languages was left out.
+\emph{Selection of papers.} Only open-access papers were eligible, which removed 352 records before screening, and 56 reports could not be retrieved. Both losses favor publishers with open journals, and the 47 studies from MDPI reflect this. As a check we read what the index shows of 15 closed-access papers that select or reduce features, in most cases the abstract. Three give the number of features before and after, with cuts of 48, 65 and 84\%, which lies within the range of the open papers. Abstracts cannot show how the models were tested. Web of Science, Scopus and IEEE Xplore were searched only in April 2026, the exact query used in IEEE Xplore was not kept, and work in other languages was left out.
 
 \emph{Coding.} The ratings, the quality scores and the data extraction were done by a language model under written rules, without an independent second reviewer. Single cells of the workbook may therefore be wrong. Some verdicts would survive such errors better than others: band energy would lose its place on the keep list after three recoded findings, spatial context after two, and the learned compact code after one.
 
 \emph{Synthesis.} Counting directions ignores the size of effects, and comparisons taken from one paper are not independent. The medians mix points of accuracy with points of F1. Authors also tend to report what worked, so support is probably overstated for every family.
 
-\emph{One influential study.} A single included study~\citep{khan2026event} supplies 5 of the 98 findings and 23 of the 116 comparisons, among them all 11 on the split protocol. Without it no verdict changes. The median loss on new data shrinks from 12.3 to 9.2 points, and the median cost of feature selection from 3.2 to 1.0 points, now from three comparisons.
+\emph{One influential study.} A single included study~\citep{khan2026event} supplies 5 of the 103 findings and 23 of the 122 comparisons, among them all 11 on the split protocol. Without it no verdict changes. The median loss on new data shrinks from 12.3 to 9.2 points, and the median cost of feature selection from 3.2 to 1.0 points, now from three comparisons.
 
 \section{Conclusion}\label{sec:conclusion}
 
-This review asked which features DAS models need and which can be thrown away. From 878 records, 99 open-access studies in ten application areas were coded, almost half of them on questions about the ground or structures in it, together with 98 findings on feature families and 116 comparisons made inside single studies.
+This review asked which features DAS models need and which can be thrown away. From 878 records, 102 open-access studies in ten application areas were coded, almost half of them on questions about the ground or structures in it, together with 103 findings on feature families and 122 comparisons made inside single studies.
 
 Three families earn their place. The energy in the band of the source describes what kind of event it was, the pattern across neighboring channels describes where it is and how it moves, and a compact code trained for the task fills in where labels are scarce. Two inputs can go first: sub-bands outside the source band, and the phase of spectral coefficients. Everything between, from MFCCs to wavelets and time--frequency images, helps in some tasks and should prove itself on held-out data before it is kept.
 
@@ -991,7 +995,7 @@ FPR & False positive rate & PSD & Power spectral density & YOLO & You only look 
 
 \section{Included studies}
 
-Table~\ref{tab:studies} lists the 99 studies with the codes behind the figures. The workbook holds all 63 fields for each of them, together with the records that were left out and the reasons.
+Table~\ref{tab:studies} lists the 102 studies with the codes behind the figures. The workbook holds all 63 fields for each of them, together with the records that were left out and the reasons.
 
 \begin{table*}[!tp]
 \caption{The included studies.}\label{tab:studies}
@@ -1035,7 +1039,6 @@ S32 & \citet*{yang2023phase} & Multi-target vibration sequence recognition & STF
 S33 & \citet*{yao2023vibration} & Percussion intensity and background & SST, CWT, STFT maps & L & -- & VGG, ViT and ResNet & 1 & U & 99.48\% for six intensities and 96.74\% for all twelve classes (SST + ResNet) \\
 S34 & \citet*{zahoor2023automated} & Damage detection and location on a plate & Raw samples at chosen channels & H & Channel subset comparison & SVM & 1 & U & 91.20\% with 18 channels \\
 S35 & \citet*{zhirnov2023fiber} & Four events at telecom manholes & Spectral density, filter-bank energy, wavelet-packet energy & H & -- & Logistic regression, RF, gradient boosting and CNN & 1 & U & 98.55\% (CNN on raw signal) \\
-S36 & \citet*{zhu2023seismic} & P and S arrival picking & Learned & L & -- & PhaseNet-DAS & 1 & U & 0.001 s mean, 0.06 s SD (P) \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -1048,39 +1051,38 @@ S36 & \citet*{zhu2023seismic} & P and S arrival picking & Learned & L & -- & Pha
 \toprule
 ID & Study & Task & Features & Type & Selection or reduction & Model & Test & Risk & Best result \\
 \midrule
+S36 & \citet*{zhu2023seismic} & P and S arrival picking & Learned & L & -- & PhaseNet-DAS & 1 & U & 0.001 s mean, 0.06 s SD (P) \\
 S37 & \citet*{brusamarello2024multilayer} & Damage in multilayer structures & 389 generic features & H & -- & SVM & 1 & H & 93\% (balanced set); 85\% macro-F1 (full set) \\
 S38 & \citet*{duthe2024unsupervised} & Fault detection in wind-turbine cable protection & Contrastive embeddings & L & -- & Contrastive Transformer & 2 & L & 83.17\% of anomalies on three channels \\
 S39 & \citet*{hu2024markov} & Four fence events & Autoencoder latent of MTF & L & Autoencoder & AE + shallow classifier & 1 & U & 95.6\% \\
 S40 & \citet*{li2024detection} & Track-bed defects & Average amplitude and adaptive power-ratio features & H & -- & Hidden Markov model per area & 1 & U & 97.30\% (early); 0.9959 or higher (late) \\
-S41 & \citet*{yuan2024intrusion} & Rockfall vs water release in a drainage tunnel & Duration, amplitude, energy, rise time, ring count, kurtosis, skewness, wavelet energy ratios, fractal dimension, entropy & H & PCA & ANN & 1 & U & 75.6\% \\
-S42 & \citet*{zeng2024stnet} & Perimeter intrusion on high-speed line & S-transform & L & -- & STNet & 2 & L & F1 91.2\% (recall 95.1\%, FAR 12.4\%) \\
-S43 & \citet*{zhan2024with} & Earthquake vs noise & STFT magnitude & L & -- & DSR-Net & 2 & L & 93.96\% at 15 s; F1 91.50 at 20 s \\
-S44 & \citet*{zhang2024water} & Water pipeline leak detection & Mel spectrogram & L & -- & CNN and ResNet18 & 1 & H & 99.7\% (CNN) \\
-S45 & \citet*{zhang2024distributed} & Detect and locate six pipeline events & Learned & L & -- & Improved YOLOv7 & 1 & U & 99.7\% mAP@0.5 \\
-S46 & \citet*{zhang2024fiber} & Eight event classes & Learned & L & -- & ViT-B/16 & 1 & U & 96\% \\
-S47 & \citet*{colares2025fiber} & Vehicle counting and speed & Learned & L & -- & ViT-B/16 vs MobileNetV2 & 1 & U & 87\% (count); 50\% (speed) \\
-S48 & \citet*{dione2025intrusion} & Classify nine campus events & MFCC + RDFT + DWT & Hy & -- & DASViT1D (8 layers, 8 heads) & 1 & U & 93.5\% accuracy; 91.29 F1 \\
-S49 & \citet*{duan2025self} & Six and eight events from few labels & Raw patches & L & Masking study & DAS-MAE & 1 & H & 1.1\% error; 5.0\% in the field \\
-S50 & \citet*{han2025abnormal} & Abnormal vibration near a metro tunnel & Maximum, mean, RMS, skewness, spectral centroid and others & H & Filter & SVM and BP network & 1 & U & 97.71\% (BP or SVM, 100\% load) \\
-S51 & \citet*{han2025explainable} & Event recognition across sites & Channel covariance on a manifold & L & SHAP over time segments & Riemannian Transformer & 3 & L & 98.43\%; 94.21\% on the other site \\
-S52 & \citet*{huang2025power} & Power-cable intrusion & GAF, RP and learned temporal features & L & -- & GRT-Transformer & 1 & U & 97.3\% accuracy; 97.82 F1 \\
-S53 & \citet*{jeong2025spatiotemporal} & Unsupervised spatiotemporal anomaly detection & Learned graph features & L & -- & GraphDiffusion & 1 & U & AUC over K levels: 98.2 (F1), 98.0 (ROC) \\
-S54 & \citet*{jiang2025vibration} & Localize and recognize cable events in ducts and manholes & Time and frequency branches & L & -- & PGSD-YOLO + 1DCNN-BiGRU-AFM & 1 & U & 99.61 F1 (buried) \\
-S55 & \citet*{kozmin2025intelligent} & Binary target event vs background & Wavelet-packet channels; channel standard deviation & Hy & Filter ranking of wavelet channels; PCA pre-filter & 3-layer CNN; PCA + logistic regression cascade & 1 & U & 98.03\% accuracy (channels 2 and 4) \\
-S56 & \citet*{kozmin2025semi} & Target event vs background & Autoencoder latent & L & Autoencoder & Semi-supervised learned autoencoder & 1 & U & 97.06\% \\
-S57 & \citet*{li2025event} & Six-event classification & Learned & L & -- & CNN-BiGRU with cross- and self-attention & 1 & H & 95.06 F1; 6.1\% NAR \\
-S58 & \citet*{li2025optical} & Three-class perimeter events & Selected IMFs & L & Filter on IMFs & CNN-LSTM & 1 & U & 97.3\% accuracy \\
-S59 & \citet*{liu2025rapid} & Conveyor idler fault diagnosis & 20 MFCCs & H & -- & Liquid neural network (56 neurons) & 1 & U & 100\% accuracy \\
-S60 & \citet*{liu2025rapidb} & Machine condition classification & Peak amplitude, center frequency and bandwidth of each mode & H & Feature compression & RF, SVM, MLP, LightGBM, CatBoost, XGBoost & 1 & U & 97.40\% (RF on 24 features) \\
-S61 & \citet*{luo2025real} & Hammer, air pick and excavator & Learned & L & Pruning and shift quantization of the model & CNN-4 with distillation on FPGA & 3 & L & 95.39\% on the second dataset \\
-S62 & \citet*{pedersen2025feasibility} & Separate ships, vehicles, earthquakes and cable damage & Power spectral density & H & PCA & HDBSCAN & 1 & U & 0.91--0.97 F1 \\
-S63 & \citet*{qin2025identification} & Pipeline intrusion events & 20 time features, spectral features, wavelet-packet energy & Hy & Embedded & 1D-CNN with feature branch & 1 & U & 95.3\% \\
-S64 & \citet*{rodriguez2025automatic} & Rate the quality of DAS channels & RMS envelope, PSD, impulse and clearance factor, MFCC & H & RFE with XGBoost; SHAP & XGBoost & 3 & L & 0.92--0.98 AUC \\
-S65 & \citet*{tee2025fiber} & Identify five construction tools near a cable & Spectrogram & Hy & PCA & SVM, RF, KNN, ANN and CNN & 1 & U & 99.6\% (SVM without PCA) \\
-S66 & \citet*{tomasov2025advancing} & Classify nine events around a campus fiber & RDFT, DWT, MFCC & H & -- & Two-layer CNN & 1 & H & 85.61\% (MFCC); 84.84 F1 (RDFT) \\
-S67 & \citet*{yurekli2025real} & Rockfall and hazard events & Duration, event weight, maximum value, area density, location & H & Filter and embedded & Soft voting (RF, XGBoost and others) & 1 & H & 98\% \\
-S68 & \citet*{zhang2025contrastive} & Five-event classification without labels & STFT with wavelet convolution & L & -- & CLWTNet (contrastive) & 1 & U & 92.2\% \\
-S69 & \citet*{zhu2025controllable} & Six-event classification with rare classes & Learned & L & -- & Controllable diffusion + classifier & 1 & H & 99.23\% \\
+S41 & \citet*{yu2024daseventnet} & Detect microearthquakes during stimulation & Learned & L & Class activation maps & ResNet-50 & 1 & U & 100\%; 45 of 5,794 detections false \\
+S42 & \citet*{yuan2024intrusion} & Rockfall vs water release in a drainage tunnel & Duration, amplitude, energy, rise time, ring count, kurtosis, skewness, wavelet energy ratios, fractal dimension, entropy & H & PCA & ANN & 1 & U & 75.6\% \\
+S43 & \citet*{zeng2024stnet} & Perimeter intrusion on high-speed line & S-transform & L & -- & STNet & 2 & L & F1 91.2\% (recall 95.1\%, FAR 12.4\%) \\
+S44 & \citet*{zhan2024with} & Earthquake vs noise & STFT magnitude & L & -- & DSR-Net & 2 & L & 93.96\% at 15 s; F1 91.50 at 20 s \\
+S45 & \citet*{zhang2024water} & Water pipeline leak detection & Mel spectrogram & L & -- & CNN and ResNet18 & 1 & H & 99.7\% (CNN) \\
+S46 & \citet*{zhang2024distributed} & Detect and locate six pipeline events & Learned & L & -- & Improved YOLOv7 & 1 & U & 99.7\% mAP@0.5 \\
+S47 & \citet*{zhang2024fiber} & Eight event classes & Learned & L & -- & ViT-B/16 & 1 & U & 96\% \\
+S48 & \citet*{colares2025fiber} & Vehicle counting and speed & Learned & L & -- & ViT-B/16 vs MobileNetV2 & 1 & U & 87\% (count); 50\% (speed) \\
+S49 & \citet*{dione2025intrusion} & Classify nine campus events & MFCC + RDFT + DWT & Hy & -- & DASViT1D (8 layers, 8 heads) & 1 & U & 93.5\% accuracy; 91.29 F1 \\
+S50 & \citet*{duan2025self} & Six and eight events from few labels & Raw patches & L & Masking study & DAS-MAE & 1 & H & 1.1\% error; 5.0\% in the field \\
+S51 & \citet*{han2025abnormal} & Abnormal vibration near a metro tunnel & Maximum, mean, RMS, skewness, spectral centroid and others & H & Filter & SVM and BP network & 1 & U & 97.71\% (BP or SVM, 100\% load) \\
+S52 & \citet*{han2025explainable} & Event recognition across sites & Channel covariance on a manifold & L & SHAP over time segments & Riemannian Transformer & 3 & L & 98.43\%; 94.21\% on the other site \\
+S53 & \citet*{huang2025power} & Power-cable intrusion & GAF, RP and learned temporal features & L & -- & GRT-Transformer & 1 & U & 97.3\% accuracy; 97.82 F1 \\
+S54 & \citet*{jeong2025spatiotemporal} & Unsupervised spatiotemporal anomaly detection & Learned graph features & L & -- & GraphDiffusion & 1 & U & AUC over K levels: 98.2 (F1), 98.0 (ROC) \\
+S55 & \citet*{jiang2025vibration} & Localize and recognize cable events in ducts and manholes & Time and frequency branches & L & -- & PGSD-YOLO + 1DCNN-BiGRU-AFM & 1 & U & 99.61 F1 (buried) \\
+S56 & \citet*{kozmin2025intelligent} & Binary target event vs background & Wavelet-packet channels; channel standard deviation & Hy & Filter ranking of wavelet channels; PCA pre-filter & 3-layer CNN; PCA + logistic regression cascade & 1 & U & 98.03\% accuracy (channels 2 and 4) \\
+S57 & \citet*{kozmin2025semi} & Target event vs background & Autoencoder latent & L & Autoencoder & Semi-supervised learned autoencoder & 1 & U & 97.06\% \\
+S58 & \citet*{li2025event} & Six-event classification & Learned & L & -- & CNN-BiGRU with cross- and self-attention & 1 & H & 95.06 F1; 6.1\% NAR \\
+S59 & \citet*{li2025optical} & Three-class perimeter events & Selected IMFs & L & Filter on IMFs & CNN-LSTM & 1 & U & 97.3\% accuracy \\
+S60 & \citet*{liu2025rapid} & Conveyor idler fault diagnosis & 20 MFCCs & H & -- & Liquid neural network (56 neurons) & 1 & U & 100\% accuracy \\
+S61 & \citet*{liu2025rapidb} & Machine condition classification & Peak amplitude, center frequency and bandwidth of each mode & H & Feature compression & RF, SVM, MLP, LightGBM, CatBoost, XGBoost & 1 & U & 97.40\% (RF on 24 features) \\
+S62 & \citet*{luo2025real} & Hammer, air pick and excavator & Learned & L & Pruning and shift quantization of the model & CNN-4 with distillation on FPGA & 3 & L & 95.39\% on the second dataset \\
+S63 & \citet*{pedersen2025feasibility} & Separate ships, vehicles, earthquakes and cable damage & Power spectral density & H & PCA & HDBSCAN & 1 & U & 0.91--0.97 F1 \\
+S64 & \citet*{qin2025identification} & Pipeline intrusion events & 20 time features, spectral features, wavelet-packet energy & Hy & Embedded & 1D-CNN with feature branch & 1 & U & 95.3\% \\
+S65 & \citet*{rodriguez2025automatic} & Rate the quality of DAS channels & RMS envelope, PSD, impulse and clearance factor, MFCC & H & RFE with XGBoost; SHAP & XGBoost & 3 & L & 0.92--0.98 AUC \\
+S66 & \citet*{tee2025fiber} & Identify five construction tools near a cable & Spectrogram & Hy & PCA & SVM, RF, KNN, ANN and CNN & 1 & U & 99.6\% (SVM without PCA) \\
+S67 & \citet*{tomasov2025advancing} & Classify nine events around a campus fiber & RDFT, DWT, MFCC & H & -- & Two-layer CNN & 1 & H & 85.61\% (MFCC); 84.84 F1 (RDFT) \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -1093,42 +1095,47 @@ S69 & \citet*{zhu2025controllable} & Six-event classification with rare classes 
 \toprule
 ID & Study & Task & Features & Type & Selection or reduction & Model & Test & Risk & Best result \\
 \midrule
-S70 & \citet*{almukhametov2026argus} & Expand a passive seismic catalog & Geometry, mask shape, moveout, coherence, entropy, spectral shape & H & Filter with cluster check & Cluster gates + similarity ranking + LightGBM & 1 & U & 16.2-fold more events \\
-S71 & \citet*{benbrahim2026noise} & Six-event classification & Learned & L & -- & CNN-KAN & 1 & H & 99.87\% \\
-S72 & \citet*{chen2026distributed} & Vehicle trajectories and size class & Learned queries & L & -- & TopoFiberFormer & 1 & U & 0.776 F1 \\
-S73 & \citet*{corsaro2026transformer} & P and S arrival picking & Learned & L & -- & DAS-SPP & 3 & L & P-wave F1 0.88 \\
-S74 & \citet*{dione2026dastatformer} & Six and nine events & 24 time, waveform and spectral attributes & Hy & Filter & DAStatFormer & 1 & H & 99.48\% and 99.93\% \\
-S75 & \citet*{duan2026cross} & Six and eight events from few labels & STFT magnitude patches & L & Masking study; input-component ablation & DAS-MAEv2 with video pre-training & 1 & H & 0.1\% error; 4.7\% in the field \\
-S76 & \citet*{gao2026nanonet} & Event recognition in three scenarios & Learned & L & Architecture search & DAS-NanoNet & 1 & H & 99.68\% (benchmark); 98.19\% and 97.53\% (field) \\
-S77 & \citet*{gkontzis2026hybrid} & Earthquake vs background; event retrieval & 4 intensity, 8 temporal, 11 spectral and 7 spatial descriptors & H & PCA; block ablation & Logistic calibration + k-means & 2 & L & 77.2\% balanced accuracy; 0.879 AUC \\
-S78 & \citet*{iribas2026physically} & Pedestrian, bicycle and car & Seven spectral descriptors and three waveform-shape descriptors & H & Leave-one-property-out ablation & RBF-SVM (ECOC) & 3 & L & 98.3\% (3 classes); 90.8\% (4 classes) \\
-S79 & \citet*{jeong2026dygnn} & Nine campus events & STFT embeddings with learned graph & L & Channel-count sweep & S2-DyGNN & 2 & U & 94.0\% accuracy; 86.6 F1 \\
-S80 & \citet*{jiang2026application} & Train passage direction & Learned; channel attention & L & Attention weights from normalization & RepVGG-NAM & 1 & U & 97.45\% \\
-S81 & \citet*{khan2026event} & Six and nine events with leakage control & 112 time, 90 spectral, 739 time-frequency and 61 spatial descriptors & H & Filter, wrapper and embedded, consensus of eight & LightGBM & 3 & L & 99.06\% and 90.71\%; macro-F1 98.90 and 81.98 \\
-S82 & \citet*{lin2026lightweight} & Separate and recognize overlapping events & Complex STFT; mel spectrogram & L & Band-split comparison & TIGER + ResNet-18 & 1 & U & 97.17\% (2 sources); 94.74\% (3 sources) \\
-S83 & \citet*{liu2026full} & Conveyor idler fault type & IMF2 energy with zone-specific reference & H & Choice of fault-sensitive mode & Thresholds fitted in cross-validation & 1 & U & 90.3\% \\
-S84 & \citet*{lyu2026rockfall} & Rockfall on highways & Learned spatial and spectral features & L & -- & ResNet-ACmix merged with PANNs-CNN16 & 2 & L & 91.1\% TPR; 0.058\% FPR \\
-S85 & \citet*{mishima2026monitoring} & Detect longer free spans in submarine cables & Latent components of the frequency-distance matrix & H & PLS (supervised) & One-class SVM & 2 & L & 73\% accuracy; F1 0.82 \\
-S86 & \citet*{morellmonzo2026multispectral} & Detect fin and blue whales & Band-limited energy images as RGB & Hy & Physical choice of bands & ResNet-18 & 1 & U & 95.9\% (SD 1.0) \\
-S87 & \citet*{qiao2026disturbance} & Drilling, knocking and digging near a cable & Statistical features and learned features & Hy & -- & CNN-SVM fusion & 2 & L & 98.5\% \\
-S88 & \citet*{ribeiro2026generalizable} & Few-shot and binary event detection & Learned embeddings & L & -- & Multi-similarity Siamese network & 1 & U & 97\% (binary) \\
-S89 & \citet*{sawi2026rapid} & Rapid classification of large earthquakes & 127 statistics & H & Filter then embedded & XGBoost & 3 & L & F1 78\%; recall 81\%; precision 79\% \\
-S90 & \citet*{shi2026gait} & Identify people by gait & Learned, HOG as reconstruction target & L & -- & HOG-MAE & 2 & L & 96.86\% \\
-S91 & \citet*{sun2026physics} & Ten third-party events near a pipeline & 40 log-mel bands & L & -- & PatchTransformer & 1 & H & 92.27\% \\
-S92 & \citet*{tian2026monitoring} & Traffic speed and volume & Learned; PCA for slope & L & -- & YOLOv8, YOLOv11 and RT-DETR & 1 & U & r = 0.931 with manual counts \\
-S93 & \citet*{wan2026physics} & Conveyor faults and event recognition & STFT & L & -- & Physics-informed generator + CNN & 3 & L & 91.8\% fault detection; 85.6\% for three classes \\
-S94 & \citet*{wang2026topology} & Extract vehicle trajectories & Learned & L & -- & LSTM with topology-aware tracker & 1 & U & 97.7\% F1; tracker precision 98.89 \\
-S95 & \citet*{yeke2026otdr} & Six-event classification & Image encodings & L & -- & EfficientNetB0, DenseNet121 and others & 1 & H & 99.07\% (5-fold) \\
-S96 & \citet*{zhang2026lightweight} & Threat distance (5, 10, 15 m) of digging & Three-channel image encoding & L & Distillation of the model & Distilled LP-ViT & 1 & U & 87.96\% \\
-S97 & \citet*{zhang2026mtfnet} & Five perimeter events & Learned time branch and multi-scale spectra & L & -- & MTFNet & 2 & L & 99.55\% \\
-S98 & \citet*{zhang2026support} & Reject unknown events near water & Learned tokens; spatial-band views & L & Spatial-token removal at inference & ViT with support-gated rejection & 3 & L & 90.96\%; 91.01 F1 \\
-S99 & \citet*{zhang2026pipeline} & Leak, hammer, pipe strike and noise & Short-time energy, zero-crossing rate, kurtosis (skewness dropped) & H & t-SNE; visual screening of features & NRBO-XGBoost & 1 & H & 98.71\% \\
+S68 & \citet*{yu2025time} & Four-event classification on an optical processor & Learned & L & Pruning of the last layer; smaller images & One-layer CNN on a photonic accelerator & 1 & U & 98.3\% in electronics, 95\% with optical convolution \\
+S69 & \citet*{yurekli2025real} & Rockfall and hazard events & Duration, event weight, maximum value, area density, location & H & Filter and embedded & Soft voting (RF, XGBoost and others) & 1 & H & 98\% \\
+S70 & \citet*{zhang2025contrastive} & Five-event classification without labels & STFT with wavelet convolution & L & -- & CLWTNet (contrastive) & 1 & U & 92.2\% \\
+S71 & \citet*{zhu2025controllable} & Six-event classification with rare classes & Learned & L & -- & Controllable diffusion + classifier & 1 & H & 99.23\% \\
+S72 & \citet*{almukhametov2026argus} & Expand a passive seismic catalog & Geometry, mask shape, moveout, coherence, entropy, spectral shape & H & Filter with cluster check & Cluster gates + similarity ranking + LightGBM & 1 & U & 16.2-fold more events \\
+S73 & \citet*{benbrahim2026noise} & Six-event classification & Learned & L & -- & CNN-KAN & 1 & H & 99.87\% \\
+S74 & \citet*{chen2026distributed} & Vehicle trajectories and size class & Learned queries & L & -- & TopoFiberFormer & 1 & U & 0.776 F1 \\
+S75 & \citet*{corsaro2026transformer} & P and S arrival picking & Learned & L & -- & DAS-SPP & 3 & L & P-wave F1 0.88 \\
+S76 & \citet*{dione2026dastatformer} & Six and nine events & 24 time, waveform and spectral attributes & Hy & Filter & DAStatFormer & 1 & H & 99.48\% and 99.93\% \\
+S77 & \citet*{duan2026cross} & Six and eight events from few labels & STFT magnitude patches & L & Masking study; input-component ablation & DAS-MAEv2 with video pre-training & 1 & H & 0.1\% error; 4.7\% in the field \\
+S78 & \citet*{fan2026deep} & Detect bird calls and name the species & Log-mel bands; MFCC and delta MFCC & Hy & -- & Multi-scale CNN with denoising autoencoder; attention and BiLSTM for detection & 2 & L & 97.48\% detection; 95.67\% for 11 species \\
+S79 & \citet*{gao2026nanonet} & Event recognition in three scenarios & Learned & L & Architecture search & DAS-NanoNet & 1 & H & 99.68\% (benchmark); 98.19\% and 97.53\% (field) \\
+S80 & \citet*{gkontzis2026hybrid} & Earthquake vs background; event retrieval & 4 intensity, 8 temporal, 11 spectral and 7 spatial descriptors & H & PCA; block ablation & Logistic calibration + k-means & 2 & L & 77.2\% balanced accuracy; 0.879 AUC \\
+S81 & \citet*{iribas2026physically} & Pedestrian, bicycle and car & Seven spectral descriptors and three waveform-shape descriptors & H & Leave-one-property-out ablation & RBF-SVM (ECOC) & 3 & L & 98.3\% (3 classes); 90.8\% (4 classes) \\
+S82 & \citet*{jeong2026dygnn} & Nine campus events & STFT embeddings with learned graph & L & Channel-count sweep & S2-DyGNN & 2 & U & 94.0\% accuracy; 86.6 F1 \\
+S83 & \citet*{jiang2026application} & Train passage direction & Learned; channel attention & L & Attention weights from normalization & RepVGG-NAM & 1 & U & 97.45\% \\
+S84 & \citet*{khan2026event} & Six and nine events with leakage control & 112 time, 90 spectral, 739 time-frequency and 61 spatial descriptors & H & Filter, wrapper and embedded, consensus of eight & LightGBM & 3 & L & 99.06\% and 90.71\%; macro-F1 98.90 and 81.98 \\
+S85 & \citet*{lin2026lightweight} & Separate and recognize overlapping events & Complex STFT; mel spectrogram & L & Band-split comparison & TIGER + ResNet-18 & 1 & U & 97.17\% (2 sources); 94.74\% (3 sources) \\
+S86 & \citet*{liu2026full} & Conveyor idler fault type & IMF2 energy with zone-specific reference & H & Choice of fault-sensitive mode & Thresholds fitted in cross-validation & 1 & U & 90.3\% \\
+S87 & \citet*{lyu2026rockfall} & Rockfall on highways & Learned spatial and spectral features & L & -- & ResNet-ACmix merged with PANNs-CNN16 & 2 & L & 91.1\% TPR; 0.058\% FPR \\
+S88 & \citet*{mishima2026monitoring} & Detect longer free spans in submarine cables & Latent components of the frequency-distance matrix & H & PLS (supervised) & One-class SVM & 2 & L & 73\% accuracy; F1 0.82 \\
+S89 & \citet*{morellmonzo2026multispectral} & Detect fin and blue whales & Band-limited energy images as RGB & Hy & Physical choice of bands & ResNet-18 & 1 & U & 95.9\% (SD 1.0) \\
+S90 & \citet*{qiao2026disturbance} & Drilling, knocking and digging near a cable & Statistical features and learned features & Hy & -- & CNN-SVM fusion & 2 & L & 98.5\% \\
+S91 & \citet*{ribeiro2026generalizable} & Few-shot and binary event detection & Learned embeddings & L & -- & Multi-similarity Siamese network & 1 & U & 97\% (binary) \\
+S92 & \citet*{sawi2026rapid} & Rapid classification of large earthquakes & 127 statistics & H & Filter then embedded & XGBoost & 3 & L & F1 78\%; recall 81\%; precision 79\% \\
+S93 & \citet*{shi2026gait} & Identify people by gait & Learned, HOG as reconstruction target & L & -- & HOG-MAE & 2 & L & 96.86\% \\
+S94 & \citet*{sun2026physics} & Ten third-party events near a pipeline & 40 log-mel bands & L & -- & PatchTransformer & 1 & H & 92.27\% \\
+S95 & \citet*{tian2026monitoring} & Traffic speed and volume & Learned; PCA for slope & L & -- & YOLOv8, YOLOv11 and RT-DETR & 1 & U & r = 0.931 with manual counts \\
+S96 & \citet*{wan2026physics} & Conveyor faults and event recognition & STFT & L & -- & Physics-informed generator + CNN & 3 & L & 91.8\% fault detection; 85.6\% for three classes \\
+S97 & \citet*{wang2026topology} & Extract vehicle trajectories & Learned & L & -- & LSTM with topology-aware tracker & 1 & U & 97.7\% F1; tracker precision 98.89 \\
+S98 & \citet*{yeke2026otdr} & Six-event classification & Image encodings & L & -- & EfficientNetB0, DenseNet121 and others & 1 & H & 99.07\% (5-fold) \\
+S99 & \citet*{zhang2026lightweight} & Threat distance (5, 10, 15 m) of digging & Three-channel image encoding & L & Distillation of the model & Distilled LP-ViT & 1 & U & 87.96\% \\
+S100 & \citet*{zhang2026mtfnet} & Five perimeter events & Learned time branch and multi-scale spectra & L & -- & MTFNet & 2 & L & 99.55\% \\
+S101 & \citet*{zhang2026support} & Reject unknown events near water & Learned tokens; spatial-band views & L & Spatial-token removal at inference & ViT with support-gated rejection & 3 & L & 90.96\%; 91.01 F1 \\
+S102 & \citet*{zhang2026pipeline} & Leak, hammer, pipe strike and noise & Short-time energy, zero-crossing rate, kurtosis (skewness dropped) & H & t-SNE; visual screening of features & NRBO-XGBoost & 1 & H & 98.71\% \\
 \bottomrule
 \end{tabularx}
-\par\vspace{3pt}{\notefont Type: H handcrafted, L learned, Hy hybrid. Test: 1 random or unspecified split, 2 separate recordings, events or periods, 3 new day, site, array or data set. Risk of bias: L low, U unclear, H high. Four studies (S25, S49, S73 and S92) appeared online one year before the year given here; Fig.~\ref{fig:landscape} counts them in the earlier year.\par}
+\par\vspace{3pt}{\notefont Type: H handcrafted, L learned, Hy hybrid. Test: 1 random or unspecified split, 2 separate recordings, events or periods, 3 new day, site, array or data set. Risk of bias: L low, U unclear, H high. Four studies (S25, S50, S75 and S95) appeared online one year before the year given here; Fig.~\ref{fig:landscape} counts them in the earlier year.\par}
 \end{table*}
 
-\begin{thebibliography}{165}
+\begin{thebibliography}{168}
 \bibitem[{Abufana et al.(2020)Abufana et al.}]{abufana2020variational} Abufana, S. A., Dalveren, Y., Aghnaiya, A., \& Kara, A. (2020). Variational mode decomposition-based threat classification for fiber optic distributed acoustic sensing. \emph{IEEE Access}, \emph{8}, 100152--100158. \href{https://doi.org/10.1109/access.2020.2997941}{\nolinkurl{https://doi.org/10.1109/access.2020.2997941}}
 \bibitem[{Al-Selwi et al.(2024)Al-Selwi et al.}]{alselwi2024rnn} Al-Selwi, S. M., Hassan, M. F., Abdulkadir, S. J., Muneer, A., Sumiea, E. H., Alqushaibi, A., \& Ragab, M. G. (2024). RNN-LSTM: From applications to modeling techniques and beyond---Systematic review. \emph{Journal of King Saud University -- Computer and Information Sciences}, \emph{36}(5), Article 102068. \href{https://doi.org/10.1016/j.jksuci.2024.102068}{\nolinkurl{https://doi.org/10.1016/j.jksuci.2024.102068}}
 \bibitem[{Almudévar et al.(2022)Almudévar et al.}]{almudevar2022unsupervised} Almudévar, A., Sevillano, P., Vicente, L., Preciado-Garbayo, J., \& Ortega, A. (2022). Unsupervised anomaly detection applied to $\Phi$-OTDR. \emph{Sensors}, \emph{22}(17), Article 6515. \href{https://doi.org/10.3390/s22176515}{\nolinkurl{https://doi.org/10.3390/s22176515}}
@@ -1165,6 +1172,7 @@ S99 & \citet*{zhang2026pipeline} & Leak, hammer, pipe strike and noise & Short-t
 \bibitem[{Duthé et al.(2024)Duthé et al.}]{duthe2024unsupervised} Duthé, G., L'Homme, Y., Abdallah, I., \& Chatzi, E. (2024). Towards unsupervised fault detection for offshore wind turbine cable protection systems using contrastive learning. \emph{Journal of Physics: Conference Series}, \emph{2767}(3), Article 032038. \href{https://doi.org/10.1088/1742-6596/2767/3/032038}{\nolinkurl{https://doi.org/10.1088/1742-6596/2767/3/032038}}
 \bibitem[{Edjah et al.(2026)Edjah et al.}]{edjah2026audio} Edjah, K. N., Khoshnevisan, S., \& Norouzi, M. (2026). Audio-based non-destructive soil compaction monitoring using training-free wavelet scattering features. \emph{Geodata and AI}, Article 100143. \href{https://doi.org/10.1016/j.geoai.2026.100143}{\nolinkurl{https://doi.org/10.1016/j.geoai.2026.100143}}
 \bibitem[{Ekechukwu \& Sharma(2021)Ekechukwu and Sharma}]{ekechukwu2021well} Ekechukwu, G. K., \& Sharma, J. (2021). Well-scale demonstration of distributed pressure sensing using fiber-optic DAS and DTS. \emph{Scientific Reports}, \emph{11}(1), Article 12505. \href{https://doi.org/10.1038/s41598-021-91916-7}{\nolinkurl{https://doi.org/10.1038/s41598-021-91916-7}}
+\bibitem[{Fan et al.(2026)Fan et al.}]{fan2026deep} Fan, X., Wu, B., Gui, J., Xue, B., \& Xu, J. (2026). Deep-learning-enabled distributed acoustic monitoring of bird activity on overhead transmission lines. \emph{Scientific Reports}, \emph{16}, Article 30090. \href{https://doi.org/10.1038/s41598-026-70435-3}{\nolinkurl{https://doi.org/10.1038/s41598-026-70435-3}}
 \bibitem[{Gao et al.(2026)Gao et al.}]{gao2026nanonet} Gao, Y., Tao, Y., Zhang, X., Yu, X., Wan, Y., \& He, Z. (2026). DAS-NanoNet: Scenario-adaptive search of sub-2K parameter neural networks for distributed acoustic sensing recognition. \emph{Journal of Physics: Conference Series}, \emph{3341}(1), Article 012143. \href{https://doi.org/10.1088/1742-6596/3341/1/012143}{\nolinkurl{https://doi.org/10.1088/1742-6596/3341/1/012143}}
 \bibitem[{Ge et al.(2022)Ge et al.}]{ge2022high} Ge, Z., Wu, H., Zhao, C., \& Tang, M. (2022). High-accuracy event classification of distributed optical fiber vibration sensing based on time--space analysis. \emph{Sensors}, \emph{22}(5), Article 2053. \href{https://doi.org/10.3390/s22052053}{\nolinkurl{https://doi.org/10.3390/s22052053}}
 \bibitem[{Geirhos et al.(2020)Geirhos et al.}]{geirhos2020shortcut} Geirhos, R., Jacobsen, J.-H., Michaelis, C., Zemel, R., Brendel, W., Bethge, M., \& Wichmann, F. A. (2020). Shortcut learning in deep neural networks. \emph{Nature Machine Intelligence}, \emph{2}(11), 665--673. \href{https://doi.org/10.1038/s42256-020-00257-z}{\nolinkurl{https://doi.org/10.1038/s42256-020-00257-z}}
@@ -1271,6 +1279,8 @@ S99 & \citet*{zhang2026pipeline} & Leak, hammer, pipe strike and noise & Short-t
 \bibitem[{Yang et al.(2023)Yang et al.}]{yang2023phase} Yang, N., Zhao, Y., Wang, F., \& Chen, J. (2023). Using phase-sensitive optical time domain reflectometers to develop an alignment-free end-to-end multitarget recognition model. \emph{Electronics}, \emph{12}(7), Article 1617. \href{https://doi.org/10.3390/electronics12071617}{\nolinkurl{https://doi.org/10.3390/electronics12071617}}
 \bibitem[{Yao et al.(2023)Yao et al.}]{yao2023vibration} Yao, R., Li, J., Zhang, J., \& Wei, Y. (2023). Vibration event recognition using SST-based $\Phi$-OTDR system. \emph{Sensors}, \emph{23}(21), Article 8773. \href{https://doi.org/10.3390/s23218773}{\nolinkurl{https://doi.org/10.3390/s23218773}}
 \bibitem[{Yeke et al.(2026)Yeke et al.}]{yeke2026otdr} Yeke, M. C., Sirin, S., Yuksel, K., \& Gumus, A. (2026). $\Phi$-OTDR event detection using image-based data transformation and deep learning. \emph{Pattern Analysis and Applications}, \emph{29}(3), Article 114. \href{https://doi.org/10.1007/s10044-026-01694-z}{\nolinkurl{https://doi.org/10.1007/s10044-026-01694-z}}
+\bibitem[{Yu et al.(2025)Yu et al.}]{yu2025time} Yu, F., Di, K., Chen, W., Yan, S., Yao, Y., Chen, S., Zhang, X., Zhang, Y., Zou, N., \& Jiang, W. (2025). Time-wavelength multiplexed photonic neural network accelerator for distributed acoustic sensing systems. \emph{Advanced Photonics}, \emph{7}(2), Article 026008. \href{https://doi.org/10.1117/1.AP.7.2.026008}{\nolinkurl{https://doi.org/10.1117/1.AP.7.2.026008}}
+\bibitem[{Yu et al.(2024)Yu et al.}]{yu2024daseventnet} Yu, P., Zhu, T., Marone, C., Elsworth, D., \& Yu, M. (2024). DASEventNet: AI-based microseismic detection on distributed acoustic sensing data from the Utah FORGE well 16A (78)-32 hydraulic stimulation. \emph{Journal of Geophysical Research: Solid Earth}, \emph{129}(9), Article e2024JB029102. \href{https://doi.org/10.1029/2024JB029102}{\nolinkurl{https://doi.org/10.1029/2024JB029102}}
 \bibitem[{Yuan et al.(2024)Yuan et al.}]{yuan2024intrusion} Yuan, P., Zhang, W., Shang, X., \& Pu, Y. (2024). Intrusion event classification of a drainage tunnel based on principal component analysis and neural networking. \emph{Water}, \emph{16}(17), Article 2409. \href{https://doi.org/10.3390/w16172409}{\nolinkurl{https://doi.org/10.3390/w16172409}}
 \bibitem[{Yürekli et al.(2025)Yürekli et al.}]{yurekli2025real} Yürekli, Y., Özarpa, C., \& Avcı, İ. (2025). Real-time railway hazard detection using distributed acoustic sensing and hybrid ensemble learning. \emph{Sensors}, \emph{25}(13), Article 3992. \href{https://doi.org/10.3390/s25133992}{\nolinkurl{https://doi.org/10.3390/s25133992}}
 \bibitem[{Zahoor et al.(2023)Zahoor et al.}]{zahoor2023automated} Zahoor, R., Catalano, E., Vallifuoco, R., Zeni, L., \& Minardo, A. (2023). Automated damage detection using Lamb wave-based phase-sensitive OTDR and support vector machines. \emph{Sensors}, \emph{23}(3), Article 1099. \href{https://doi.org/10.3390/s23031099}{\nolinkurl{https://doi.org/10.3390/s23031099}}

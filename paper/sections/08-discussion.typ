@@ -4,6 +4,8 @@
 
 The scorecard says what to compute. This section asks how far the numbers behind it can be trusted, whether the models would work elsewhere, and what a small DAS system should look like. @tab:findings puts the main findings beside our confidence in each.
 
+#fig("validation", alt: "Stacked bars per year for the test protocol and for data availability")[Tests and data by year. (a) Distance between training and test data. (b) Availability of the data.]
+
 #tbl("findings", wide: true, [Main findings and confidence.],
   notes: [High: findings agree across at least four application areas, and some were tested on recordings held out. Moderate: they agree, but rest on few studies, random splits or weak baselines. Low: they conflict, or come from three studies or fewer.],
   (2.5fr, 2.6fr, auto, 2.7fr),
@@ -14,7 +16,7 @@ The scorecard says what to compute. This section asks how far the numbers behind
   [Small networks come close to large ones], [Ten pairs; largest deficit 2.3 points], [Moderate], [Mostly random splits, and one benchmark is close to saturated],
   [Learned features beat handcrafted ones on familiar data], [#n("pairs/Handcrafted vs learned/better") of #n("pairs/Handcrafted vs learned/n") comparisons, #n("pairs/Handcrafted vs learned/studies") studies], [Moderate], [Weak baselines; the order reversed on held-out recordings],
   [A compact code trained for the task pays when labels are few], [#n("score/Learned compact code/supports") of #n("score/Learned compact code/n") findings, #w("score/Learned compact code/areas_for") areas], [Moderate], [Five studies only],
-  [Sub-bands outside the source band can go], [All #n("score/Sub-bands outside the source band/n") findings, #w("score/Sub-bands outside the source band/areas") areas], [Moderate], [Half of the findings are indirect and come from full pipelines],
+  [Sub-bands outside the source band can go], [All #n("score/Sub-bands outside the source band/n") findings, #w("score/Sub-bands outside the source band/areas") areas], [Moderate], [Four of the seven findings are indirect and come from full pipelines],
   [A selected subset costs a few points], [Worse in all #n("pairs/Feature selection/n") comparisons], [Low], [Three studies, and the opposite on unseen arrays in another],
   [Spectral phase can go], [#n("score/Phase components/against") of #n("score/Phase components/n") findings], [Low], [Three studies],
   [Random splits inflate scores], [#n("pairs/Split protocol/better") of #n("pairs/Split protocol/n") comparisons], [Low], [One study#named[, our own][], though work in other fields agrees],
@@ -23,8 +25,6 @@ The scorecard says what to compute. This section asks how far the numbers behind
 == Robustness
 
 Reported scores are too high to tell methods apart. Of the #n("accuracy/n") studies that state an accuracy, #n("accuracy/ge95") reach at least 95%, and the median is #n("accuracy/median")%. With so little room left, a better idea can no longer show that it is better.
-
-#fig("validation", alt: "Stacked bars per year for the test protocol and for data availability")[Tests and data by year. (a) Distance between training and test data. (b) Availability of the data.]
 
 Most tests are also easy ones. In #n("level/Level 1: random or unspecified split") studies the test data were drawn at random from the same recordings as the training data, or the paper does not say how they were chosen (@fig:validation). #N("level/Level 2: separate recordings, events or times") studies held out whole recordings, events or periods, and #n("level/Level 3: new day, site, array or data set") tested on another day, site, array or data set. The habit is changing: #n("strict_year/2026") of the #n("years/2026") studies from 2026 used one of these stricter tests, against #n("strict_year/2025") of #n("years/2025") in 2025.
 
@@ -44,11 +44,11 @@ Units matter as well. Gauge length, channel spacing and pulse rate differ betwee
 
 == Real-time deployment
 
-Claims of real-time operation are frequent and hard to compare. Of the #n("included") studies, #n("latency_reported") report a latency, #n("params_reported") a parameter count and #n("both_reported") both. The latencies run from 0.027 ms on a desktop graphics card @kozmin2025semi to 140 ms @ge2022high, and some include feature extraction while others start after it. We found four studies that ran a model on hardware meant for the field, two on FPGAs @luo2023real @luo2025real and two on Jetson boards @zhang2026lightweight @khan2026event.
+Claims of real-time operation are frequent and hard to compare. Of the #n("included") studies, #n("latency_reported") report a latency, #n("params_reported") a parameter count and #n("both_reported") both. The latencies run from 0.027 ms on a desktop graphics card @kozmin2025semi to 200 ms on 40 processor cores @yu2024daseventnet. The windows behind them differ in size, and some include feature extraction while others start after it. We found four studies that ran a model on hardware meant for the field, two on FPGAs @luo2023real @luo2025real and two on Jetson boards @zhang2026lightweight @khan2026event. An optical processor on a laboratory bench looks further ahead. It computed the convolution with light and lost 3.3 points against electronics @yu2025time.
 
 One result corrects a common belief. Designed features are not light by nature. Computing 1,002 descriptors took 122.5 to 144.6 ms per window on a Jetson board and classifying them less than 0.2 ms, while networks that read the raw window needed 0.16 to 5.67 ms @khan2026event. In excavator detection a CNN took 34 µs per sample, and features with a small network 555 µs @bublin2021event. The cost sits in the extraction. Dropping a whole feature family therefore saves more than shrinking the classifier, and a few band energies, which share one Fourier transform, are the cheapest designed input there is.
 
-False alarms decide whether a system stays switched on, yet only #n("metrics/False or nuisance alarms") studies report them. Small rates become large numbers in continuous monitoring. On a highway that yields about 135,000 samples per kilometer and day, a false positive rate of 1% means 1,350 alarms to check. #by("lyu2026rockfall") asked a spatial and a spectral model to agree, which cut the rate from 2.3% for either model alone to 0.058%, fewer than 80 alarms. #by("bublin2021event") brought a CNN below one false alarm a month with a few rules, for example that an excavator does not move along the fiber while it digs. Neither step needed a larger network.
+False alarms decide whether a system stays switched on, yet only #n("metrics/False or nuisance alarms") studies report them. Small rates become large numbers in continuous monitoring. On a highway that yields about 135,000 samples per kilometer and day, a false positive rate of 1% means 1,350 alarms to check. Accuracy does not show the problem. When background windows outnumbered bird calls by a hundred to one, a detector stayed as accurate as before, at almost 98%, but its precision fell from 97.8 to 30.5%: seven of ten alarms were false @fan2026deep. #by("lyu2026rockfall") asked a spatial and a spectral model to agree, which cut the rate from 2.3% for either model alone to 0.058%, fewer than 80 alarms. #by("bublin2021event") brought a CNN below one false alarm a month with a few rules, for example that an excavator does not move along the fiber while it digs. Neither step needed a larger network.
 
 == Interpretability
 
@@ -64,7 +64,7 @@ A small set of physical features changes the question. An operator can see wheth
   [Geo-discipline], [Studies], [Held out], [Inputs that carried the result], [What is still open],
   [Buried pipelines and cables], [#n("geo/Buried pipelines and cables/n")], [#n("geo/Buried pipelines and cables/strict")], [The 1–10 Hz band separated excavators from other sources @bublin2021event. The covariance between channels kept 94.2% accuracy at another site, against 68.2% without it @han2025explainable], [False alarms on continuous recordings, in other soils],
   [Geophysics], [#n("geo/Geophysics/n")], [#n("geo/Geophysics/strict")], [Power at 0.2–0.5 Hz ranked first for large earthquakes @sawi2026rapid. Seven spatial descriptors were worth 7.0 points @gkontzis2026hybrid, and windows of 10 s instead of 5 s gained 4.9 @zhan2024with], [A phase picker lost 11 points of F1 on another array @corsaro2026transformer],
-  [Wells and storage], [#n("geo/Wells and storage/n")], [#n("geo/Wells and storage/strict")], [The band below 2 Hz cut the error in downhole pressure from 14.2 to 4.7 psi @ekechukwu2021well. The number and timing of responding channels, without any amplitude, sorted microseismic triggers @almukhametov2026argus], [A test on a well that was left out],
+  [Wells and storage], [#n("geo/Wells and storage/n")], [#n("geo/Wells and storage/strict")], [The band below 2 Hz cut the error in downhole pressure from 14.2 to 4.7 psi @ekechukwu2021well. The number and timing of responding channels, without any amplitude, sorted microseismic triggers @almukhametov2026argus. A network on time–depth windows found five times as many events as a trigger on signal level @yu2024daseventnet], [A test on a well that was left out],
   [Rockfall], [#n("geo/Rockfall/n")], [#n("geo/Rockfall/strict")], [Rockfall at 40–70 Hz stood apart from traffic below 20 Hz, and two models that had to agree cut false alarms from 2.3% to 0.058% @lyu2026rockfall], [Natural events; the falls in this study were staged],
   [Tunnels], [#n("geo/Tunnels/n")], [#n("geo/Tunnels/strict")], [Weighting neighboring channels added 8.4 to 14.6 points @han2025abnormal. Fourteen components of 31 parameters gained 2.0 @yuan2024intrusion], [More than one tunnel per study],
   [Marine cables], [#n("geo/Marine cables/n")], [#n("geo/Marine cables/strict")], [In a wave tank, a projection of the band below 4 Hz gave the length of a free span with an error of 1.20 m @mishima2026monitoring. Embeddings learned without labels flagged 83% of synthetic faults on three channels @duthe2024unsupervised], [Real faults at sea],
@@ -72,7 +72,7 @@ A small set of physical features changes the question. An operator can see wheth
   [Track bed], [#n("geo/Track bed/n")], [#n("geo/Track bed/strict")], [Band powers chosen for the defect gained 8.4 points over a general set @li2024detection. In another study the raw signal beat 33 features by 5.5 @he2023defect], [Which of the two holds on a line that was left out],
 )
 
-The ground, or a structure in it, is the subject of #n("geo_n") of the #n("included") studies (@tab:geo). They are tested more strictly than the others: #n("geo_strict") of the #n("geo_n") hold out recordings, events or sites, against #w("rest_strict") of the remaining 51. The stricter tests cluster in geophysics and on buried lines, though. None of the nine studies on tunnels, wells and track beds has one.
+The ground, or a structure in it, is the subject of #n("geo_n") of the #n("included") studies (@tab:geo). They are tested more strictly than the others: #n("geo_strict") of the #n("geo_n") hold out recordings, events or sites, against #w("rest_strict") of the remaining 53. The stricter tests cluster in geophysics and on buried lines, though. None of the ten studies on tunnels, wells and track beds has one.
 
 The band of the source is where knowledge of the ground can replace model size. It lies below 2 Hz for pressure in a well, between 0.2 and 0.5 Hz for the magnitude of a large earthquake, and at 40 to 70 Hz for rock that lands beside a highway. An engineer who knows the mechanism can name the band before the first recording is made, and can explain afterwards why the feature worked. Spatial context is knowledge of the same kind, because the length of cable that responds depends on the distance of the source and on how fast the ground damps the wave.
 
@@ -139,9 +139,9 @@ The answer to RQ4 is that the largest gap is not in the models (@tab:gaps). It i
   [Selection], [Method, the data it was fitted on, and agreement across folds or methods], [Agreement: 2 of #n("with_selection")],
   [Model], [Input size, parameters and training data], [Parameters: #n("params_reported")],
   [Score], [Balanced accuracy or macro-F1 with its spread, and the confusion matrix], [F1: #n("metrics/F1 score")],
-  [Alarms], [False alarms per kilometer and day on continuous data], [False or nuisance alarms: #n("metrics/False or nuisance alarms")],
+  [Alarms], [False alarms per kilometer and day on continuous data, and precision at the share of events expected there], [False or nuisance alarms: #n("metrics/False or nuisance alarms")],
   [Cost], [Time for extraction and for inference, and the hardware used], [Latency: #n("latency_reported")],
-  [Access], [Links to data, code and split], [Data: #n("avail/Public"); code: #n("code")],
+  [Access], [Links to data, code and split], [Data: #n("avail/Public"), code: #n("code")],
 )
 
 == A benchmark for DAS in geo-disciplines <sec:benchmark>

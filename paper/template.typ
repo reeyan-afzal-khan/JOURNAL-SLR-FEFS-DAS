@@ -18,7 +18,7 @@
 
 // ---------------------------------------------------------------- numbers
 // Counts in the text come from data/facts.json, which scripts/review.py
-// writes from the Excel workbook. Example: #n("included") prints 99.
+// writes from the Excel workbook. Example: #n("included") prints how many studies were included.
 #let facts = json("data/facts.json")
 #let fact(path) = { let v = facts; for k in path.split("/") { v = v.at(k) }; v }
 
@@ -67,10 +67,20 @@
   [#strong(label)#if below { linebreak() } else { h(3pt) }#body]
 }
 
+// Typst crops an image to the height left in the column, and in the last column it prints a float without enough room
+// over its neighbor. Here the image always keeps its full height, and a float without enough room gets a red bar in the
+// page margin, which scripts/verify.py reports. The cure is to move the float in the text or to print it `wide`.
+#let whole(body, caption) = if to-latex { body } else { layout(room => {
+  let tall(x) = measure(x, width: room.width).height
+  let h = tall(body)
+  if h + tall(text(size: 7pt, caption)) > room.height { std.place(top + left, dx: 10pt - here().position().x, rect(width: 8pt, height: h, fill: red)) }
+  block(width: 100%, height: h, body)
+}) }
+
 // #fig("prisma", wide: true, alt: "...")[Short title. What to see.]
 #let fig(name, caption, wide: false, width: 100%, alt: none, place: auto) = [
   #figure(
-    image("figures/" + name + ".pdf", width: width, alt: alt),
+    whole(image("figures/" + name + ".pdf", width: width, alt: alt), caption),
     kind: image,
     supplement: [Fig.],
     placement: place,
@@ -110,7 +120,7 @@
     }
   }
   [
-    #figure(body, kind: table, supplement: [Table], placement: place, scope: if wide { "parent" } else { "column" }, caption: caption)
+    #figure(whole(body, caption), kind: table, supplement: [Table], placement: place, scope: if wide { "parent" } else { "column" }, caption: caption)
     #label("tab:" + name)
   ]
 }
@@ -136,23 +146,23 @@
     table.header(..study-heads),
     ..part.map(study-cells.with(mark: mark)).flatten(), table.hline(stroke: 0.6pt + black))
 }
-// Rows grouped into parts of at most `height`. Needs context, because it measures.
+// Rows grouped into as few parts as fit into `height`, all about equally tall. Needs context, because it measures.
 #let study-parts(rows, height, width) = {
   // a citation can only be measured in a document that also prints it, so the LaTeX export uses a stand-in
   let sheet = if to-latex { study-sheet.with(mark: k => "Somebody et al. (2026a)") } else { study-sheet }
   let tall(part) = measure(block(width: width, sheet(part))).height
   let head = tall(())
-  let parts = ((),)
-  let used = head
-  for r in rows {
-    let h = tall((r,)) - head
-    if used + h > height { parts.push(()); used = head }
-    parts.last().push(r)
-    used += h
+  let each = rows.map(r => tall((r,)) - head)
+  let k = calc.ceil(each.sum() / (height - head))
+  let parts = ((),) * k
+  let above = 0pt
+  for (r, h) in rows.zip(each) {
+    parts.at(calc.min(k - 1, calc.floor((above + h / 2) / each.sum() * k))).push(r)
+    above += h
   }
   parts
 }
-#let study-table(name, rows, caption, notes: none, height: 520pt, width: 522pt) = if to-latex { metadata((is: "studies", name: name, rows: rows, caption: caption, notes: notes)) } else { context {
+#let study-table(name, rows, caption, notes: none, height: 590pt, width: 522pt) = if to-latex { metadata((is: "studies", name: name, rows: rows, caption: caption, notes: notes)) } else { context {
   let parts = study-parts(rows, height, width)
   for (i, part) in parts.enumerate() {
     let last = i == parts.len() - 1

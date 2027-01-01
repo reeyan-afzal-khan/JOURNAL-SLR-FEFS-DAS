@@ -62,8 +62,8 @@ PREAMBLE = r"""% Written by scripts/export_submission.py from the Typst files in
 
 % room for floats, small type for the references
 \setcounter{topnumber}{4}\setcounter{dbltopnumber}{3}\setcounter{totalnumber}{6}
-\renewcommand{\topfraction}{.95}\renewcommand{\dbltopfraction}{.82}\renewcommand{\textfraction}{.05}
-\renewcommand{\floatpagefraction}{.85}\renewcommand{\dblfloatpagefraction}{.85}
+\renewcommand{\topfraction}{.95}\renewcommand{\dbltopfraction}{.95}\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.85}\renewcommand{\dblfloatpagefraction}{.92}
 \emergencystretch=1.5em
 \clubpenalty=1000\widowpenalty=3000
 \def\bibfont{\footnotesize}
